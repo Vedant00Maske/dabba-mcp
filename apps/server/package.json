@@ -1,0 +1,28 @@
+{
+  "name": "@twiggy/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/local.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/helmet": "^13.2.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@node-rs/argon2": "^2.2.2",
+    "@twiggy/db": "workspace:*",
+    "@twiggy/shared": "workspace:*",
+    "@vercel/functions": "^4.0.7",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0"
+  }
+}

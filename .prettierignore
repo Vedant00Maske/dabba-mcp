@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+data/raw/
+apps/server/generated/
+dist/
+coverage/

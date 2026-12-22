@@ -1,0 +1,47 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @twiggy/server dev",
+    "dev:web": "pnpm --filter @twiggy/web dev",
+    "build": "pnpm catalogue:build && pnpm -r build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm catalogue:build && tsc --noEmit -p tsconfig.json && pnpm -r typecheck",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "data:verify": "tsx scripts/data-verify.ts",
+    "catalogue:build": "tsx scripts/catalogue-build.ts",
+    "db:migrate": "pnpm --filter @twiggy/db db:migrate",
+    "db:generate": "pnpm --filter @twiggy/db db:generate",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "mcp:smoke": "tsx scripts/mcp-smoke.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "fastify": "^5.12.10",
+    "globals": "^17.15.1",
+    "jose": "^6.3.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@twiggy/db": "workspace:*",
+    "@twiggy/shared": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  }
+}

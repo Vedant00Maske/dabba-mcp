@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "note": "Out-of-catalogue terms -> safe suggestions (PLAN.md 9.14, Appendix F). Targets still pass every hard filter.",
+  "redirects": [
+    {
+      "term": "pizza",
+      "synonyms": ["burger", "pasta", "sandwich", "fries", "hot dog", "wrap"],
+      "kind": "category",
+      "target_family_ids": ["pav-bhaji", "vada-pav", "chicken-kathi-roll", "dabeli"],
+      "message": "That isn't on Twiggy. Closest comfort food:"
+    },
+    {
+      "term": "momos",
+      "synonyms": ["momo", "dumplings", "dim sum", "spring roll"],
+      "kind": "category",
+      "target_family_ids": ["veg-manchurian", "chilli-paneer", "veg-hakka-noodles"],
+      "message": "No momos on Twiggy yet. Indo-Chinese options:"
+    },
+    {
+      "term": "samosa",
+      "synonyms": ["kachori", "pakora", "pakoda", "bhaji"],
+      "kind": "category",
+      "target_family_ids": ["vada-pav", "dabeli", "bhel-puri", "medu-vada"],
+      "message": "Not on Twiggy. Similar snacks:"
+    },
+    {
+      "term": "shawarma",
+      "synonyms": ["kebab", "tandoori chicken", "chicken tikka"],
+      "kind": "nearest",
+      "target_family_ids": ["grilled-chicken-bowl", "chicken-kathi-roll"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "paneer tikka",
+      "synonyms": ["paneer curry", "shahi paneer"],
+      "kind": "nearest",
+      "target_family_ids": ["paneer-tikka-salad", "kadai-paneer", "paneer-butter-masala"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "chicken curry",
+      "synonyms": ["chicken masala"],
+      "kind": "nearest",
+      "target_family_ids": ["butter-chicken", "chettinad-chicken"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "fish curry",
+      "synonyms": ["fish"],
+      "kind": "nearest",
+      "target_family_ids": ["fish-fry", "prawn-curry"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "rava dosa",
+      "synonyms": ["onion dosa", "plain dosa", "uttapam", "dosa"],
+      "kind": "nearest",
+      "target_family_ids": ["masala-dosa", "mysore-masala-dosa"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "poha",
+      "synonyms": [],
+      "kind": "nearest",
+      "target_family_ids": ["rava-upma"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "curd rice",
+      "synonyms": ["pulao", "veg pulao", "plain rice"],
+      "kind": "nearest",
+      "target_family_ids": ["lemon-rice", "jeera-rice"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "maggi",
+      "synonyms": ["noodles"],
+      "kind": "nearest",
+      "target_family_ids": ["veg-hakka-noodles"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "ice cream",
+      "synonyms": ["kulfi", "cake", "pastry", "kheer", "halwa"],
+      "kind": "category",
+      "target_family_ids": ["fruit-custard", "rasmalai", "chocolate-brownie", "gulab-jamun"],
+      "message": "Not on Twiggy. Desserts we have:"
+    },
+    {
+      "term": "naan",
+      "synonyms": ["roti", "chapati", "kulcha"],
+      "kind": "category",
+      "target_family_ids": ["veg-thali", "chole-bhature", "aloo-paratha"],
+      "message": "Breads aren't sold separately. These come with bread:"
+    },
+    {
+      "term": "salad",
+      "synonyms": ["diet food", "healthy food"],
+      "kind": "nearest",
+      "target_family_ids": [
+        "quinoa-salad",
+        "paneer-tikka-salad",
+        "sprouts-chaat",
+        "millet-khichdi"
+      ],
+      "message": "Lighter options:"
+    },
+    {
+      "term": "meals",
+      "synonyms": ["full meal", "lunch box"],
+      "kind": "nearest",
+      "target_family_ids": ["veg-thali"],
+      "message": "Closest on Twiggy:"
+    },
+    {
+      "term": "sushi",
+      "synonyms": ["tacos", "burrito", "ramen", "thai curry"],
+      "kind": "category",
+      "target_family_ids": [],
+      "message": "That cuisine isn't on Twiggy yet."
+    },
+    {
+      "term": "tea",
+      "synonyms": ["chai", "coffee", "cold coffee", "juice", "lassi", "soft drink", "water"],
+      "kind": "unsupported",
+      "target_family_ids": [],
+      "message": "Drinks aren't on Twiggy's menu yet."
+    },
+    {
+      "term": "beer",
+      "synonyms": ["wine", "alcohol", "liquor"],
+      "kind": "unsupported",
+      "target_family_ids": [],
+      "message": "Twiggy can't deliver alcohol."
+    },
+    {
+      "term": "groceries",
+      "synonyms": ["vegetables", "milk packet", "medicine"],
+      "kind": "unsupported",
+      "target_family_ids": [],
+      "message": "Twiggy delivers restaurant food only."
+    }
+  ]
+}

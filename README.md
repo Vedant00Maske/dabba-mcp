@@ -6,8 +6,6 @@ A food-ordering backend with a remote MCP server (`/mcp`) and Genie, a web agent
 - **MCP server** with 13 tools, so any MCP client (Claude, Cursor, MCP Inspector) can search and order safely.
 - **Genie**, a chat agent with confirmation enforced in code, constraints that persist across turns, a grounding check on every reply, Hinglish, voice, and time-of-day and weather suggestions.
 
-How it fits together: [ARCHITECTURE.md](ARCHITECTURE.md).
-
 **Live URL:** not deployed yet (production deploy on Vercel + Neon is pending).
 
 ## Run locally
@@ -110,7 +108,7 @@ All values are rounded up to whole minutes. Average speeds per city are in the `
 - **Hinglish.** "kuch teekha veg chahiye 300 ke andar" works. Dish aliases such as golgappe, puchka, chhole and jhinga are understood, and Genie replies in Hinglish when you write in it.
 - **Voice.** In Chrome and Edge, 🎤 turns speech into a message. The language button switches between English (India) and Hindi recognition, and 🔈 reads replies aloud. Speech recognition runs on the browser maker's service.
 - **Suggestions.** The greeting chips follow the time of day and the weather in your city ("Raining in Pune — something hot?").
-- **Dish facts.** Usual ingredients, "may contain" warnings and calorie estimates come from curated public sources; see [data/enrichment/SOURCES.md](data/enrichment/SOURCES.md).
+- **Dish facts.** Usual ingredients, "may contain" warnings and calorie estimates come from curated public sources (see Attributions below).
 
 ## Checks
 
@@ -136,7 +134,7 @@ The agent is scored with deterministic graders and a scripted user on:
 - a 10-case hallucination suite;
 - 6 Hinglish cases.
 
-Each run is written to `evals/results/` and analysed in [evals/FAILURES.md](evals/FAILURES.md). Provider quota errors are reported as "not graded", not as failures.
+Each run is written to `evals/results/`. Provider quota errors are reported as "not graded", not as failures.
 
 <!-- prettier-ignore-start -->
 <!-- EVAL:START -->
@@ -153,7 +151,7 @@ Latest run: 2026-12-22, model `google:gemini-3.5-flash-lite`, temperature 0, 40 
 - `data/raw`: the supplied dataset (120 restaurants, 3,000 dishes, 40 intents), checked by `pnpm data:verify`.
 - `data/enrichment/dish_facts.v1.json`: facts for the 46 dish types.
   - It covers aliases, course, usual ingredients, "may contain" and Jain conflicts with confidence levels, nutrition ranges and photos.
-  - Rebuild with `pnpm enrich:fetch && pnpm enrich:build`. Every family is reviewed by a person (`REVIEW.md`) before it is marked `reviewed: true`.
+  - Rebuild with `pnpm enrich:fetch && pnpm enrich:build`. Every family is reviewed by a person before it is marked `reviewed: true`.
 - `data/enrichment/redirects.v1.json`: answers for dishes Twiggy doesn't sell (pizza, momos…) with safe alternatives.
 
 ## Attributions

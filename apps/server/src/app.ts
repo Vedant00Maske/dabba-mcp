@@ -9,6 +9,7 @@ import { registerCatalogueRoutes } from './http/catalogue-routes.js';
 import { registerEvalRoutes } from './http/eval-routes.js';
 import { registerOrderRoutes } from './http/order-routes.js';
 import { registerMcpRoutes } from './http/mcp-routes.js';
+import { registerChatRoutes } from './http/chat-routes.js';
 import { registerSweep } from './plugins/sweep.js';
 
 export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
@@ -42,6 +43,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   registerCartRoutes(app, deps);
   registerOrderRoutes(app, deps);
   registerMcpRoutes(app, deps);
+  registerChatRoutes(app, deps);
   registerSweep(app, deps);
   return app;
 }

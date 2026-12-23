@@ -47,7 +47,7 @@ const DATASET_ALLERGENS = new Set([
   'shellfish',
 ]);
 const label = (a: string) => a.replace(/_/g, ' ');
-const containsWord = (haystack: string, term: string) =>
+export const containsWord = (haystack: string, term: string) =>
   new RegExp(`(^|[^a-z])${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(e?s)?([^a-z]|$)`).test(
     haystack.toLowerCase(),
   );

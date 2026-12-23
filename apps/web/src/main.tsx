@@ -1,24 +1,75 @@
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import './index.css';
+import { AuthProvider, useAuth } from './lib/auth';
+import { Layout, SettingsLayout } from './components/Layout';
+import { Login, Signup } from './pages/Auth';
+import { Chat } from './pages/Chat';
+import { OrderDetail, Orders } from './pages/Orders';
+import { ProfileSettings } from './pages/settings/Profile';
+import { MemorySettings } from './pages/settings/Memory';
+import { ConnectSettings } from './pages/settings/Connect';
+import { SecuritySettings } from './pages/settings/Security';
 
-function App() {
-  const [health, setHealth] = useState('checking…');
-  useEffect(() => {
-    fetch('/api/healthz')
-      .then((r) => r.json())
-      .then((b: { ok: boolean }) => setHealth(b.ok ? 'API ok' : 'API not ok'))
-      .catch(() => setHealth('API unreachable'));
-  }, []);
-  return (
-    <main>
-      <h1>Twiggy Genie</h1>
-      <p>{health}</p>
-    </main>
-  );
+function Protected({ children }: { children: ReactNode }) {
+  const { profile, loading } = useAuth();
+  if (loading) return <div className="p-8 text-stone-500">Loading…</div>;
+  return profile ? children : <Navigate to="/login" replace />;
 }
+function GuestOnly({ children }: { children: ReactNode }) {
+  const { profile, loading } = useAuth();
+  if (loading) return null;
+  return profile ? <Navigate to="/" replace /> : children;
+}
+
+const router = createBrowserRouter([
+  {
+    path: '/login',
+    element: (
+      <GuestOnly>
+        <Login />
+      </GuestOnly>
+    ),
+  },
+  {
+    path: '/signup',
+    element: (
+      <GuestOnly>
+        <Signup />
+      </GuestOnly>
+    ),
+  },
+  {
+    element: (
+      <Protected>
+        <Layout />
+      </Protected>
+    ),
+    children: [
+      { path: '/', element: <Chat /> },
+      { path: '/orders', element: <Orders /> },
+      { path: '/orders/:id', element: <OrderDetail /> },
+      {
+        path: '/settings',
+        element: <SettingsLayout />,
+        children: [
+          { index: true, element: <Navigate to="profile" replace /> },
+          { path: 'profile', element: <ProfileSettings /> },
+          { path: 'memory', element: <MemorySettings /> },
+          { path: 'connect', element: <ConnectSettings /> },
+          { path: 'security', element: <SecuritySettings /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+]);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );

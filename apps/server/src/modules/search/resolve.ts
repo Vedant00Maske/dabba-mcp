@@ -17,6 +17,8 @@ export type Attributes = {
   spiceMin?: number;
   spiceMax?: number;
   sortByPrice?: boolean;
+  tags?: Array<'light' | 'filling' | 'high_protein'>;
+  meal?: 'breakfast' | 'lunch' | 'dinner' | 'snack';
   unknown?: string[];
 };
 export type Resolution = {
@@ -52,18 +54,15 @@ const ATTRIBUTES: Record<string, Attributes> = {
   cheap: { sortByPrice: true },
   budget: { sortByPrice: true },
   affordable: { sortByPrice: true },
+  light: { tags: ['light'] },
+  filling: { tags: ['filling'] },
+  protein: { tags: ['high_protein'] },
+  breakfast: { meal: 'breakfast' },
+  lunch: { meal: 'lunch' },
+  dinner: { meal: 'dinner' },
+  snack: { meal: 'snack' },
 };
-const NEEDS_ENRICHMENT = [
-  'light',
-  'filling',
-  'crispy',
-  'fried',
-  'protein',
-  'breakfast',
-  'lunch',
-  'dinner',
-  'snack',
-];
+const NEEDS_ENRICHMENT = ['crispy', 'fried'];
 
 const base = (query: string): Resolution => ({
   match: { type: 'none', query, available: false, interpreted_as: null, message: null },
@@ -310,7 +309,8 @@ export function resolveQuery(cat: Catalogue, city: string, rawQuery: string): Re
   const hits: string[] = [];
   for (const [word, a] of Object.entries(ATTRIBUTES).sort((x, y) => y[0].length - x[0].length)) {
     if (containsPhrase(q, word) && !hits.some((h) => h.includes(word))) {
-      Object.assign(attrs, a);
+      const tags = [...(attrs.tags ?? []), ...(a.tags ?? [])];
+      Object.assign(attrs, a, tags.length ? { tags } : {});
       hits.push(word);
     }
   }

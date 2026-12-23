@@ -66,6 +66,26 @@ const EnvSchema = z.object({
   SWEEP_MIN_INTERVAL_SECONDS: z.coerce.number().min(1).default(10),
   EVENTS_STREAM_SECONDS: z.coerce.number().int().min(1).max(280).default(240),
   CRON_SECRET: z.string().min(16).optional(),
+
+  // Genie (PLAN.md 12, 20.4). 32-byte key, base64; encrypts pending confirmation tokens.
+  APP_ENCRYPTION_KEY: z
+    .string()
+    .optional()
+    .refine((s) => !s || Buffer.from(s, 'base64').length === 32, 'must be 32 bytes, base64'),
+  LLM_PRIMARY: z
+    .string()
+    .regex(/^(google|groq):.+$/)
+    .default('google:gemini-3.5-flash-lite'),
+  LLM_FALLBACK: z
+    .string()
+    .regex(/^(google|groq):.+$/)
+    .default('groq:openai/gpt-oss-120b'),
+  LLM_MAX_STEPS: z.coerce.number().int().min(1).max(20).default(8),
+  LLM_TIMEOUT_MS: z.coerce.number().int().min(1000).default(20000),
+  LLM_TEMPERATURE: z.coerce.number().min(0).max(1).default(0.2),
+  CHAT_DAILY_QUOTA: z.coerce.number().int().min(1).default(150),
+  // Context (PLAN.md 9.11): fixes the weather for demos and evals instead of calling Open-Meteo.
+  CONTEXT_PIN: z.enum(['none', 'clear', 'rain', 'hot', 'cold']).optional(),
 });
 
 export type Config = z.infer<typeof EnvSchema>;

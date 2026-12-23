@@ -39,6 +39,7 @@ export async function startHarness(env: Record<string, string> = {}): Promise<Ha
     ALLOWED_ORIGINS: ORIGIN,
     RATE_LIMITS_ENABLED: 'false',
     SWEEP_ENABLED: 'false',
+    APP_ENCRYPTION_KEY: Buffer.alloc(32, 9).toString('base64'),
     ...env,
   });
   const deps: AppDeps = { config, db, catalogue: createCatalogue(snapshot), now: () => clock.now };

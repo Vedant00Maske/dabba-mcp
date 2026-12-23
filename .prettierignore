@@ -3,3 +3,8 @@ data/raw/
 apps/server/generated/
 dist/
 coverage/
+evals/results/
+data/enrichment/.cache/
+data/enrichment/dish_facts.v1.json
+data/enrichment/REVIEW.md
+data/enrichment/SOURCES.md

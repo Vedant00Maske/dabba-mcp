@@ -28,6 +28,24 @@ describe('migrations + seed', () => {
     expect(meta!.value).toBe(buildSnapshot(ds).version);
   });
 
+  it('stores enrichment on dish_families and records enrichment_version (M8)', async () => {
+    const [pbm] = await rows<{
+      may_contain: unknown;
+      aliases: string[];
+      enrichment_version: string;
+    }>(
+      sql`SELECT may_contain, aliases, enrichment_version FROM dish_families WHERE id = 'paneer-butter-masala'`,
+    );
+    expect(pbm!.aliases).toContain('paneer makhani');
+    expect(pbm!.may_contain).toContainEqual(
+      expect.objectContaining({ allergen: 'tree_nut', confidence: 'high' }),
+    );
+    const [meta] = await rows<{ value: string }>(
+      sql`SELECT value FROM app_meta WHERE key = 'enrichment_version'`,
+    );
+    expect(meta!.value).toBe(pbm!.enrichment_version);
+  });
+
   it('flags the 8 injected restaurants and stores a clean description', async () => {
     const flagged = await rows<{
       id: string;

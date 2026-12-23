@@ -9,3 +9,5 @@ coverage/
 .DS_Store
 apps/server/generated/
 evals/results/*.tmp
+data/enrichment/.cache/
+apps/web/public/dishes/

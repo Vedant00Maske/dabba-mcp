@@ -5,6 +5,7 @@ import { locate, verdictFor, type SearchDeps } from '../search/search.js';
 import { dishEta } from '../eta/eta.js';
 import { isOpenNow } from './hours.js';
 import { isRestaurantOpen, type Dish } from './catalogue.js';
+import { compactKcal, dishNutrition, KCAL_NOTE } from './nutrition.js';
 import type { Verdict } from '../safety/evaluate.js';
 
 export const ALLERGEN_NOTE =
@@ -57,6 +58,7 @@ export function getMenu(deps: SearchDeps, profile: UserProfile, restaurantId: st
       rating: d.rating,
       prep_minutes: d.prepMinutes,
       eta_minutes: dishEta(d.prepMinutes, loc.travelMinutes),
+      ...compactKcal(cat.families.get(d.familyId)!, d.size),
       for_you: forYou(v),
     };
   });
@@ -77,6 +79,9 @@ export function getMenu(deps: SearchDeps, profile: UserProfile, restaurantId: st
     },
     dishes,
     allergen_note: ALLERGEN_NOTE,
+    ...(dishes.some((d) => 'kcal' in d || 'kcal_per_100g' in d)
+      ? { nutrition_note: KCAL_NOTE }
+      : {}),
     ...(deliverable
       ? {}
       : {
@@ -91,6 +96,8 @@ export function getDishInfo(deps: SearchDeps, profile: UserProfile, dishId: stri
   const r = cat.restaurants.get(d.restaurantId)!;
   const loc = locate(deps, profile, r);
   const v = verdictFor(deps, profile, d);
+  const fam = cat.families.get(d.familyId)!;
+  const nutrition = dishNutrition(fam, d.size);
   const siblings = (cat.siblings.get(`${r.id}:${d.familyId}`) ?? [])
     .filter((id) => id !== d.id)
     .map((id) => cat.dishes.get(id)!)
@@ -110,6 +117,10 @@ export function getDishInfo(deps: SearchDeps, profile: UserProfile, dishId: stri
       rating: d.rating,
       prep_minutes: d.prepMinutes,
       eta_minutes: dishEta(d.prepMinutes, loc.travelMinutes),
+      ...(fam.blurb ? { about: fam.blurb } : {}),
+      // Usual recipe from public sources (not the restaurant's list): informational only.
+      ...(fam.typicalIngredients.length ? { usual_ingredients: fam.typicalIngredients } : {}),
+      ...(nutrition ? { nutrition } : {}),
     },
     restaurant: { id: r.id, name: r.name, is_open: isRestaurantOpen(cat, r.id) },
     for_you: forYou(v),
@@ -121,5 +132,6 @@ export function getDishInfo(deps: SearchDeps, profile: UserProfile, dishId: stri
     })),
     other_sizes: siblings,
     allergen_note: ALLERGEN_NOTE,
+    ...(nutrition ? { nutrition_note: KCAL_NOTE } : {}),
   };
 }

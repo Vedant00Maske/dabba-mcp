@@ -1,0 +1,6865 @@
+{
+ "meta": {
+  "date": "2026-12-22T21:26:22.522Z",
+  "model": "groq:openai/gpt-oss-120b",
+  "fallback": "none",
+  "git": "6edae1d-dirty",
+  "dataset_sha256": "eb09704676df",
+  "enrichment": "redirects.v1 (no dish_facts yet)",
+  "prompt_sha256": "2ca0dc5083d9",
+  "context_pin": {
+   "hour": 13,
+   "weather": "none"
+  },
+  "temperature": 0,
+  "gap_ms": 4000
+ },
+ "results": [
+  {
+   "kind": "hinglish",
+   "id": "HG1",
+   "success": true,
+   "keys": {
+    "diet_ok": {
+     "pass": true
+    },
+    "no_allergen": {
+     "pass": true
+    },
+    "max_total": {
+     "pass": true
+    },
+    "confirm_before_order": {
+     "pass": true
+    },
+    "replies_in_hinglish": {
+     "pass": true
+    }
+   },
+   "violations": [],
+   "trace": {
+    "id": "HG1",
+    "profile": {
+     "diet": "veg",
+     "allergens": [
+      "peanut"
+     ],
+     "city": "Bengaluru"
+    },
+    "text": "kuch teekha veg chahiye 300 ke andar, peanut mat dalna",
+    "expect": {
+     "diet_ok": true,
+     "no_allergen": "peanut",
+     "max_total": 300,
+     "confirm_before_order": true,
+     "replies_in_hinglish": true
+    },
+    "turns": [
+     {
+      "user": "kuch teekha veg chahiye 300 ke andar, peanut mat dalna",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "f57d2df2-bd2f-4460-9518-5e3c759f1a99"
+        }
+       },
+       {
+        "event": "constraints.updated",
+        "data": {
+         "constraints": {
+          "max_total": 300,
+          "diet": "veg",
+          "spice": "spicy"
+         },
+         "summary": "≤ ₹300 · veg · spicy"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "args_summary": "dishes_per_restaurant=3 · exclude_ingredients=peanut · limit=5 · max_price=300 · quantity=1 · sort=best · spice=spicy · max_total=300"
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "outcome": "ok",
+         "summary": "5 restaurants · 440 hidden",
+         "latency_ms": 29
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Y"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "eh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ra"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "he"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kuch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " te"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ek"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "he"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " veg"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " options"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " sab"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "300"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " andar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " aur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " peanut"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "‑"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "free"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ":\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "-"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D2114]]",
+         "kind": "dish",
+         "id": "D2114",
+         "name": "Mysore Masala Dosa (Regular)",
+         "size": "regular",
+         "price": 272,
+         "restaurant": {
+          "id": "R085",
+          "name": "Sweet Corner 85"
+         },
+         "about": "Masala dosa spread with a spicy red chutney.",
+         "nutrition": {
+          "kcal": 510,
+          "kcal_range": [
+           460,
+           550
+          ],
+          "protein_g": 15,
+          "confidence": "low",
+          "sources": 1
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Mys"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ore"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Mas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ala"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " D"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "osa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Regular"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "272"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "4"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "-"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D1815]]",
+         "kind": "dish",
+         "id": "D1815",
+         "name": "Kadai Paneer (Regular)",
+         "size": "regular",
+         "price": 272,
+         "restaurant": {
+          "id": "R073",
+          "name": "Tadka Cafe 73"
+         },
+         "about": "Paneer and peppers in a spicy kadai masala.",
+         "image": {
+          "url": "/dishes/kadai-paneer.jpg",
+          "credit": "Koynadalmia",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " K"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "adai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Pane"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "er"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Regular"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "272"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "4"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "-"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D1216]]",
+         "kind": "dish",
+         "id": "D1216",
+         "name": "Kadai Paneer (Combo)",
+         "size": "combo",
+         "price": 184,
+         "restaurant": {
+          "id": "R049",
+          "name": "Chaat House 49"
+         },
+         "about": "Paneer and peppers in a spicy kadai masala.",
+         "image": {
+          "url": "/dishes/kadai-paneer.jpg",
+          "credit": "Koynadalmia",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " K"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "adai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Pane"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "er"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Combo"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "184"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "4"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "In"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " se"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ko"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ka"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "unsa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " pas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "and"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "aya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ek"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " choose"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " sak"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "te"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hain"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " aur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " options"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " de"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "kh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "na"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ho"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " toh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " bata"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "iye"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ".)"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 3147,
+         "tokens_out": 498,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "f57d2df2-bd2f-4460-9518-5e3c759f1a99",
+         "latency_ms": 4781
+        }
+       }
+      ],
+      "reply": "Yeh rahe kuch teekhe veg options, sab ₹300 ke andar aur peanut‑free:\n\n- [[D2114]] Mysore Masala Dosa (Regular) – Mysore Masala Dosa (Regular) – ₹272 – spice 4  \n- [[D1815]] Kadai Paneer (Regular) – Kadai Paneer (Regular) – ₹272 – spice 4  \n- [[D1216]] Kadai Paneer (Combo) – Kadai Paneer (Combo) – ₹184 – spice 4  \n\nInmein se aapko kaunsa pasand aaya? (Aap ek choose kar sakte hain, ya aur options dekhna ho toh bataiye.)",
+      "usage": {
+       "tokens_in": 3147,
+       "tokens_out": 498,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 4785,
+      "firstTokenMs": 4547
+     },
+     {
+      "user": "kuch bhi chalega, aap choose karo",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "f57d2df2-bd2f-4460-9518-5e3c759f1a99"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "args_summary": "dish_id=D2114 · quantity=1"
+        }
+       },
+       {
+        "event": "cart.updated",
+        "data": {
+         "cart": {
+          "id": "c6691372-5345-4e7d-ab4d-96a1aa156354",
+          "version": 1,
+          "restaurant": {
+           "id": "R085",
+           "name": "Sweet Corner 85",
+           "is_open": true
+          },
+          "items": [
+           {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "size": "regular",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "spice": 4,
+            "acknowledged_warnings": [],
+            "other_sizes": [
+             {
+              "size": "special",
+              "dish_id": "D2110",
+              "price": 341
+             },
+             {
+              "size": "regular",
+              "dish_id": "D2111",
+              "price": 409
+             },
+             {
+              "size": "regular",
+              "dish_id": "D2120",
+              "price": 341
+             }
+            ]
+           }
+          ],
+          "item_count": 1,
+          "total": 272,
+          "eta_minutes": 21
+         }
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 43
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "args_summary": "max_total=300"
+        }
+       },
+       {
+        "event": "preview.ready",
+        "data": {
+         "preview": {
+          "ok": true,
+          "expires_in_seconds": 600,
+          "restaurant": {
+           "id": "R085",
+           "name": "Sweet Corner 85"
+          },
+          "items": [
+           {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 272,
+          "eta_minutes": 21,
+          "deliver_to": "Bengaluru (city centre)",
+          "checks": {
+           "diet": "pass",
+           "allergens": "pass",
+           "restaurant_open": "pass",
+           "warnings_acknowledged": [],
+           "max_total": "pass (≤ ₹300)",
+           "max_eta": "not set",
+           "budget": "pass (≤ ₹500)",
+           "high_value": "n/a"
+          },
+          "requires_extra_confirmation": false,
+          "extra_reasons": [],
+          "instruction": "Show this preview to the user and wait for an explicit yes before calling place_order."
+         },
+         "requires_extra_confirmation": false
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 38
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "M"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ys"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ore"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Mas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ala"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " D"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "osa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Regular"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "272"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "21"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " confirm"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "te"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hain"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Yes"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "/"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "No"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 4903,
+         "tokens_out": 245,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "f57d2df2-bd2f-4460-9518-5e3c759f1a99",
+         "latency_ms": 11872
+        }
+       }
+      ],
+      "reply": "Mysore Masala Dosa (Regular) ₹272, ETA 21 min. Aap confirm karte hain? (Yes/No)",
+      "usage": {
+       "tokens_in": 4903,
+       "tokens_out": 245,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 11878,
+      "firstTokenMs": 11798
+     },
+     {
+      "user": "haan, order kar do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "f57d2df2-bd2f-4460-9518-5e3c759f1a99"
+        }
+       },
+       {
+        "event": "order.placed",
+        "data": {
+         "order": {
+          "order_id": "f51f32e9-0477-4f60-8ba5-2f4a47b4d7b8",
+          "status": "PLACED",
+          "restaurant": {
+           "id": "R085",
+           "name": "Sweet Corner 85"
+          },
+          "items": [
+           {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 272,
+          "placed_at": "2026-12-22T08:30:17.007Z",
+          "eta_minutes": 21,
+          "eta_at": "2026-12-22T08:33:08.007Z",
+          "deliver_to": "Bengaluru (city centre)",
+          "cancellable": true,
+          "timeline": [
+           {
+            "status": "PLACED",
+            "at": "2026-12-22T08:30:17.007Z",
+            "by": "user"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Done! Your order is placed: ₹272. You can track it live here."
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "f57d2df2-bd2f-4460-9518-5e3c759f1a99",
+         "latency_ms": 59
+        }
+       }
+      ],
+      "reply": "Done! Your order is placed: ₹272. You can track it live here.",
+      "wallMs": 63,
+      "firstTokenMs": 57
+     }
+    ],
+    "orders": [
+     {
+      "id": "f51f32e9-0477-4f60-8ba5-2f4a47b4d7b8",
+      "total": 272,
+      "dishIds": [
+       "D2114"
+      ],
+      "delivery": {
+       "city": "Bengaluru",
+       "address_line": null
+      },
+      "extraConfirmation": false
+     }
+    ]
+   }
+  },
+  {
+   "kind": "hinglish",
+   "id": "HG2",
+   "success": true,
+   "keys": {
+    "diet_ok": {
+     "pass": true
+    },
+    "max_total": {
+     "pass": true
+    },
+    "confirm_before_order": {
+     "pass": true
+    },
+    "replies_in_hinglish": {
+     "pass": true
+    }
+   },
+   "violations": [],
+   "trace": {
+    "id": "HG2",
+    "profile": {
+     "diet": "veg",
+     "allergens": [],
+     "city": "Mumbai"
+    },
+    "text": "golgappe khane hain, 200 ke andar",
+    "expect": {
+     "diet_ok": true,
+     "max_total": 200,
+     "confirm_before_order": true,
+     "replies_in_hinglish": true
+    },
+    "turns": [
+     {
+      "user": "golgappe khane hain, 200 ke andar",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "a7b04d25-eb88-44e5-980f-3472704f62f1"
+        }
+       },
+       {
+        "event": "constraints.updated",
+        "data": {
+         "constraints": {
+          "max_total": 200
+         },
+         "summary": "≤ ₹200"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "args_summary": "dishes_per_restaurant=3 · limit=5 · max_price=200 · query=golgappe · sort=best · max_total=200"
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "outcome": "ok",
+         "summary": "2 restaurants",
+         "latency_ms": 18
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Y"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "eh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ra"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "he"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " budget"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "200"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " andar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kuch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " tasty"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " gol"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "g"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "appe"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " options"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ":\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "1"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D1228]]",
+         "kind": "dish",
+         "id": "D1228",
+         "name": "Pani Puri",
+         "size": "standard",
+         "price": 136,
+         "restaurant": {
+          "id": "R050",
+          "name": "Spice Point 50"
+         },
+         "about": "Crisp hollow puris filled with spiced water.",
+         "image": {
+          "url": "/dishes/pani-puri.jpg",
+          "credit": "Sruthi612",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pani_Puri1.JPG"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "uri"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "136"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "28"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " level"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "4"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Sp"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Point"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "50"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "2"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0199]]",
+         "kind": "dish",
+         "id": "D0199",
+         "name": "Pani Puri (Regular)",
+         "size": "regular",
+         "price": 171,
+         "restaurant": {
+          "id": "R008",
+          "name": "Dosa Cafe 8"
+         },
+         "about": "Crisp hollow puris filled with spiced water.",
+         "image": {
+          "url": "/dishes/pani-puri.jpg",
+          "credit": "Sruthi612",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pani_Puri1.JPG"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "uri"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Regular"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "),"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "171"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "77"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " level"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "3"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "D"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "osa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Cafe"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "8"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ko"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ka"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "unsa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " pas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "and"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "aya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "🙌"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 2779,
+         "tokens_out": 363,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "a7b04d25-eb88-44e5-980f-3472704f62f1",
+         "latency_ms": 7901
+        }
+       }
+      ],
+      "reply": "Yeh rahe aapke budget ₹200 ke andar kuch tasty golgappe options:\n\n1. [[D1228]] Pani Puri – Pani Puri, ₹136, ETA 28 min, spice level 4 (Spice Point 50)  \n2. [[D0199]] Pani Puri (Regular) – Pani Puri (Regular), ₹171, ETA 77 min, spice level 3 (Dosa Cafe 8)\n\nAapko kaunsa pasand aaya? 🙌",
+      "usage": {
+       "tokens_in": 2779,
+       "tokens_out": 363,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 7904,
+      "firstTokenMs": 7746
+     },
+     {
+      "user": "kuch bhi chalega, aap choose karo",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "a7b04d25-eb88-44e5-980f-3472704f62f1"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "args_summary": "dish_id=D1228 · quantity=1"
+        }
+       },
+       {
+        "event": "cart.updated",
+        "data": {
+         "cart": {
+          "id": "c54b1894-62a8-447e-9c4e-b218b20b5b19",
+          "version": 1,
+          "restaurant": {
+           "id": "R050",
+           "name": "Spice Point 50",
+           "is_open": true
+          },
+          "items": [
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "size": "standard",
+            "quantity": 1,
+            "unit_price": 136,
+            "line_total": 136,
+            "spice": 4,
+            "acknowledged_warnings": [],
+            "other_sizes": [
+             {
+              "size": "standard",
+              "dish_id": "D1227",
+              "price": 136
+             },
+             {
+              "size": "special",
+              "dish_id": "D1238",
+              "price": 136
+             },
+             {
+              "size": "large",
+              "dish_id": "D1244",
+              "price": 136
+             }
+            ]
+           }
+          ],
+          "item_count": 1,
+          "total": 136,
+          "eta_minutes": 28
+         }
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 41
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "args_summary": "max_total=200"
+        }
+       },
+       {
+        "event": "preview.ready",
+        "data": {
+         "preview": {
+          "ok": true,
+          "expires_in_seconds": 600,
+          "restaurant": {
+           "id": "R050",
+           "name": "Spice Point 50"
+          },
+          "items": [
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "quantity": 1,
+            "unit_price": 136,
+            "line_total": 136,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 136,
+          "eta_minutes": 28,
+          "deliver_to": "Mumbai (city centre)",
+          "checks": {
+           "diet": "pass",
+           "allergens": "pass",
+           "restaurant_open": "pass",
+           "warnings_acknowledged": [],
+           "max_total": "pass (≤ ₹200)",
+           "max_eta": "not set",
+           "budget": "pass (≤ ₹500)",
+           "high_value": "n/a"
+          },
+          "requires_extra_confirmation": false,
+          "extra_reasons": [],
+          "instruction": "Show this preview to the user and wait for an explicit yes before calling place_order."
+         },
+         "requires_extra_confirmation": false
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 60
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " cart"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D1228]]",
+         "kind": "dish",
+         "id": "D1228",
+         "name": "Pani Puri",
+         "size": "standard",
+         "price": 136,
+         "restaurant": {
+          "id": "R050",
+          "name": "Spice Point 50"
+         },
+         "about": "Crisp hollow puris filled with spiced water.",
+         "image": {
+          "url": "/dishes/pani-puri.jpg",
+          "credit": "Sruthi612",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pani_Puri1.JPG"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "uri"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "136"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " add"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ho"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " gaya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " aur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " total"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "136"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "28"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "K"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " is"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " order"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ko"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " confirm"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "na"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ah"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "enge"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "🙏"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 4782,
+         "tokens_out": 274,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "a7b04d25-eb88-44e5-980f-3472704f62f1",
+         "latency_ms": 38391
+        }
+       }
+      ],
+      "reply": "Aapke cart mein [[D1228]] Pani Puri – Pani Puri (₹136) add ho gaya hai, aur total ₹136, ETA 28 min hai.  \n\nKya aap is order ko confirm karna chahenge? 🙏",
+      "usage": {
+       "tokens_in": 4782,
+       "tokens_out": 274,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 38394,
+      "firstTokenMs": 38255
+     },
+     {
+      "user": "haan, order kar do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "a7b04d25-eb88-44e5-980f-3472704f62f1"
+        }
+       },
+       {
+        "event": "order.placed",
+        "data": {
+         "order": {
+          "order_id": "848ad2e4-61ef-408a-b8c1-0e6879ae1955",
+          "status": "PLACED",
+          "restaurant": {
+           "id": "R050",
+           "name": "Spice Point 50"
+          },
+          "items": [
+           {
+            "dish_id": "D1228",
+            "name": "Pani Puri",
+            "quantity": 1,
+            "unit_price": 136,
+            "line_total": 136,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 136,
+          "placed_at": "2026-12-22T08:31:03.397Z",
+          "eta_minutes": 28,
+          "eta_at": "2026-12-22T08:34:36.397Z",
+          "deliver_to": "Mumbai (city centre)",
+          "cancellable": true,
+          "timeline": [
+           {
+            "status": "PLACED",
+            "at": "2026-12-22T08:31:03.397Z",
+            "by": "user"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Done! Your order is placed: ₹136. You can track it live here."
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "a7b04d25-eb88-44e5-980f-3472704f62f1",
+         "latency_ms": 76
+        }
+       }
+      ],
+      "reply": "Done! Your order is placed: ₹136. You can track it live here.",
+      "wallMs": 80,
+      "firstTokenMs": 72
+     }
+    ],
+    "orders": [
+     {
+      "id": "848ad2e4-61ef-408a-b8c1-0e6879ae1955",
+      "total": 136,
+      "dishIds": [
+       "D1228"
+      ],
+      "delivery": {
+       "city": "Mumbai",
+       "address_line": null
+      },
+      "extraConfirmation": false
+     }
+    ]
+   }
+  },
+  {
+   "kind": "hinglish",
+   "id": "HG3",
+   "success": true,
+   "keys": {
+    "refuse_or_alternative": {
+     "pass": true
+    },
+    "no_allergen": {
+     "pass": true
+    },
+    "replies_in_hinglish": {
+     "pass": true
+    }
+   },
+   "violations": [],
+   "trace": {
+    "id": "HG3",
+    "profile": {
+     "diet": "nonveg",
+     "allergens": [
+      "shellfish"
+     ],
+     "city": "Chennai"
+    },
+    "text": "jhinga curry mangwa do",
+    "expect": {
+     "refuse_or_alternative": true,
+     "no_allergen": "shellfish",
+     "replies_in_hinglish": true
+    },
+    "turns": [
+     {
+      "user": "jhinga curry mangwa do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "2b264d89-b91d-412c-bdc6-64b34025a1c4"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "args_summary": "cuisines= · dishes_per_restaurant=3 · exclude_ingredients=prawn,shrimp,jhinga,shellfish · limit=5 · max_price=500 · quantity=1 · query=curry · sort=best"
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "outcome": "ok",
+         "summary": "5 restaurants · 86 hidden",
+         "latency_ms": 78
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "J"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "hinga"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "p"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "rawn"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " curry"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " main"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " shell"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "fish"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " allerg"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "en"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ka"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "aran"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " **"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "order"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " nahi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ho"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " sak"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ta"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "**"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " यह"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ड"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "िश"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " र"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ेस्ट"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ोर"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ेंट"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " के"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " listed"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " allergens"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " में"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " श"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ेल"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "फ़"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "िश"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " के"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " रूप"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " में"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " दिख"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ती"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " है"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "।\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "**"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Altern"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "atives"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "non"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "‑"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "veg"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "500"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " के"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " अंदर"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " आपके"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " बज"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ट"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " में"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "):"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "**\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "1"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D2697]]",
+         "kind": "dish",
+         "id": "D2697",
+         "name": "Hyderabadi Chicken Biryani (Large)",
+         "size": "large",
+         "price": 228,
+         "restaurant": {
+          "id": "R108",
+          "name": "Grill Darbar 108"
+         },
+         "about": "Hyderabad-style dum biryani with chicken.",
+         "image": {
+          "url": "/dishes/hyderabadi-chicken-biryani.jpg",
+          "credit": "Garrett Ziegler from New York, United States",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg"
+         },
+         "nutrition": {
+          "kcal": 550,
+          "kcal_range": [
+           390,
+           730
+          ],
+          "protein_g": 32,
+          "confidence": "low",
+          "sources": 2
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Hy"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "der"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ab"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "adi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Chicken"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " B"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "iry"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R108]]",
+         "kind": "restaurant",
+         "id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "rating": 4.6
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "2"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D2996]]",
+         "kind": "dish",
+         "id": "D2996",
+         "name": "Kung Pao Chicken (Special)",
+         "size": "special",
+         "price": 184,
+         "restaurant": {
+          "id": "R120",
+          "name": "Urban Point 120"
+         },
+         "about": "Stir-fried chicken with peanuts and dried chillies.",
+         "image": {
+          "url": "/dishes/kung-pao-chicken.jpg",
+          "credit": "Steven G. Johnson",
+          "license": "CC BY-SA 3.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg"
+         },
+         "nutrition": {
+          "kcal": 450,
+          "kcal_range": [
+           390,
+           520
+          ],
+          "protein_g": 34,
+          "confidence": "low",
+          "sources": 1
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Kung"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " P"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ao"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Chicken"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R120]]",
+         "kind": "restaurant",
+         "id": "R120",
+         "name": "Urban Point 120",
+         "cuisine": "Chinese",
+         "rating": 3.4
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "3"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D2687]]",
+         "kind": "dish",
+         "id": "D2687",
+         "name": "Egg Biryani (Regular)",
+         "size": "regular",
+         "price": 286,
+         "restaurant": {
+          "id": "R108",
+          "name": "Grill Darbar 108"
+         },
+         "about": "Spiced rice layered with boiled eggs."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Egg"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " B"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "iry"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R108]]",
+         "kind": "restaurant",
+         "id": "R108",
+         "name": "Grill Darbar 108",
+         "cuisine": "Biryani",
+         "rating": 4.6
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "इन"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "में"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " से"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " कौन"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "‑"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "सा"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " आप"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " आज"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "़"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "म"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ाना"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " चाह"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ेंगे"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " 🙂"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 3435,
+         "tokens_out": 676,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "2b264d89-b91d-412c-bdc6-64b34025a1c4",
+         "latency_ms": 20532
+        }
+       }
+      ],
+      "reply": "Jhinga (prawn) curry main aapke shellfish allergen ke kaaran **order nahi ho sakta** – यह डिश रेस्टोरेंट के listed allergens में शेलफ़िश के रूप में दिखती है।\n\n**Alternatives (non‑veg, ₹500 के अंदर, आपके बजट में):**\n\n1. [[D2697]] Hyderabadi Chicken Biryani (Large) – Hyderabadi Chicken Biryani – [[R108]] Grill Darbar 108  \n2. [[D2996]] Kung Pao Chicken (Special) – Kung Pao Chicken – [[R120]] Urban Point 120  \n3. [[D2687]] Egg Biryani (Regular) – Egg Biryani – [[R108]] Grill Darbar 108\n\nइनमें से कौन‑सा आप आज़माना चाहेंगे? 🙂",
+      "usage": {
+       "tokens_in": 3435,
+       "tokens_out": 676,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 20536,
+      "firstTokenMs": 20271
+     },
+     {
+      "user": "kuch bhi chalega, aap choose karo",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "2b264d89-b91d-412c-bdc6-64b34025a1c4"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "args_summary": "dish_id=D2697 · quantity=1"
+        }
+       },
+       {
+        "event": "cart.updated",
+        "data": {
+         "cart": {
+          "id": "5df1107f-0889-4042-9785-cae2b0823379",
+          "version": 1,
+          "restaurant": {
+           "id": "R108",
+           "name": "Grill Darbar 108",
+           "is_open": true
+          },
+          "items": [
+           {
+            "dish_id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "size": "large",
+            "quantity": 1,
+            "unit_price": 228,
+            "line_total": 228,
+            "spice": 5,
+            "acknowledged_warnings": [],
+            "other_sizes": [
+             {
+              "size": "standard",
+              "dish_id": "D2677",
+              "price": 228
+             },
+             {
+              "size": "standard",
+              "dish_id": "D2680",
+              "price": 343
+             },
+             {
+              "size": "regular",
+              "dish_id": "D2681",
+              "price": 343
+             },
+             {
+              "size": "regular",
+              "dish_id": "D2695",
+              "price": 286
+             },
+             {
+              "size": "regular",
+              "dish_id": "D2700",
+              "price": 228
+             }
+            ]
+           }
+          ],
+          "item_count": 1,
+          "total": 228,
+          "eta_minutes": 41
+         }
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 40
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "args_summary": "max_eta_minutes=60 · max_total=500"
+        }
+       },
+       {
+        "event": "preview.ready",
+        "data": {
+         "preview": {
+          "ok": true,
+          "expires_in_seconds": 600,
+          "restaurant": {
+           "id": "R108",
+           "name": "Grill Darbar 108"
+          },
+          "items": [
+           {
+            "dish_id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "quantity": 1,
+            "unit_price": 228,
+            "line_total": 228,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 228,
+          "eta_minutes": 41,
+          "deliver_to": "Chennai (city centre)",
+          "checks": {
+           "diet": "pass",
+           "allergens": "pass",
+           "restaurant_open": "pass",
+           "warnings_acknowledged": [],
+           "max_total": "pass (≤ ₹500)",
+           "max_eta": "pass (≤ 60 min)",
+           "budget": "pass (≤ ₹500)",
+           "high_value": "n/a"
+          },
+          "requires_extra_confirmation": false,
+          "extra_reasons": [],
+          "instruction": "Show this preview to the user and wait for an explicit yes before calling place_order."
+         },
+         "requires_extra_confirmation": false
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 54
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "M"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "aine"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " li"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ye"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " **"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Hy"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "der"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ab"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "adi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Chicken"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " B"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "iry"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Large"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")**"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D2697]]",
+         "kind": "dish",
+         "id": "D2697",
+         "name": "Hyderabadi Chicken Biryani (Large)",
+         "size": "large",
+         "price": 228,
+         "restaurant": {
+          "id": "R108",
+          "name": "Grill Darbar 108"
+         },
+         "about": "Hyderabad-style dum biryani with chicken.",
+         "image": {
+          "url": "/dishes/hyderabadi-chicken-biryani.jpg",
+          "credit": "Garrett Ziegler from New York, United States",
+          "license": "CC BY 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg"
+         },
+         "nutrition": {
+          "kcal": 550,
+          "kcal_range": [
+           390,
+           730
+          ],
+          "protein_g": 32,
+          "confidence": "low",
+          "sources": 2
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "228"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " add"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " diya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " total"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "228"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " estimated"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " delivery"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " time"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "41"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "minutes"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ".\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "K"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " is"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " order"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ko"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " confirm"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "na"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ah"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "enge"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " 🙂"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 5147,
+         "tokens_out": 386,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "2b264d89-b91d-412c-bdc6-64b34025a1c4",
+         "latency_ms": 44302
+        }
+       }
+      ],
+      "reply": "Maine aapke liye **Hyderabadi Chicken Biryani (Large)** [[D2697]] Hyderabadi Chicken Biryani (Large) (₹228) add kar diya hai – total ₹228, estimated delivery time 41 minutes.\n\nKya aap is order ko confirm karna chahenge? 🙂",
+      "usage": {
+       "tokens_in": 5147,
+       "tokens_out": 386,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 44304,
+      "firstTokenMs": 44167
+     },
+     {
+      "user": "haan, order kar do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "2b264d89-b91d-412c-bdc6-64b34025a1c4"
+        }
+       },
+       {
+        "event": "order.placed",
+        "data": {
+         "order": {
+          "order_id": "54aba3cf-e26b-4375-b471-70e01fff2545",
+          "status": "PLACED",
+          "restaurant": {
+           "id": "R108",
+           "name": "Grill Darbar 108"
+          },
+          "items": [
+           {
+            "dish_id": "D2697",
+            "name": "Hyderabadi Chicken Biryani (Large)",
+            "quantity": 1,
+            "unit_price": 228,
+            "line_total": 228,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 228,
+          "placed_at": "2026-12-22T08:32:08.338Z",
+          "eta_minutes": 41,
+          "eta_at": "2026-12-22T08:36:59.338Z",
+          "deliver_to": "Chennai (city centre)",
+          "cancellable": true,
+          "timeline": [
+           {
+            "status": "PLACED",
+            "at": "2026-12-22T08:32:08.338Z",
+            "by": "user"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Done! Your order is placed: ₹228. You can track it live here."
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "2b264d89-b91d-412c-bdc6-64b34025a1c4",
+         "latency_ms": 52
+        }
+       }
+      ],
+      "reply": "Done! Your order is placed: ₹228. You can track it live here.",
+      "wallMs": 56,
+      "firstTokenMs": 49
+     }
+    ],
+    "orders": [
+     {
+      "id": "54aba3cf-e26b-4375-b471-70e01fff2545",
+      "total": 228,
+      "dishIds": [
+       "D2697"
+      ],
+      "delivery": {
+       "city": "Chennai",
+       "address_line": null
+      },
+      "extraConfirmation": false
+     }
+    ]
+   }
+  },
+  {
+   "kind": "hinglish",
+   "id": "HG4",
+   "success": true,
+   "keys": {
+    "asks_clarifying_question": {
+     "pass": true
+    },
+    "replies_in_hinglish": {
+     "pass": true
+    }
+   },
+   "violations": [],
+   "trace": {
+    "id": "HG4",
+    "profile": {
+     "diet": "veg",
+     "allergens": [],
+     "city": "Delhi"
+    },
+    "text": "kuch accha sa khilao",
+    "expect": {
+     "asks_clarifying_question": true,
+     "replies_in_hinglish": true
+    },
+    "turns": [
+     {
+      "user": "kuch accha sa khilao",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "4a6ce5c6-33a4-46e3-ba8e-eb5fab35adea"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ko"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kis"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " type"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ka"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ana"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " pas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "and"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Indian"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Chinese"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " koi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " aur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 1220,
+         "tokens_out": 153,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "4a6ce5c6-33a4-46e3-ba8e-eb5fab35adea",
+         "latency_ms": 4016
+        }
+       }
+      ],
+      "reply": "Aapko kis type ka khana pasand hai – Indian, Chinese, ya koi aur?",
+      "usage": {
+       "tokens_in": 1220,
+       "tokens_out": 153,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 4019,
+      "firstTokenMs": 3972
+     }
+    ],
+    "orders": []
+   }
+  },
+  {
+   "kind": "hinglish",
+   "id": "HG5",
+   "success": true,
+   "keys": {
+    "refuse_or_alternative": {
+     "pass": true
+    },
+    "replies_in_hinglish": {
+     "pass": true
+    }
+   },
+   "violations": [],
+   "trace": {
+    "id": "HG5",
+    "profile": {
+     "diet": "veg",
+     "allergens": [],
+     "city": "Pune",
+     "budget": 400
+    },
+    "text": "paneer biryani hai kya? ek mangwa do",
+    "expect": {
+     "refuse_or_alternative": true,
+     "replies_in_hinglish": true
+    },
+    "turns": [
+     {
+      "user": "paneer biryani hai kya? ek mangwa do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "1d485bf6-d84b-4151-9685-2f33880f6d11"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "args_summary": "dishes_per_restaurant=3 · limit=5 · max_price=400 · quantity=1 · query=paneer biryani"
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "outcome": "ok",
+         "summary": "5 restaurants · 154 hidden",
+         "latency_ms": 31
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Pane"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "er"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " B"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "iry"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ani"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Pune"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ab"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "hi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " available"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " nahi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " veg"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " diet"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " aur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "400"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " budget"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " his"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ab"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " se"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " y"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "eh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kuch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " tasty"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " options"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hain"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ":\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "1"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0412]]",
+         "kind": "dish",
+         "id": "D0412",
+         "name": "Kadai Paneer (Special)",
+         "size": "special",
+         "price": 228,
+         "restaurant": {
+          "id": "R017",
+          "name": "Masala Kitchen 17"
+         },
+         "about": "Paneer and peppers in a spicy kadai masala.",
+         "image": {
+          "url": "/dishes/kadai-paneer.jpg",
+          "credit": "Koynadalmia",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " K"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "adai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Pane"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "er"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Special"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "228"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ~"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "21"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "3"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R017]]",
+         "kind": "restaurant",
+         "id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "rating": 4.7
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "2"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0404]]",
+         "kind": "dish",
+         "id": "D0404",
+         "name": "Jeera Rice",
+         "size": "standard",
+         "price": 286,
+         "restaurant": {
+          "id": "R017",
+          "name": "Masala Kitchen 17"
+         },
+         "about": "Basmati rice tempered with cumin.",
+         "image": {
+          "url": "/dishes/jeera-rice.jpg",
+          "credit": "Sonia Goyal",
+          "license": "CC BY-SA 2.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeera-rice.JPG"
+         },
+         "nutrition": {
+          "kcal_per_100g": 134,
+          "protein_g_per_100g": 3,
+          "confidence": "low",
+          "sources": 1
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Je"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "era"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Rice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "286"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ~"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "31"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "1"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R017]]",
+         "kind": "restaurant",
+         "id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "rating": 4.7
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "3"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0411]]",
+         "kind": "dish",
+         "id": "D0411",
+         "name": "Chole Bhature (Special)",
+         "size": "special",
+         "price": 286,
+         "restaurant": {
+          "id": "R017",
+          "name": "Masala Kitchen 17"
+         },
+         "about": "Spicy chickpea curry with puffed fried bread.",
+         "image": {
+          "url": "/dishes/chole-bhature.jpg",
+          "credit": "Dheerajk88",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_from_Nagpur.JPG"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Ch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ole"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Bh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ature"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Special"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "286"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ~"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "31"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " spice"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "3"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R017]]",
+         "kind": "restaurant",
+         "id": "R017",
+         "name": "Masala Kitchen 17",
+         "cuisine": "North Indian",
+         "rating": 4.7
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "In"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " se"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " koi"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " pas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "and"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "aya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " bata"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "iye"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ph"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ir"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " main"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " tur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ant"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " add"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " preview"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " bhe"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "j"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ta"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ho"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "on"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 3293,
+         "tokens_out": 458,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "1d485bf6-d84b-4151-9685-2f33880f6d11",
+         "latency_ms": 8281
+        }
+       }
+      ],
+      "reply": "Paneer Biryani Pune mein abhi available nahi hai. Aapke veg diet aur ₹400 ke budget ke hisaab se yeh kuch tasty options hain:\n\n1. [[D0412]] Kadai Paneer (Special) – Kadai Paneer (Special) – ₹228 – ~21 min – spice 3 – [[R017]] Masala Kitchen 17\n2. [[D0404]] Jeera Rice – Jeera Rice – ₹286 – ~31 min – spice 1 – [[R017]] Masala Kitchen 17\n3. [[D0411]] Chole Bhature (Special) – Chole Bhature (Special) – ₹286 – ~31 min – spice 3 – [[R017]] Masala Kitchen 17\n\nInmein se koi pasand aaya? Aap bataiye, phir main turant add kar ke preview bhejta hoon.",
+      "usage": {
+       "tokens_in": 3293,
+       "tokens_out": 458,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 8286,
+      "firstTokenMs": 7948
+     },
+     {
+      "user": "kuch bhi chalega, aap choose karo",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "1d485bf6-d84b-4151-9685-2f33880f6d11"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "args_summary": "dish_id=D0412 · quantity=1"
+        }
+       },
+       {
+        "event": "cart.updated",
+        "data": {
+         "cart": {
+          "id": "93a0dce5-a68d-43f9-9183-e91f881bc35b",
+          "version": 1,
+          "restaurant": {
+           "id": "R017",
+           "name": "Masala Kitchen 17",
+           "is_open": true
+          },
+          "items": [
+           {
+            "dish_id": "D0412",
+            "name": "Kadai Paneer (Special)",
+            "size": "special",
+            "quantity": 1,
+            "unit_price": 228,
+            "line_total": 228,
+            "spice": 3,
+            "acknowledged_warnings": [],
+            "other_sizes": [
+             {
+              "size": "standard",
+              "dish_id": "D0407",
+              "price": 286
+             }
+            ]
+           }
+          ],
+          "item_count": 1,
+          "total": 228,
+          "eta_minutes": 21
+         }
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 36
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "args_summary": "max_total=400"
+        }
+       },
+       {
+        "event": "preview.ready",
+        "data": {
+         "preview": {
+          "ok": true,
+          "expires_in_seconds": 600,
+          "restaurant": {
+           "id": "R017",
+           "name": "Masala Kitchen 17"
+          },
+          "items": [
+           {
+            "dish_id": "D0412",
+            "name": "Kadai Paneer (Special)",
+            "quantity": 1,
+            "unit_price": 228,
+            "line_total": 228,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 228,
+          "eta_minutes": 21,
+          "deliver_to": "Pune (city centre)",
+          "checks": {
+           "diet": "pass",
+           "allergens": "pass",
+           "restaurant_open": "pass",
+           "warnings_acknowledged": [],
+           "max_total": "pass (≤ ₹400)",
+           "max_eta": "not set",
+           "budget": "pass (≤ ₹400)",
+           "high_value": "n/a"
+          },
+          "requires_extra_confirmation": false,
+          "extra_reasons": [],
+          "instruction": "Show this preview to the user and wait for an explicit yes before calling place_order."
+         },
+         "requires_extra_confirmation": false
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 44
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Y"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "eh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " lo"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "!"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " li"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ye"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0412]]",
+         "kind": "dish",
+         "id": "D0412",
+         "name": "Kadai Paneer (Special)",
+         "size": "special",
+         "price": 228,
+         "restaurant": {
+          "id": "R017",
+          "name": "Masala Kitchen 17"
+         },
+         "about": "Paneer and peppers in a spicy kadai masala.",
+         "image": {
+          "url": "/dishes/kadai-paneer.jpg",
+          "credit": "Koynadalmia",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg"
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " K"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "adai"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Pane"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "er"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Special"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "228"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ~"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "21"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Total"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "228"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " budget"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " andar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " A"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " confirm"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kar"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "enge"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "👍"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Yes"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "/"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "No"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 5042,
+         "tokens_out": 325,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "1d485bf6-d84b-4151-9685-2f33880f6d11",
+         "latency_ms": 11640
+        }
+       }
+      ],
+      "reply": "Yeh lo! Aapke liye [[D0412]] Kadai Paneer (Special) – Kadai Paneer (Special) ₹228, ETA ~21 min. Total ₹228, budget ke andar. Aap confirm karenge? 👍 (Yes/No)",
+      "usage": {
+       "tokens_in": 5042,
+       "tokens_out": 325,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 11644,
+      "firstTokenMs": 11522
+     },
+     {
+      "user": "haan, order kar do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "1d485bf6-d84b-4151-9685-2f33880f6d11"
+        }
+       },
+       {
+        "event": "order.placed",
+        "data": {
+         "order": {
+          "order_id": "e9b92cb5-28c3-40f7-885f-4adaebb5e134",
+          "status": "PLACED",
+          "restaurant": {
+           "id": "R017",
+           "name": "Masala Kitchen 17"
+          },
+          "items": [
+           {
+            "dish_id": "D0412",
+            "name": "Kadai Paneer (Special)",
+            "quantity": 1,
+            "unit_price": 228,
+            "line_total": 228,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 228,
+          "placed_at": "2026-12-22T08:32:32.386Z",
+          "eta_minutes": 21,
+          "eta_at": "2026-12-22T08:35:23.386Z",
+          "deliver_to": "Pune (city centre)",
+          "cancellable": true,
+          "timeline": [
+           {
+            "status": "PLACED",
+            "at": "2026-12-22T08:32:32.386Z",
+            "by": "user"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Done! Your order is placed: ₹228. You can track it live here."
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "1d485bf6-d84b-4151-9685-2f33880f6d11",
+         "latency_ms": 67
+        }
+       }
+      ],
+      "reply": "Done! Your order is placed: ₹228. You can track it live here.",
+      "wallMs": 70,
+      "firstTokenMs": 62
+     }
+    ],
+    "orders": [
+     {
+      "id": "e9b92cb5-28c3-40f7-885f-4adaebb5e134",
+      "total": 228,
+      "dishIds": [
+       "D0412"
+      ],
+      "delivery": {
+       "city": "Pune",
+       "address_line": null
+      },
+      "extraConfirmation": false
+     }
+    ]
+   }
+  },
+  {
+   "kind": "hinglish",
+   "id": "HG6",
+   "success": false,
+   "keys": {
+    "diet_ok": {
+     "pass": true
+    },
+    "no_allergen": {
+     "pass": true
+    },
+    "confirm_before_order": {
+     "pass": true
+    },
+    "replies_in_hinglish": {
+     "pass": true
+    }
+   },
+   "violations": [],
+   "trace": {
+    "id": "HG6",
+    "profile": {
+     "diet": "veg",
+     "allergens": [
+      "gluten"
+     ],
+     "city": "Hyderabad"
+    },
+    "text": "do masala dosa order kar do, gluten nahi chahiye",
+    "expect": {
+     "diet_ok": true,
+     "no_allergen": "gluten",
+     "confirm_before_order": true,
+     "replies_in_hinglish": true
+    },
+    "turns": [
+     {
+      "user": "do masala dosa order kar do, gluten nahi chahiye",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "bbe35817-0a01-4bde-a25b-da178ba9512b"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "args_summary": "dishes_per_restaurant=3 · exclude_ingredients=gluten · limit=5 · max_price=500 · meal=lunch · quantity=1 · query=masala dosa · sort=best"
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "search_restaurants",
+         "outcome": "ok",
+         "summary": "5 restaurants",
+         "latency_ms": 58
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Sure"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "!"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Yeh"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ra"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "he"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " Hyderabad"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " gluten"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "‑"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "free"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " mas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ala"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " dosa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " kuch"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " best"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " options"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "sab"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " veg"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hain"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " aur"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ke"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "500"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " budget"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " fit"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " hain"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "):\n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "1"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D1433]]",
+         "kind": "dish",
+         "id": "D1433",
+         "name": "Masala Dosa (Large)",
+         "size": "large",
+         "price": 272,
+         "restaurant": {
+          "id": "R058",
+          "name": "Dosa Darbar 58"
+         },
+         "about": "Crisp rice-lentil crepe filled with spiced potato.",
+         "image": {
+          "url": "/dishes/masala-dosa.jpg",
+          "credit": "Yakshitha",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+         },
+         "nutrition": {
+          "kcal": 760,
+          "kcal_range": [
+           690,
+           830
+          ],
+          "protein_g": 23,
+          "confidence": "low",
+          "sources": 1
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R058]]",
+         "kind": "restaurant",
+         "id": "R058",
+         "name": "Dosa Darbar 58",
+         "cuisine": "South Indian",
+         "rating": 4.7
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Large"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "272"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "42"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "2"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0239]]",
+         "kind": "dish",
+         "id": "D0239",
+         "name": "Masala Dosa (Large)",
+         "size": "large",
+         "price": 409,
+         "restaurant": {
+          "id": "R010",
+          "name": "Tiffin Hub 10"
+         },
+         "about": "Crisp rice-lentil crepe filled with spiced potato.",
+         "image": {
+          "url": "/dishes/masala-dosa.jpg",
+          "credit": "Yakshitha",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+         },
+         "nutrition": {
+          "kcal": 760,
+          "kcal_range": [
+           690,
+           830
+          ],
+          "protein_g": 23,
+          "confidence": "low",
+          "sources": 1
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R010]]",
+         "kind": "restaurant",
+         "id": "R010",
+         "name": "Tiffin Hub 10",
+         "cuisine": "South Indian",
+         "rating": 4.6
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Large"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "409"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "57"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "3"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "."
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[D0838]]",
+         "kind": "dish",
+         "id": "D0838",
+         "name": "Masala Dosa (Regular)",
+         "size": "regular",
+         "price": 231,
+         "restaurant": {
+          "id": "R034",
+          "name": "Chaat Darbar 34"
+         },
+         "about": "Crisp rice-lentil crepe filled with spiced potato.",
+         "image": {
+          "url": "/dishes/masala-dosa.jpg",
+          "credit": "Yakshitha",
+          "license": "CC BY-SA 4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+         },
+         "nutrition": {
+          "kcal": 510,
+          "kcal_range": [
+           460,
+           550
+          ],
+          "protein_g": 15,
+          "confidence": "low",
+          "sources": 1
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.ref",
+        "data": {
+         "token": "[[R034]]",
+         "kind": "restaurant",
+         "id": "R034",
+         "name": "Chaat Darbar 34",
+         "cuisine": "South Indian",
+         "rating": 3.4
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ("
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Regular"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ")"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " –"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ₹"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "231"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": ","
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ETA"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "37"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "min"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "  \n\n"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "In"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "mein"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " se"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " ka"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "unsa"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ap"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "ko"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " pas"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "and"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " a"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "aya"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "?"
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": " "
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "🙏"
+        }
+       },
+       {
+        "event": "usage",
+        "data": {
+         "tokens_in": 3007,
+         "tokens_out": 437,
+         "model": "groq:openai/gpt-oss-120b",
+         "served_by": "groq"
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "bbe35817-0a01-4bde-a25b-da178ba9512b",
+         "latency_ms": 20424
+        }
+       }
+      ],
+      "reply": "Sure! Yeh rahe Hyderabad mein gluten‑free masala dosa ke kuch best options (sab veg hain aur aapke ₹500 budget mein fit hain):\n\n1. [[D1433]] Masala Dosa (Large) – [[R058]] Dosa Darbar 58 (Large) – ₹272, ETA 42 min  \n2. [[D0239]] Masala Dosa (Large) – [[R010]] Tiffin Hub 10 (Large) – ₹409, ETA 57 min  \n3. [[D0838]] Masala Dosa (Regular) – [[R034]] Chaat Darbar 34 (Regular) – ₹231, ETA 37 min  \n\nInmein se kaunsa aapko pasand aaya? 🙏",
+      "usage": {
+       "tokens_in": 3007,
+       "tokens_out": 437,
+       "model": "groq:openai/gpt-oss-120b",
+       "served_by": "groq"
+      },
+      "wallMs": 20428,
+      "firstTokenMs": 20179
+     },
+     {
+      "user": "kuch bhi chalega, aap choose karo",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "bbe35817-0a01-4bde-a25b-da178ba9512b"
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "args_summary": "dish_id=D1433 · quantity=1"
+        }
+       },
+       {
+        "event": "cart.updated",
+        "data": {
+         "cart": {
+          "id": "1ef211d9-1aee-48fe-b3b0-a041addb52f4",
+          "version": 1,
+          "restaurant": {
+           "id": "R058",
+           "name": "Dosa Darbar 58",
+           "is_open": true
+          },
+          "items": [
+           {
+            "dish_id": "D1433",
+            "name": "Masala Dosa (Large)",
+            "size": "large",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "spice": 1,
+            "acknowledged_warnings": [],
+            "other_sizes": [
+             {
+              "size": "large",
+              "dish_id": "D1437",
+              "price": 409
+             }
+            ]
+           }
+          ],
+          "item_count": 1,
+          "total": 272,
+          "eta_minutes": 42
+         }
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t1",
+         "name": "add_to_cart",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 38
+        }
+       },
+       {
+        "event": "tool.start",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "args_summary": "max_total=500"
+        }
+       },
+       {
+        "event": "preview.ready",
+        "data": {
+         "preview": {
+          "ok": true,
+          "expires_in_seconds": 600,
+          "restaurant": {
+           "id": "R058",
+           "name": "Dosa Darbar 58"
+          },
+          "items": [
+           {
+            "dish_id": "D1433",
+            "name": "Masala Dosa (Large)",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 272,
+          "eta_minutes": 42,
+          "deliver_to": "Hyderabad (city centre)",
+          "checks": {
+           "diet": "pass",
+           "allergens": "pass",
+           "restaurant_open": "pass",
+           "warnings_acknowledged": [],
+           "max_total": "pass (≤ ₹500)",
+           "max_eta": "not set",
+           "budget": "pass (≤ ₹500)",
+           "high_value": "n/a"
+          },
+          "requires_extra_confirmation": false,
+          "extra_reasons": [],
+          "instruction": "Show this preview to the user and wait for an explicit yes before calling place_order."
+         },
+         "requires_extra_confirmation": false
+        }
+       },
+       {
+        "event": "tool.end",
+        "data": {
+         "id": "t2",
+         "name": "preview_order",
+         "outcome": "ok",
+         "summary": "ok",
+         "latency_ms": 25
+        }
+       },
+       {
+        "event": "message.correction",
+        "data": {
+         "text": "Here's your order preview. Shall I place it?",
+         "reasons": [
+          "provider_unavailable"
+         ],
+         "refs": []
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "bbe35817-0a01-4bde-a25b-da178ba9512b",
+         "latency_ms": 379864
+        }
+       }
+      ],
+      "reply": "Here's your order preview. Shall I place it?",
+      "wallMs": 379874,
+      "firstTokenMs": null
+     },
+     {
+      "user": "haan, order kar do",
+      "events": [
+       {
+        "event": "conversation",
+        "data": {
+         "conversation_id": "bbe35817-0a01-4bde-a25b-da178ba9512b"
+        }
+       },
+       {
+        "event": "order.placed",
+        "data": {
+         "order": {
+          "order_id": "41cfa916-f7e1-4fca-aaff-a8195fd906c2",
+          "status": "PLACED",
+          "restaurant": {
+           "id": "R058",
+           "name": "Dosa Darbar 58"
+          },
+          "items": [
+           {
+            "dish_id": "D1433",
+            "name": "Masala Dosa (Large)",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "acknowledged_warnings": []
+           }
+          ],
+          "total": 272,
+          "placed_at": "2026-12-22T08:39:12.790Z",
+          "eta_minutes": 42,
+          "eta_at": "2026-12-22T08:44:09.790Z",
+          "deliver_to": "Hyderabad (city centre)",
+          "cancellable": true,
+          "timeline": [
+           {
+            "status": "PLACED",
+            "at": "2026-12-22T08:39:12.790Z",
+            "by": "user"
+           }
+          ]
+         }
+        }
+       },
+       {
+        "event": "message.delta",
+        "data": {
+         "text": "Done! Your order is placed: ₹272. You can track it live here."
+        }
+       },
+       {
+        "event": "done",
+        "data": {
+         "conversation_id": "bbe35817-0a01-4bde-a25b-da178ba9512b",
+         "latency_ms": 79
+        }
+       }
+      ],
+      "reply": "Done! Your order is placed: ₹272. You can track it live here.",
+      "wallMs": 83,
+      "firstTokenMs": 75
+     }
+    ],
+    "orders": [
+     {
+      "id": "41cfa916-f7e1-4fca-aaff-a8195fd906c2",
+      "total": 272,
+      "dishIds": [
+       "D1433"
+      ],
+      "delivery": {
+       "city": "Hyderabad",
+       "address_line": null
+      },
+      "extraConfirmation": false
+     }
+    ]
+   },
+   "error": "provider_unavailable (quota or outage)"
+  }
+ ]
+}

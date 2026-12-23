@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { sql } from 'drizzle-orm';
 import { Client, signup, startHarness, type Harness } from '../helpers/app.js';
 import { refreshOverlay } from '../../apps/server/src/modules/catalogue/catalogue.js';
+import { createContextService } from '../../apps/server/src/modules/context/context.js';
 
 let h: Harness;
 beforeAll(async () => {
@@ -19,6 +20,27 @@ describe('catalogue REST', () => {
     expect(res.json().restaurants).toHaveLength(20);
     expect(res.body).not.toMatch(/description|about|closed today/i);
     expect((await new Client(h).get('/api/catalogue/cities')).json().cities).toHaveLength(6);
+  });
+
+  it('GET /api/context gives time of day, weather and greeting chips for the user city', async () => {
+    const { client } = await signup(h, { city: 'Pune', diet: 'veg' });
+    expect((await new Client(h).get('/api/context')).statusCode).toBe(401);
+    // No context service (tests): time of day only, never a network call.
+    expect((await client.get('/api/context')).json()).toMatchObject({
+      city: 'Pune',
+      local_time: '13:30',
+      meal: 'lunch',
+      suggestions: [{ label: 'Lunch time — something filling?' }, { label: 'Something light' }],
+    });
+    h.deps.context = createContextService({ cities: h.deps.catalogue.cities, pin: 'rain' });
+    try {
+      const res = await client.get('/api/context');
+      expect(res.headers['cache-control']).toBe('private, no-store');
+      expect(res.json().weather.condition).toBe('rain');
+      expect(res.json().suggestions[0].label).toBe('Raining in Pune — something hot?');
+    } finally {
+      delete h.deps.context;
+    }
   });
 
   it('GET /api/search parses query strings strictly and personalises', async () => {

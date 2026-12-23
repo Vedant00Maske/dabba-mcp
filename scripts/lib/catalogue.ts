@@ -14,7 +14,7 @@ import {
   type SnapshotRestaurant,
 } from '@twiggy/shared';
 import type { RawDataset } from './raw.js';
-import { checkRedirects, loadRedirects } from './enrichment.js';
+import { checkRedirects, loadDishFacts, loadRedirects } from './enrichment.js';
 
 export const DEFAULT_AVG_SPEED_KMPH = 20;
 
@@ -32,6 +32,8 @@ export type NormalisedDataset = {
   medianPrice: Record<string, number>;
   redirects: SnapshotRedirect[];
   datasetSha256: string;
+  enrichmentVersion: string;
+  unreviewedFamilies: string[];
 };
 
 const byKey =
@@ -88,7 +90,7 @@ export function normaliseDataset(ds: RawDataset): NormalisedDataset {
     .sort(byKey((r) => r.id));
   const restaurantById = new Map(restaurants.map((r) => [r.id, r]));
 
-  const families = new Map<string, SnapshotFamily>();
+  const families = new Map<string, { id: string; name: string; cuisine: string }>();
   const dishes: SnapshotDish[] = ds.dishes
     .map((d) => {
       const parsed = parseDishName(d.name);
@@ -127,7 +129,10 @@ export function normaliseDataset(ds: RawDataset): NormalisedDataset {
     [...prices].sort(byKey(([k]) => k)).map(([k, v]) => [k, median(v)]),
   );
 
-  const familyList = [...families.values()].sort(byKey((f) => f.id));
+  const facts = loadDishFacts(new Set(families.keys()), new Set(cities.map((c) => c.name)));
+  const familyList: SnapshotFamily[] = [...families.values()]
+    .sort(byKey((f) => f.id))
+    .map((f) => ({ ...f, ...facts.families.get(f.id)! }));
   const redirects = loadRedirects();
   const redirectErrors = checkRedirects(redirects, new Set(familyList.map((f) => f.id)));
   if (redirectErrors.length) throw new Error(`Invalid redirects: ${redirectErrors.join('; ')}`);
@@ -140,6 +145,8 @@ export function normaliseDataset(ds: RawDataset): NormalisedDataset {
     medianPrice,
     redirects,
     datasetSha256: ds.datasetSha256,
+    enrichmentVersion: facts.version,
+    unreviewedFamilies: facts.unreviewed,
   };
 }
 

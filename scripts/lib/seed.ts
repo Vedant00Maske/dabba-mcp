@@ -42,11 +42,31 @@ export async function seedCatalogue(db: Db, n: NormalisedDataset): Promise<SeedR
 
     await tx
       .insert(dishFamilies)
-      .values(n.families.map((f) => ({ id: f.id, name: f.name, cuisine: f.cuisine })))
-      .onConflictDoUpdate({
-        target: dishFamilies.id,
-        set: { name: sql.raw('excluded."name"'), cuisine: sql.raw('excluded."cuisine"') },
-      });
+      .values(
+        n.families.map((f) => ({
+          id: f.id,
+          name: f.name,
+          cuisine: f.cuisine,
+          aliases: f.aliases,
+          course: f.course,
+          served: f.served,
+          weight: f.weight,
+          flavor: f.flavor,
+          region: f.region,
+          localFavouriteIn: f.localFavouriteIn,
+          typicalIngredients: f.typicalIngredients,
+          mayContain: f.mayContain,
+          jainConflicts: f.jainConflicts,
+          definingAllergens: f.definingAllergens,
+          pairsWith: f.pairsWith,
+          nutritionPer100g: f.nutrition,
+          portionG: f.portionG,
+          blurb: f.blurb,
+          image: f.image,
+          enrichmentVersion: n.enrichmentVersion,
+        })),
+      )
+      .onConflictDoUpdate({ target: dishFamilies.id, set: excludedSet(dishFamilies, ['id']) });
 
     await tx
       .insert(restaurants)
@@ -111,6 +131,7 @@ export async function seedCatalogue(db: Db, n: NormalisedDataset): Promise<SeedR
     const meta = [
       { key: 'dataset_sha256', value: n.datasetSha256 },
       { key: 'catalogue_version', value: catalogueVersion },
+      { key: 'enrichment_version', value: n.enrichmentVersion },
     ];
     await tx
       .insert(appMeta)

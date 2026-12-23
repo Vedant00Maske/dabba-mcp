@@ -6,12 +6,12 @@ import type {
   CatalogueSnapshot,
   SnapshotCity,
   SnapshotDish,
+  SnapshotFamily,
   SnapshotRedirect,
   SnapshotRestaurant,
 } from '@twiggy/shared';
-import type { SafetyFamily } from '../safety/evaluate.js';
 
-export type Family = SafetyFamily & { id: string; cuisine: string };
+export type Family = SnapshotFamily;
 export type Restaurant = SnapshotRestaurant;
 export type Dish = SnapshotDish;
 
@@ -41,20 +41,8 @@ function push<K, V>(m: Map<K, V[]>, k: K, v: V) {
 export function createCatalogue(snap: CatalogueSnapshot): Catalogue {
   const restaurants = new Map(snap.restaurants.map((r) => [r.id, r]));
   const dishes = new Map(snap.dishes.map((d) => [d.id, d]));
-  // Enrichment fields stay empty until M8 fills dish_facts.v1.json.
-  const families = new Map<string, Family>(
-    snap.families.map((f) => [
-      f.id,
-      {
-        ...f,
-        aliases: [],
-        typicalIngredients: [],
-        mayContain: [],
-        jainConflicts: [],
-        definingAllergens: [],
-      },
-    ]),
-  );
+  // Copies, so a caller (or a test) changing a family can't change the bundled snapshot.
+  const families = new Map<string, Family>(snap.families.map((f) => [f.id, structuredClone(f)]));
   const restaurantsByCity = new Map<string, string[]>();
   for (const r of snap.restaurants) push(restaurantsByCity, r.city, r.id);
   const dishesByRestaurant = new Map<string, string[]>();

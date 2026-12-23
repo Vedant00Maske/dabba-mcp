@@ -1,0 +1,8 @@
+{
+  "date": null,
+  "note": "USD per million tokens for a paid-equivalent cost. Fill from the providers' pricing pages with the date checked; null means not filled (the report shows n/a). Free tier is what the evals actually use.",
+  "per_million": {
+    "google:gemini-3.5-flash-lite": null,
+    "groq:openai/gpt-oss-120b": null
+  }
+}

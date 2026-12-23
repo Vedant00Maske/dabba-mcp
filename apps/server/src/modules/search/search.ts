@@ -3,9 +3,19 @@
 import { z } from 'zod';
 import type { Catalogue, Dish, Restaurant } from '../catalogue/catalogue.js';
 import { isDishAvailable, isRestaurantOpen } from '../catalogue/catalogue.js';
+import {
+  compactKcal,
+  dishNutrition,
+  isHighProtein,
+  isLight,
+  KCAL_NOTE,
+} from '../catalogue/nutrition.js';
+import type { Family } from '../catalogue/catalogue.js';
+import { isOpenNow } from '../catalogue/hours.js';
+import { contextAt, contextFit, type Context } from '../context/context.js';
 import { dishEta, distanceKm, travelMin } from '../eta/eta.js';
 import type { UserProfile } from '../profile/types.js';
-import { evaluateDish, type Verdict } from '../safety/evaluate.js';
+import { containsWord, evaluateDish, type Verdict } from '../safety/evaluate.js';
 import { resolveQuery, type Match } from './resolve.js';
 import { AppError } from '../../lib/errors.js';
 
@@ -63,6 +73,8 @@ export type SearchDeps = {
   maxDeliveryKm: number;
   enforceOpenHours: boolean;
   now: Date;
+  /** Cached time-of-day and weather context; absent → time of day only. */
+  contextFor?: (city: string) => Context;
 };
 
 export const WEIGHTS = {
@@ -89,6 +101,38 @@ const SPICE_TARGET: Record<(typeof SPICE)[number], number> = {
 };
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const round1 = (x: number) => Math.round(x * 10) / 10;
+type Tag = (typeof TAGS)[number];
+const MEAL_COURSES: Record<NonNullable<SearchInput['meal']>, string[]> = {
+  breakfast: ['breakfast'],
+  lunch: ['main', 'side'],
+  dinner: ['main', 'side'],
+  snack: ['snack'],
+  late_night: ['main', 'side', 'snack', 'dessert', 'breakfast'],
+};
+const BREAD = /(^|-)(paratha|bhature|pav|roll|puri|thali)(-|$)/;
+function hasTag(fam: Family, d: Dish, t: Tag, city: string): boolean {
+  switch (t) {
+    case 'light':
+      return isLight(fam, d.size);
+    case 'filling':
+      return fam.weight === 'heavy';
+    case 'dessert':
+    case 'breakfast':
+    case 'snack':
+      return fam.course.includes(t);
+    case 'rice':
+      return fam.typicalIngredients.includes('rice');
+    case 'bread':
+      return BREAD.test(fam.id);
+    case 'hot':
+    case 'cold':
+      return fam.served === t || fam.served === 'any';
+    case 'high_protein':
+      return isHighProtein(fam);
+    case 'local_favourite':
+      return fam.localFavouriteIn.includes(city);
+  }
+}
 
 export type Hidden = {
   closed: number;
@@ -147,6 +191,8 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
   let spiceMin = input.spice_min ?? (input.spice ? SPICE_RANGE[input.spice][0] : undefined);
   let spiceMax = input.spice_max ?? (input.spice ? SPICE_RANGE[input.spice][1] : undefined);
   let sort = input.sort;
+  let tags: Tag[] = input.tags ?? [];
+  let meal = input.meal;
   let noResults = false;
   let isRedirect = false;
 
@@ -182,6 +228,8 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
       spiceMin ??= res.attributes.spiceMin;
       spiceMax ??= res.attributes.spiceMax;
       if (res.attributes.sortByPrice && sort === 'best') sort = 'price';
+      if (res.attributes.tags) tags = [...new Set([...tags, ...res.attributes.tags])];
+      meal ??= res.attributes.meal;
       if (res.attributes.unknown?.length)
         notes.push(
           `Couldn't apply "${res.attributes.unknown.join('", "')}" yet: no dish data for it.`,
@@ -189,16 +237,32 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
     }
   }
 
-  // Filters that need enrichment data are skipped (never silently): say so.
-  const skipped = [
-    input.tags?.length && 'tags',
-    input.meal && 'meal',
-    input.max_kcal && 'max_kcal',
-    input.min_protein_g && 'min_protein_g',
-    input.include_ingredients?.length && 'include_ingredients',
-    input.exclude_ingredients?.length && 'exclude_ingredients',
-  ].filter(Boolean);
-  if (skipped.length) notes.push(`Skipped ${skipped.join(', ')}: no dish data for these yet.`);
+  if (input.include_ingredients?.length || input.exclude_ingredients?.length)
+    notes.push("Ingredient filters use usual recipes, not the restaurant's ingredient list.");
+  // Nutrition is on demand (payload budget): only for nutrition-related requests; get_dish_info has detail.
+  const wantNutrition =
+    tags.includes('light') ||
+    tags.includes('high_protein') ||
+    !!input.max_kcal ||
+    !!input.min_protein_g;
+  let noNutrition = 0; // dishes left out of a kcal/protein filter because there's no data for them
+  const enrichmentOk = (fam: Family, d: Dish): boolean => {
+    if (!tags.every((t) => hasTag(fam, d, t, profile.city))) return false;
+    if (meal && !MEAL_COURSES[meal].some((c) => fam.course.includes(c))) return false;
+    const has = (i: string) => fam.typicalIngredients.some((x) => containsWord(x, i.toLowerCase()));
+    if (input.include_ingredients && !input.include_ingredients.every(has)) return false;
+    if (input.exclude_ingredients?.some(has)) return false;
+    if (input.max_kcal || input.min_protein_g) {
+      const est = dishNutrition(fam, d.size);
+      if (!est || !('kcal' in est) || (input.min_protein_g && est.protein_g === null)) {
+        noNutrition++;
+        return false;
+      }
+      if (input.max_kcal && est.kcal > input.max_kcal) return false;
+      if (input.min_protein_g && est.protein_g! < input.min_protein_g) return false;
+    }
+    return true;
+  };
 
   const hidden: Hidden = { closed: 0, diet: 0, allergen: 0, over_budget: 0, too_slow: 0, other: 0 };
   const priceCap = Math.min(
@@ -207,6 +271,7 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
   );
   const budgetRef = Number.isFinite(priceCap) ? priceCap : profile.defaultBudget;
   const spiceTarget = input.spice ? SPICE_TARGET[input.spice] : undefined;
+  const ctx = deps.contextFor?.(profile.city) ?? contextAt(deps.now);
 
   const collect = (families: Set<string> | null): { candidates: Candidate[]; inScope: number } => {
     const candidates: Candidate[] = [];
@@ -243,7 +308,8 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
         if (
           (input.min_rating !== undefined && d.rating < input.min_rating) ||
           (spiceMin !== undefined && d.spiceLevel < spiceMin) ||
-          (spiceMax !== undefined && d.spiceLevel > spiceMax)
+          (spiceMax !== undefined && d.spiceLevel > spiceMax) ||
+          !enrichmentOk(cat.families.get(d.familyId)!, d)
         ) {
           hidden.other++;
           continue;
@@ -255,8 +321,14 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
         const priceFit = clamp(1 - d.price / Math.max(budgetRef, d.price));
         const median = cat.medianPrice.get(`${r.city}:${d.familyId}:${d.size}`) ?? d.price;
         const value = clamp(1 - (d.price - median) / median);
+        const fit = contextFit(
+          cat.families.get(d.familyId)!,
+          ctx,
+          isOpenNow(r.opensAt, r.closesAt, deps.now),
+        );
         const score =
           WEIGHTS.quality * quality +
+          WEIGHTS.context * fit +
           WEIGHTS.spice * spiceMatch +
           WEIGHTS.eta * etaScore +
           WEIGHTS.price * priceFit +
@@ -392,6 +464,7 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
             veg_type: c.dish.vegType,
             eta_minutes: c.eta,
             rating: c.dish.rating,
+            ...(wantNutrition ? compactKcal(cat.families.get(c.dish.familyId)!, c.dish.size) : {}),
             ...(c.verdict.status === 'WARN'
               ? {
                   safety: {
@@ -415,6 +488,12 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
         }),
       };
     });
+
+  if (noNutrition)
+    notes.push(
+      `${noNutrition} dishes have no calorie data, so the kcal/protein filter left them out.`,
+    );
+  if (wantNutrition) notes.push(KCAL_NOTE);
 
   const gaveFilter =
     Boolean(input.query?.trim()) ||

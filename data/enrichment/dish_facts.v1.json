@@ -1,0 +1,3792 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-22",
+  "sources": [
+    {
+      "id": "cofid-2021",
+      "name": "McCance and Widdowson's Composition of Foods Integrated Dataset 2021 (Public Health England)",
+      "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
+      "license": "Open Government Licence v3.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "usda-fndds-2024-10",
+      "name": "USDA FoodData Central: FNDDS survey foods (release 2024-10-31)",
+      "url": "https://fdc.nal.usda.gov/download-datasets",
+      "license": "Public domain (CC0 1.0)",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Bhel puri",
+      "name": "Wikipedia: Bhel puri (revision 1391404518)",
+      "url": "https://en.wikipedia.org/wiki/Bhel_puri",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Biryani",
+      "name": "Wikipedia: Biryani (revision 1392000890)",
+      "url": "https://en.wikipedia.org/wiki/Biryani",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Butter chicken",
+      "name": "Wikipedia: Butter chicken (revision 1391406977)",
+      "url": "https://en.wikipedia.org/wiki/Butter_chicken",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chaat",
+      "name": "Wikipedia: Chaat (revision 1387987056)",
+      "url": "https://en.wikipedia.org/wiki/Chaat",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chettinad cuisine",
+      "name": "Wikipedia: Chettinad cuisine (revision 1387988686)",
+      "url": "https://en.wikipedia.org/wiki/Chettinad_cuisine",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chicken Chettinad",
+      "name": "Wikipedia: Chicken Chettinad (revision 1391406998)",
+      "url": "https://en.wikipedia.org/wiki/Chicken_Chettinad",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chikki",
+      "name": "Wikipedia: Chikki (revision 1381440821)",
+      "url": "https://en.wikipedia.org/wiki/Chikki",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chilli chicken",
+      "name": "Wikipedia: Chilli chicken (revision 1365390996)",
+      "url": "https://en.wikipedia.org/wiki/Chilli_chicken",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chitranna",
+      "name": "Wikipedia: Chitranna (revision 1381867724)",
+      "url": "https://en.wikipedia.org/wiki/Chitranna",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chocolate brownie",
+      "name": "Wikipedia: Chocolate brownie (revision 1392169382)",
+      "url": "https://en.wikipedia.org/wiki/Chocolate_brownie",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Chole bhature",
+      "name": "Wikipedia: Chole bhature (revision 1388894084)",
+      "url": "https://en.wikipedia.org/wiki/Chole_bhature",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Crab curry",
+      "name": "Wikipedia: Crab curry (revision 1391407051)",
+      "url": "https://en.wikipedia.org/wiki/Crab_curry",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Custard",
+      "name": "Wikipedia: Custard (revision 1387879266)",
+      "url": "https://en.wikipedia.org/wiki/Custard",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Dabeli",
+      "name": "Wikipedia: Dabeli (revision 1383142117)",
+      "url": "https://en.wikipedia.org/wiki/Dabeli",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Dal makhani",
+      "name": "Wikipedia: Dal makhani (revision 1391407210)",
+      "url": "https://en.wikipedia.org/wiki/Dal_makhani",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Fish fry",
+      "name": "Wikipedia: Fish fry (revision 1383087865)",
+      "url": "https://en.wikipedia.org/wiki/Fish_fry",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Fried rice",
+      "name": "Wikipedia: Fried rice (revision 1389351577)",
+      "url": "https://en.wikipedia.org/wiki/Fried_rice",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Fruit salad",
+      "name": "Wikipedia: Fruit salad (revision 1391485009)",
+      "url": "https://en.wikipedia.org/wiki/Fruit_salad",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Gulab jamun",
+      "name": "Wikipedia: Gulab jamun (revision 1388127004)",
+      "url": "https://en.wikipedia.org/wiki/Gulab_jamun",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Hyderabadi biryani",
+      "name": "Wikipedia: Hyderabadi biryani (revision 1390771899)",
+      "url": "https://en.wikipedia.org/wiki/Hyderabadi_biryani",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Idli",
+      "name": "Wikipedia: Idli (revision 1390160930)",
+      "url": "https://en.wikipedia.org/wiki/Idli",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Indian Chinese cuisine",
+      "name": "Wikipedia: Indian Chinese cuisine (revision 1390053517)",
+      "url": "https://en.wikipedia.org/wiki/Indian_Chinese_cuisine",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Jeera bhaat",
+      "name": "Wikipedia: Jeera bhaat (revision 1387618699)",
+      "url": "https://en.wikipedia.org/wiki/Jeera_bhaat",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Kadai paneer",
+      "name": "Wikipedia: Kadai paneer (revision 1338412145)",
+      "url": "https://en.wikipedia.org/wiki/Kadai_paneer",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Kathi roll",
+      "name": "Wikipedia: Kathi roll (revision 1385301977)",
+      "url": "https://en.wikipedia.org/wiki/Kathi_roll",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Khichdi",
+      "name": "Wikipedia: Khichdi (revision 1390306173)",
+      "url": "https://en.wikipedia.org/wiki/Khichdi",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Kung Pao chicken",
+      "name": "Wikipedia: Kung Pao chicken (revision 1389402577)",
+      "url": "https://en.wikipedia.org/wiki/Kung_Pao_chicken",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Manchurian (dish)",
+      "name": "Wikipedia: Manchurian (dish) (revision 1371145420)",
+      "url": "https://en.wikipedia.org/wiki/Manchurian_(dish)",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Masala dosa",
+      "name": "Wikipedia: Masala dosa (revision 1388142312)",
+      "url": "https://en.wikipedia.org/wiki/Masala_dosa",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Medu vada",
+      "name": "Wikipedia: Medu vada (revision 1381928287)",
+      "url": "https://en.wikipedia.org/wiki/Medu_vada",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Paneer makhani",
+      "name": "Wikipedia: Paneer makhani (revision 1329054873)",
+      "url": "https://en.wikipedia.org/wiki/Paneer_makhani",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Paneer tikka",
+      "name": "Wikipedia: Paneer tikka (revision 1388046284)",
+      "url": "https://en.wikipedia.org/wiki/Paneer_tikka",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Panipuri",
+      "name": "Wikipedia: Panipuri (revision 1392241414)",
+      "url": "https://en.wikipedia.org/wiki/Panipuri",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Paratha",
+      "name": "Wikipedia: Paratha (revision 1391555428)",
+      "url": "https://en.wikipedia.org/wiki/Paratha",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Pav bhaji",
+      "name": "Wikipedia: Pav bhaji (revision 1392569395)",
+      "url": "https://en.wikipedia.org/wiki/Pav_bhaji",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Prawn curry",
+      "name": "Wikipedia: Prawn curry (revision 1018887799)",
+      "url": "https://en.wikipedia.org/wiki/Prawn_curry",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Puri (food)",
+      "name": "Wikipedia: Puri (food) (revision 1388884003)",
+      "url": "https://en.wikipedia.org/wiki/Puri_(food)",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Ras malai",
+      "name": "Wikipedia: Ras malai (revision 1386847754)",
+      "url": "https://en.wikipedia.org/wiki/Ras_malai",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Rogan josh",
+      "name": "Wikipedia: Rogan josh (revision 1391407970)",
+      "url": "https://en.wikipedia.org/wiki/Rogan_josh",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Roti",
+      "name": "Wikipedia: Roti (revision 1390306222)",
+      "url": "https://en.wikipedia.org/wiki/Roti",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Sambar (dish)",
+      "name": "Wikipedia: Sambar (dish) (revision 1390306217)",
+      "url": "https://en.wikipedia.org/wiki/Sambar_(dish)",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Soy sauce",
+      "name": "Wikipedia: Soy sauce (revision 1388619669)",
+      "url": "https://en.wikipedia.org/wiki/Soy_sauce",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Thali",
+      "name": "Wikipedia: Thali (revision 1376597154)",
+      "url": "https://en.wikipedia.org/wiki/Thali",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Upma",
+      "name": "Wikipedia: Upma (revision 1388400042)",
+      "url": "https://en.wikipedia.org/wiki/Upma",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    },
+    {
+      "id": "wikipedia:Vada pav",
+      "name": "Wikipedia: Vada pav (revision 1392082127)",
+      "url": "https://en.wikipedia.org/wiki/Vada_pav",
+      "license": "CC BY-SA 4.0",
+      "retrieved_at": "2026-12-22"
+    }
+  ],
+  "families": [
+    {
+      "id": "egg-biryani",
+      "aliases": [
+        "anda biryani"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spiced",
+        "aromatic"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "egg",
+        "onion",
+        "yogurt",
+        "ghee",
+        "saffron"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "yogurt and ghee are common in biryani",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Biryani"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Spiced rice layered with boiled eggs.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "hyderabadi-chicken-biryani",
+      "aliases": [
+        "chicken biryani",
+        "chicken biriyani",
+        "biriyani"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spiced",
+        "aromatic"
+      ],
+      "region": "Hyderabad",
+      "local_favourite_in": [
+        "Hyderabad"
+      ],
+      "typical_ingredients": [
+        "rice",
+        "chicken",
+        "onion",
+        "yogurt",
+        "saffron",
+        "mint"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "the meat is usually marinated in yogurt",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Hyderabadi biryani"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 104,
+          "median": 133.5,
+          "max": 163
+        },
+        "protein_g": {
+          "min": 7.2,
+          "median": 7.8,
+          "max": 8.5
+        },
+        "carbs_g": {
+          "min": 13.6,
+          "median": 15.1,
+          "max": 16.6
+        },
+        "fat_g": {
+          "min": 2.4,
+          "median": 4.9,
+          "max": 7.4
+        },
+        "fibre_g": {
+          "min": 1.1,
+          "median": 1.2,
+          "max": 1.2
+        },
+        "source_ids": [
+          "cofid-2021",
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 2,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "19-454",
+            "name": "Biryani, chicken, takeaway",
+            "match": "exact",
+            "kcal": 163,
+            "protein_g": 8.5,
+            "carbs_g": 16.6,
+            "fat_g": 7.4,
+            "fibre_g": 1.2
+          },
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2706538",
+            "name": "Biryani with chicken",
+            "match": "exact",
+            "kcal": 104,
+            "protein_g": 7.15,
+            "carbs_g": 13.55,
+            "fat_g": 2.38,
+            "fibre_g": 1.1
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Hyderabad-style dum biryani with chicken.",
+      "image": {
+        "path": "images/hyderabadi-chicken-biryani.jpg",
+        "credit": "Garrett Ziegler from New York, United States",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "mutton-biryani",
+      "aliases": [
+        "gosht biryani",
+        "lamb biryani"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spiced",
+        "aromatic"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "mutton",
+        "onion",
+        "yogurt",
+        "saffron"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "yogurt and ghee are common in biryani",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Biryani"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 145,
+          "median": 170,
+          "max": 195
+        },
+        "protein_g": {
+          "min": 7.1,
+          "median": 7.8,
+          "max": 8.5
+        },
+        "carbs_g": {
+          "min": 12.2,
+          "median": 16.5,
+          "max": 20.9
+        },
+        "fat_g": {
+          "min": 6.8,
+          "median": 8,
+          "max": 9.2
+        },
+        "fibre_g": {
+          "min": 1,
+          "median": 1,
+          "max": 1
+        },
+        "source_ids": [
+          "cofid-2021",
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 2,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "19-591",
+            "name": "Curry, lamb biryani, homemade",
+            "match": "exact",
+            "note": "lamb biryani",
+            "kcal": 195,
+            "protein_g": 7.1,
+            "carbs_g": 20.9,
+            "fat_g": 9.2,
+            "fibre_g": null
+          },
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2706490",
+            "name": "Biryani with meat",
+            "match": "close",
+            "note": "meat not specified",
+            "kcal": 145,
+            "protein_g": 8.5,
+            "carbs_g": 12.19,
+            "fat_g": 6.79,
+            "fibre_g": 1
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Rice and mutton slow-cooked with whole spices.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "paneer-biryani",
+      "aliases": [],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spiced",
+        "aromatic"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "paneer",
+        "onion",
+        "yogurt"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Spiced rice layered with paneer.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "veg-dum-biryani",
+      "aliases": [
+        "veg biryani",
+        "vegetable biryani"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spiced",
+        "aromatic"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "vegetables",
+        "onion",
+        "yogurt",
+        "saffron"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "yogurt and ghee are common in biryani",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Biryani"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 109,
+          "median": 109,
+          "max": 109
+        },
+        "protein_g": {
+          "min": 1.9,
+          "median": 1.9,
+          "max": 1.9
+        },
+        "carbs_g": {
+          "min": 17.9,
+          "median": 17.9,
+          "max": 17.9
+        },
+        "fat_g": {
+          "min": 3.2,
+          "median": 3.2,
+          "max": 3.2
+        },
+        "fibre_g": {
+          "min": 1.2,
+          "median": 1.2,
+          "max": 1.2
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2708985",
+            "name": "Biryani with vegetables",
+            "match": "exact",
+            "note": "biryani with vegetables",
+            "kcal": 109,
+            "protein_g": 1.93,
+            "carbs_g": 17.91,
+            "fat_g": 3.2,
+            "fibre_g": 1.2
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Vegetables and rice sealed and slow-cooked (dum).",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "chilli-paneer",
+      "aliases": [],
+      "course": [
+        "snack",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "tangy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "paneer",
+        "soy sauce",
+        "garlic"
+      ],
+      "may_contain": [
+        {
+          "allergen": "gluten",
+          "because": "soy sauce is usually brewed with wheat",
+          "confidence": "low",
+          "sources": []
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "veg-hakka-noodles",
+        "schezwan-fried-rice"
+      ],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Fried paneer tossed with peppers in a spicy soy-chilli sauce.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "egg-fried-rice",
+      "aliases": [
+        "egg rice"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "savoury"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "egg",
+        "soy sauce",
+        "spring onion",
+        "garlic"
+      ],
+      "may_contain": [
+        {
+          "allergen": "gluten",
+          "because": "soy sauce is usually brewed with wheat",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Fried rice",
+            "wikipedia:Soy sauce"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "chilli-paneer",
+        "veg-manchurian"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 169,
+          "median": 177.5,
+          "max": 186
+        },
+        "protein_g": {
+          "min": 3.9,
+          "median": 4.1,
+          "max": 4.3
+        },
+        "carbs_g": {
+          "min": 28.1,
+          "median": 30.7,
+          "max": 33.3
+        },
+        "fat_g": {
+          "min": 4.9,
+          "median": 5.1,
+          "max": 5.3
+        },
+        "fibre_g": {
+          "min": 1.1,
+          "median": 2,
+          "max": 2.8
+        },
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 2,
+        "confidence": "high",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "11-444",
+            "name": "Rice, egg fried, takeaway",
+            "match": "exact",
+            "note": "takeaway",
+            "kcal": 186,
+            "protein_g": 4.3,
+            "carbs_g": 33.3,
+            "fat_g": 4.9,
+            "fibre_g": 1.1
+          },
+          {
+            "source": "cofid-2021",
+            "id": "11-885",
+            "name": "Rice, egg fried, ready cooked, re-heated, retail, not takeaway",
+            "match": "exact",
+            "note": "retail ready meal",
+            "kcal": 169,
+            "protein_g": 3.9,
+            "carbs_g": 28.1,
+            "fat_g": 5.3,
+            "fibre_g": 2.8
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Wok-fried rice with scrambled egg.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "kung-pao-chicken",
+      "aliases": [
+        "kung po chicken",
+        "gong bao chicken"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "savoury"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "chicken",
+        "peanuts",
+        "chilli",
+        "garlic",
+        "ginger"
+      ],
+      "may_contain": [
+        {
+          "allergen": "gluten",
+          "because": "soy sauce is usually brewed with wheat",
+          "confidence": "low",
+          "sources": []
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "egg-fried-rice"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 129,
+          "median": 129,
+          "max": 129
+        },
+        "protein_g": {
+          "min": 9.8,
+          "median": 9.8,
+          "max": 9.8
+        },
+        "carbs_g": {
+          "min": 6.9,
+          "median": 6.9,
+          "max": 6.9
+        },
+        "fat_g": {
+          "min": 7,
+          "median": 7,
+          "max": 7
+        },
+        "fibre_g": {
+          "min": 1.5,
+          "median": 1.5,
+          "max": 1.5
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2706796",
+            "name": "Kung pao chicken",
+            "match": "exact",
+            "kcal": 129,
+            "protein_g": 9.76,
+            "carbs_g": 6.87,
+            "fat_g": 6.98,
+            "fibre_g": 1.5
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Stir-fried chicken with peanuts and dried chillies.",
+      "image": {
+        "path": "images/kung-pao-chicken.jpg",
+        "credit": "Steven G. Johnson",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "schezwan-fried-rice",
+      "aliases": [
+        "szechuan fried rice",
+        "schezwan rice",
+        "szechuan rice"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "vegetables",
+        "soy sauce",
+        "chilli",
+        "garlic"
+      ],
+      "may_contain": [
+        {
+          "allergen": "gluten",
+          "because": "soy sauce is usually brewed with wheat",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Indian Chinese cuisine",
+            "wikipedia:Soy sauce"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "chilli-paneer",
+        "veg-manchurian"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 174,
+          "median": 174,
+          "max": 174
+        },
+        "protein_g": {
+          "min": 3.8,
+          "median": 3.8,
+          "max": 3.8
+        },
+        "carbs_g": {
+          "min": 32.5,
+          "median": 32.5,
+          "max": 32.5
+        },
+        "fat_g": {
+          "min": 3.2,
+          "median": 3.2,
+          "max": 3.2
+        },
+        "fibre_g": {
+          "min": 1.1,
+          "median": 1.1,
+          "max": 1.1
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2708951",
+            "name": "Rice, fried, meatless",
+            "match": "close",
+            "note": "meatless fried rice, no schezwan sauce",
+            "kcal": 174,
+            "protein_g": 3.84,
+            "carbs_g": 32.5,
+            "fat_g": 3.19,
+            "fibre_g": 1.1
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Vegetable fried rice in fiery schezwan sauce.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "veg-hakka-noodles",
+      "aliases": [
+        "hakka noodles",
+        "chowmein",
+        "chow mein",
+        "veg noodles"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "savoury"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "noodles",
+        "soy sauce",
+        "garlic"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "veg-manchurian",
+        "chilli-paneer"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 117,
+          "median": 119,
+          "max": 121
+        },
+        "protein_g": {
+          "min": 3,
+          "median": 3.9,
+          "max": 4.8
+        },
+        "carbs_g": {
+          "min": 15.7,
+          "median": 17.9,
+          "max": 20.2
+        },
+        "fat_g": {
+          "min": 2.4,
+          "median": 3.7,
+          "max": 5.1
+        },
+        "fibre_g": {
+          "min": 1.3,
+          "median": 1.7,
+          "max": 2.1
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 2,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2710069",
+            "name": "Chow mein or chop suey, meatless, with noodles",
+            "match": "close",
+            "note": "meatless chow mein with noodles",
+            "kcal": 117,
+            "protein_g": 2.98,
+            "carbs_g": 15.72,
+            "fat_g": 5.05,
+            "fibre_g": 2.1
+          },
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2708799",
+            "name": "Lo mein, meatless",
+            "match": "close",
+            "note": "meatless lo mein",
+            "kcal": 121,
+            "protein_g": 4.77,
+            "carbs_g": 20.16,
+            "fat_g": 2.35,
+            "fibre_g": 1.3
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Stir-fried noodles with shredded vegetables.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "veg-manchurian",
+      "aliases": [
+        "manchurian",
+        "gobi manchurian"
+      ],
+      "course": [
+        "snack",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "tangy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "cauliflower",
+        "cornflour",
+        "soy sauce",
+        "garlic",
+        "ginger"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "veg-hakka-noodles",
+        "egg-fried-rice"
+      ],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Fried vegetable dumplings in a soy-garlic sauce.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "chocolate-brownie",
+      "aliases": [
+        "brownie",
+        "brownies"
+      ],
+      "course": [
+        "dessert"
+      ],
+      "served": "any",
+      "weight": "medium",
+      "flavor": [
+        "sweet",
+        "chocolatey"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "chocolate",
+        "butter",
+        "sugar",
+        "eggs",
+        "flour"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 405,
+          "median": 455.5,
+          "max": 506
+        },
+        "protein_g": {
+          "min": 4.8,
+          "median": 5.5,
+          "max": 6.2
+        },
+        "carbs_g": {
+          "min": 54.3,
+          "median": 59.1,
+          "max": 63.9
+        },
+        "fat_g": {
+          "min": 16.3,
+          "median": 23.6,
+          "max": 30.8
+        },
+        "fibre_g": {
+          "min": 2.1,
+          "median": 2.1,
+          "max": 2.1
+        },
+        "source_ids": [
+          "cofid-2021",
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 2,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "11-1127",
+            "name": "Brownies, chocolate, homemade",
+            "match": "exact",
+            "kcal": 506,
+            "protein_g": 6.2,
+            "carbs_g": 54.3,
+            "fat_g": 30.8,
+            "fibre_g": null
+          },
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2707904",
+            "name": "Cookie, brownie, without icing",
+            "match": "exact",
+            "note": "without icing",
+            "kcal": 405,
+            "protein_g": 4.8,
+            "carbs_g": 63.9,
+            "fat_g": 16.3,
+            "fibre_g": 2.1
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          50,
+          50
+        ],
+        "regular": [
+          50,
+          50
+        ],
+        "large": [
+          75,
+          75
+        ],
+        "combo": [
+          80,
+          92
+        ],
+        "special": [
+          60,
+          67
+        ]
+      },
+      "blurb": "Dense, fudgy chocolate square.",
+      "image": {
+        "path": "images/chocolate-brownie.jpg",
+        "credit": "Ɱ",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "fruit-custard",
+      "aliases": [
+        "custard"
+      ],
+      "course": [
+        "dessert"
+      ],
+      "served": "cold",
+      "weight": "light",
+      "flavor": [
+        "sweet",
+        "creamy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "milk",
+        "sugar",
+        "fruit"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 137,
+          "median": 137,
+          "max": 137
+        },
+        "protein_g": {
+          "min": 1.9,
+          "median": 1.9,
+          "max": 1.9
+        },
+        "carbs_g": {
+          "min": 18.1,
+          "median": 18.1,
+          "max": 18.1
+        },
+        "fat_g": {
+          "min": 6.5,
+          "median": 6.5,
+          "max": 6.5
+        },
+        "fibre_g": {
+          "min": 1.4,
+          "median": 1.4,
+          "max": 1.4
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2709301",
+            "name": "Fruit salad, excluding citrus fruits, with pudding",
+            "match": "close",
+            "note": "fruit salad with pudding",
+            "kcal": 137,
+            "protein_g": 1.86,
+            "carbs_g": 18.11,
+            "fat_g": 6.48,
+            "fibre_g": 1.4
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          91,
+          91
+        ],
+        "regular": [
+          91,
+          91
+        ],
+        "large": [
+          137,
+          137
+        ],
+        "combo": [
+          146,
+          167
+        ],
+        "special": [
+          109,
+          121
+        ]
+      },
+      "blurb": "Chilled vanilla custard with chopped fruit.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "gulab-jamun",
+      "aliases": [
+        "gulab jaman",
+        "gulabjamun"
+      ],
+      "course": [
+        "dessert"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "sweet"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "milk",
+        "sugar",
+        "cardamom",
+        "rose water"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 273,
+          "median": 289.5,
+          "max": 306
+        },
+        "protein_g": {
+          "min": 6.5,
+          "median": 6.9,
+          "max": 7.2
+        },
+        "carbs_g": {
+          "min": 43.3,
+          "median": 46.6,
+          "max": 49.9
+        },
+        "fat_g": {
+          "min": 6.6,
+          "median": 9.7,
+          "max": 12.8
+        },
+        "fibre_g": {
+          "min": 0.5,
+          "median": 0.5,
+          "max": 0.5
+        },
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 2,
+        "confidence": "high",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "11-1081",
+            "name": "Gulab jamen/jambu, homemade",
+            "match": "exact",
+            "note": "homemade",
+            "kcal": 273,
+            "protein_g": 6.5,
+            "carbs_g": 49.9,
+            "fat_g": 6.6,
+            "fibre_g": 0.5
+          },
+          {
+            "source": "cofid-2021",
+            "id": "11-1083",
+            "name": "Gulab jamen/jambu, retail",
+            "match": "exact",
+            "note": "retail",
+            "kcal": 306,
+            "protein_g": 7.2,
+            "carbs_g": 43.3,
+            "fat_g": 12.8,
+            "fibre_g": null
+          }
+        ]
+      },
+      "portion_g": null,
+      "blurb": "Fried milk-dough balls soaked in rose-cardamom syrup.",
+      "image": {
+        "path": "images/gulab-jamun.jpg",
+        "credit": "Sapra5379",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "peanut-chikki",
+      "aliases": [
+        "chikki",
+        "peanut brittle"
+      ],
+      "course": [
+        "dessert",
+        "snack"
+      ],
+      "served": "any",
+      "weight": "light",
+      "flavor": [
+        "sweet",
+        "nutty"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "peanuts",
+        "jaggery"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 483,
+          "median": 484.5,
+          "max": 486
+        },
+        "protein_g": {
+          "min": 7.6,
+          "median": 8.1,
+          "max": 8.6
+        },
+        "carbs_g": {
+          "min": 71.2,
+          "median": 72.5,
+          "max": 73.8
+        },
+        "fat_g": {
+          "min": 19,
+          "median": 19,
+          "max": 19
+        },
+        "fibre_g": {
+          "min": 2.5,
+          "median": 2.5,
+          "max": 2.5
+        },
+        "source_ids": [
+          "cofid-2021",
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 2,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "17-116",
+            "name": "Peanut brittle, homemade",
+            "match": "close",
+            "note": "peanut brittle (sugar, not jaggery)",
+            "kcal": 483,
+            "protein_g": 8.6,
+            "carbs_g": 73.8,
+            "fat_g": 19,
+            "fibre_g": null
+          },
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2710357",
+            "name": "Candy, peanut brittle",
+            "match": "close",
+            "note": "peanut brittle (sugar, not jaggery)",
+            "kcal": 486,
+            "protein_g": 7.57,
+            "carbs_g": 71.24,
+            "fat_g": 18.98,
+            "fibre_g": 2.5
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          30,
+          30
+        ],
+        "regular": [
+          30,
+          30
+        ],
+        "large": [
+          45,
+          45
+        ],
+        "combo": [
+          48,
+          55
+        ],
+        "special": [
+          36,
+          40
+        ]
+      },
+      "blurb": "Crunchy peanut and jaggery brittle.",
+      "image": {
+        "path": "images/peanut-chikki.jpg",
+        "credit": "Zeel Patel",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Peanut_Chikki.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "rasmalai",
+      "aliases": [
+        "ras malai"
+      ],
+      "course": [
+        "dessert"
+      ],
+      "served": "cold",
+      "weight": "medium",
+      "flavor": [
+        "sweet",
+        "creamy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "milk",
+        "sugar",
+        "cardamom",
+        "saffron",
+        "pistachio"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Soft cheese dumplings in sweetened saffron milk.",
+      "image": {
+        "path": "images/rasmalai.jpg",
+        "credit": "Shaharbano",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ras_Malai_2.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "grilled-chicken-bowl",
+      "aliases": [
+        "chicken bowl"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "savoury"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": null,
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "millet-khichdi",
+      "aliases": [
+        "khichdi",
+        "khichri",
+        "khichadi"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "light",
+      "flavor": [
+        "mild",
+        "comforting"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "millet",
+        "lentils",
+        "ghee"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "khichdi is often cooked or served with ghee",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Khichdi"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 169,
+          "median": 169,
+          "max": 169
+        },
+        "protein_g": {
+          "min": 4.8,
+          "median": 4.8,
+          "max": 4.8
+        },
+        "carbs_g": {
+          "min": 27.3,
+          "median": 27.3,
+          "max": 27.3
+        },
+        "fat_g": {
+          "min": 5.2,
+          "median": 5.2,
+          "max": 5.2
+        },
+        "fibre_g": null,
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "15-528",
+            "name": "Khichadi, with butter ghee",
+            "match": "close",
+            "note": "rice khichdi with ghee",
+            "kcal": 169,
+            "protein_g": 4.8,
+            "carbs_g": 27.3,
+            "fat_g": 5.2,
+            "fibre_g": null
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Millet and lentils cooked soft with turmeric.",
+      "image": {
+        "path": "images/millet-khichdi.jpg",
+        "credit": "Rpande",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "paneer-tikka-salad",
+      "aliases": [],
+      "course": [
+        "main"
+      ],
+      "served": "cold",
+      "weight": "light",
+      "flavor": [
+        "smoky",
+        "tangy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "paneer",
+        "capsicum",
+        "onion"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Grilled tikka-spiced paneer over salad.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "quinoa-salad",
+      "aliases": [],
+      "course": [
+        "main"
+      ],
+      "served": "cold",
+      "weight": "light",
+      "flavor": [
+        "fresh"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": null,
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "sprouts-chaat",
+      "aliases": [
+        "sprout salad",
+        "sprouts salad"
+      ],
+      "course": [
+        "snack"
+      ],
+      "served": "cold",
+      "weight": "light",
+      "flavor": [
+        "tangy",
+        "fresh"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "onion",
+        "tomato",
+        "chaat masala"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [
+        {
+          "ingredient": "onion",
+          "because": "chaat is usually topped with chopped onion",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Chaat"
+          ]
+        }
+      ],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Sprouted moong tossed with tangy chaat spices.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "aloo-paratha",
+      "aliases": [
+        "aaloo paratha",
+        "alu paratha"
+      ],
+      "course": [
+        "breakfast",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "savoury"
+      ],
+      "region": "Punjab",
+      "local_favourite_in": [
+        "Delhi"
+      ],
+      "typical_ingredients": [
+        "wheat",
+        "potato",
+        "ghee",
+        "butter"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Griddled flatbread stuffed with spiced potato.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "butter-chicken",
+      "aliases": [
+        "murgh makhani"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "creamy",
+        "mildly sweet"
+      ],
+      "region": "Delhi",
+      "local_favourite_in": [
+        "Delhi"
+      ],
+      "typical_ingredients": [
+        "chicken",
+        "butter",
+        "tomato",
+        "cashew"
+      ],
+      "may_contain": [
+        {
+          "allergen": "tree_nut",
+          "because": "cashew paste is common in the gravy",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Butter chicken"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "jeera-rice"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 156,
+          "median": 156,
+          "max": 156
+        },
+        "protein_g": {
+          "min": 12.4,
+          "median": 12.4,
+          "max": 12.4
+        },
+        "carbs_g": {
+          "min": 4.9,
+          "median": 4.9,
+          "max": 4.9
+        },
+        "fat_g": {
+          "min": 9.8,
+          "median": 9.8,
+          "max": 9.8
+        },
+        "fibre_g": {
+          "min": 1.4,
+          "median": 1.4,
+          "max": 1.4
+        },
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "19-296",
+            "name": "Curry, chicken tikka masala, retail, reheated",
+            "match": "close",
+            "note": "chicken tikka masala, retail",
+            "kcal": 156,
+            "protein_g": 12.4,
+            "carbs_g": 4.9,
+            "fat_g": 9.8,
+            "fibre_g": 1.4
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Tandoori chicken in a buttery tomato gravy.",
+      "image": {
+        "path": "images/butter-chicken.jpg",
+        "credit": "Yuvraj Singh 97",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "chole-bhature",
+      "aliases": [
+        "chhole bhature",
+        "chola bhatura",
+        "chole bhatura"
+      ],
+      "course": [
+        "breakfast",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spicy",
+        "tangy"
+      ],
+      "region": "Punjab",
+      "local_favourite_in": [
+        "Delhi"
+      ],
+      "typical_ingredients": [
+        "chickpeas",
+        "flour",
+        "yogurt",
+        "onion"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "the bhatura dough is usually made with yogurt",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Chole bhature"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Spicy chickpea curry with puffed fried bread.",
+      "image": {
+        "path": "images/chole-bhature.jpg",
+        "credit": "Dheerajk88",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chole_Bhature_from_Nagpur.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "dal-makhani",
+      "aliases": [
+        "daal makhani",
+        "dal makhni"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "creamy",
+        "smoky"
+      ],
+      "region": "Punjab",
+      "local_favourite_in": [
+        "Delhi"
+      ],
+      "typical_ingredients": [
+        "black lentils",
+        "kidney beans",
+        "butter",
+        "cream"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "jeera-rice"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 94,
+          "median": 94,
+          "max": 94
+        },
+        "protein_g": {
+          "min": 4.5,
+          "median": 4.5,
+          "max": 4.5
+        },
+        "carbs_g": {
+          "min": 8.4,
+          "median": 8.4,
+          "max": 8.4
+        },
+        "fat_g": {
+          "min": 5,
+          "median": 5,
+          "max": 5
+        },
+        "fibre_g": null,
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "15-735",
+            "name": "Curry, black gram, whole and red kidney bean, homemade",
+            "match": "close",
+            "note": "black gram and kidney bean curry, no butter or cream",
+            "kcal": 94,
+            "protein_g": 4.5,
+            "carbs_g": 8.4,
+            "fat_g": 5,
+            "fibre_g": null
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Black lentils simmered slowly with butter and cream.",
+      "image": {
+        "path": "images/dal-makhani.jpg",
+        "credit": "Radhikamprabhu82",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Punjabi_style_Dal_Makhani.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "jeera-rice",
+      "aliases": [
+        "zeera rice",
+        "jeera bhaat",
+        "cumin rice"
+      ],
+      "course": [
+        "side"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "mild",
+        "aromatic"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "cumin"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "the cumin is usually tempered in ghee",
+          "confidence": "low",
+          "sources": []
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "dal-makhani",
+        "butter-chicken"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 134,
+          "median": 134,
+          "max": 134
+        },
+        "protein_g": {
+          "min": 2.5,
+          "median": 2.5,
+          "max": 2.5
+        },
+        "carbs_g": {
+          "min": 24.3,
+          "median": 24.3,
+          "max": 24.3
+        },
+        "fat_g": {
+          "min": 3.7,
+          "median": 3.7,
+          "max": 3.7
+        },
+        "fibre_g": {
+          "min": 0.6,
+          "median": 0.6,
+          "max": 0.6
+        },
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "11-968",
+            "name": "Rice, pilau, plain, homemade",
+            "match": "close",
+            "note": "plain pilau rice",
+            "kcal": 134,
+            "protein_g": 2.5,
+            "carbs_g": 24.3,
+            "fat_g": 3.7,
+            "fibre_g": 0.6
+          }
+        ]
+      },
+      "portion_g": null,
+      "blurb": "Basmati rice tempered with cumin.",
+      "image": {
+        "path": "images/jeera-rice.jpg",
+        "credit": "Sonia Goyal",
+        "license": "CC BY-SA 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jeera-rice.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "kadai-paneer",
+      "aliases": [
+        "karahi paneer",
+        "kadhai paneer"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "paneer",
+        "capsicum"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Paneer and peppers in a spicy kadai masala.",
+      "image": {
+        "path": "images/kadai-paneer.jpg",
+        "credit": "Koynadalmia",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "paneer-butter-masala",
+      "aliases": [
+        "paneer makhani",
+        "pbm",
+        "paneer makhanwala"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "creamy",
+        "mildly sweet"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "paneer",
+        "tomato",
+        "butter",
+        "cashew",
+        "onion"
+      ],
+      "may_contain": [
+        {
+          "allergen": "tree_nut",
+          "because": "cashew paste is common in the gravy",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Paneer makhani"
+          ]
+        }
+      ],
+      "jain_conflicts": [
+        {
+          "ingredient": "onion",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Paneer makhani"
+          ]
+        },
+        {
+          "ingredient": "garlic",
+          "confidence": "low",
+          "sources": []
+        }
+      ],
+      "defining_allergens": [],
+      "pairs_with": [
+        "jeera-rice"
+      ],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Paneer cubes in a buttery tomato gravy.",
+      "image": {
+        "path": "images/paneer-butter-masala.jpg",
+        "credit": "Charvi Kakwani",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Paneer_Makhani_Veggie.jpeg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "rogan-josh",
+      "aliases": [
+        "mutton rogan josh",
+        "roghan josh"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spicy",
+        "aromatic"
+      ],
+      "region": "Kashmir",
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "mutton",
+        "yogurt",
+        "kashmiri chilli"
+      ],
+      "may_contain": [
+        {
+          "allergen": "dairy",
+          "because": "the gravy is usually made with yogurt",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Rogan josh"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [
+        "jeera-rice"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 149,
+          "median": 149,
+          "max": 149
+        },
+        "protein_g": {
+          "min": 14.4,
+          "median": 14.4,
+          "max": 14.4
+        },
+        "carbs_g": {
+          "min": 3.9,
+          "median": 3.9,
+          "max": 3.9
+        },
+        "fat_g": {
+          "min": 9.1,
+          "median": 9.1,
+          "max": 9.1
+        },
+        "fibre_g": {
+          "min": 1.8,
+          "median": 1.8,
+          "max": 1.8
+        },
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "19-595",
+            "name": "Curry, lamb rogan josh, homemade",
+            "match": "exact",
+            "note": "lamb rogan josh",
+            "kcal": 149,
+            "protein_g": 14.4,
+            "carbs_g": 3.9,
+            "fat_g": 9.1,
+            "fibre_g": 1.8
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Kashmiri mutton curry, red with mild chillies.",
+      "image": {
+        "path": "images/rogan-josh.jpg",
+        "credit": "Spice Eats",
+        "license": "CC BY 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "crab-masala",
+      "aliases": [
+        "kekda masala",
+        "crab curry"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "crab",
+        "coconut",
+        "onion",
+        "tomato"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Crab cooked in a spicy masala.",
+      "image": {
+        "path": "images/crab-masala.jpg",
+        "credit": "Adriao",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Caril_de_caranguejo.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "fish-fry",
+      "aliases": [
+        "machli fry",
+        "machhli fry",
+        "fried fish"
+      ],
+      "course": [
+        "snack",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "crispy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "fish"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [
+        "fish"
+      ],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 269,
+          "median": 269,
+          "max": 269
+        },
+        "protein_g": {
+          "min": 16.1,
+          "median": 16.1,
+          "max": 16.1
+        },
+        "carbs_g": {
+          "min": 11.7,
+          "median": 11.7,
+          "max": 11.7
+        },
+        "fat_g": {
+          "min": 17.2,
+          "median": 17.2,
+          "max": 17.2
+        },
+        "fibre_g": {
+          "min": 0.5,
+          "median": 0.5,
+          "max": 0.5
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2706227",
+            "name": "Fish, NS as to type, fried",
+            "match": "close",
+            "note": "fried fish, type unspecified",
+            "kcal": 269,
+            "protein_g": 16.05,
+            "carbs_g": 11.72,
+            "fat_g": 17.23,
+            "fibre_g": 0.5
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Spice-rubbed fish, pan- or deep-fried.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "prawn-curry",
+      "aliases": [
+        "jhinga curry",
+        "shrimp curry",
+        "prawn masala"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "prawns",
+        "coconut"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 118,
+          "median": 118,
+          "max": 118
+        },
+        "protein_g": {
+          "min": 8.2,
+          "median": 8.2,
+          "max": 8.2
+        },
+        "carbs_g": {
+          "min": 2.3,
+          "median": 2.3,
+          "max": 2.3
+        },
+        "fat_g": {
+          "min": 8.5,
+          "median": 8.5,
+          "max": 8.5
+        },
+        "fibre_g": {
+          "min": 2.5,
+          "median": 2.5,
+          "max": 2.5
+        },
+        "source_ids": [
+          "cofid-2021"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "cofid-2021",
+            "id": "16-333",
+            "name": "Curry, prawn, takeaway",
+            "match": "exact",
+            "note": "takeaway",
+            "kcal": 118,
+            "protein_g": 8.2,
+            "carbs_g": 2.3,
+            "fat_g": 8.5,
+            "fibre_g": 2.5
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Prawns in a spiced curry.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "veg-thali",
+      "aliases": [
+        "thali",
+        "veg meal"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "varied"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "dal",
+        "roti",
+        "curd",
+        "pickle"
+      ],
+      "may_contain": [
+        {
+          "allergen": "gluten",
+          "because": "a thali usually includes wheat roti",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Thali",
+            "wikipedia:Roti"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "A full meal: rice, dal, vegetables and bread on one plate.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "chettinad-chicken",
+      "aliases": [
+        "chicken chettinad"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "peppery"
+      ],
+      "region": "Tamil Nadu",
+      "local_favourite_in": [
+        "Chennai"
+      ],
+      "typical_ingredients": [
+        "chicken",
+        "black pepper",
+        "coconut",
+        "fennel",
+        "onion"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 107,
+          "median": 126,
+          "max": 145
+        },
+        "protein_g": {
+          "min": 6.5,
+          "median": 9.1,
+          "max": 11.7
+        },
+        "carbs_g": {
+          "min": 2.5,
+          "median": 4.5,
+          "max": 6.5
+        },
+        "fat_g": {
+          "min": 6.5,
+          "median": 8.1,
+          "max": 9.8
+        },
+        "fibre_g": {
+          "min": 1.4,
+          "median": 1.8,
+          "max": 2.2
+        },
+        "source_ids": [
+          "usda-fndds-2024-10",
+          "cofid-2021"
+        ],
+        "source_count": 2,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2706437",
+            "name": "Chicken curry",
+            "match": "close",
+            "note": "chicken curry",
+            "kcal": 107,
+            "protein_g": 6.48,
+            "carbs_g": 6.54,
+            "fat_g": 6.48,
+            "fibre_g": 1.4
+          },
+          {
+            "source": "cofid-2021",
+            "id": "19-322",
+            "name": "Curry, chicken, average, takeaway",
+            "match": "close",
+            "note": "chicken curry, takeaway average",
+            "kcal": 145,
+            "protein_g": 11.7,
+            "carbs_g": 2.5,
+            "fat_g": 9.8,
+            "fibre_g": 2.2
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Peppery Chettinad-style chicken curry.",
+      "image": {
+        "path": "images/chettinad-chicken.jpg",
+        "credit": "M N Swarna",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chettinad_Chicken_Fry-Home-AndhraPradesh-005.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "idli-sambar",
+      "aliases": [
+        "idly sambar",
+        "idli",
+        "idly",
+        "sambar idli"
+      ],
+      "course": [
+        "breakfast"
+      ],
+      "served": "hot",
+      "weight": "light",
+      "flavor": [
+        "mild",
+        "tangy"
+      ],
+      "region": "South India",
+      "local_favourite_in": [
+        "Chennai",
+        "Bengaluru"
+      ],
+      "typical_ingredients": [
+        "rice",
+        "urad dal",
+        "lentils",
+        "tamarind"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [
+        {
+          "ingredient": "onion",
+          "because": "sambar is often made with onion or shallots",
+          "confidence": "low",
+          "sources": []
+        }
+      ],
+      "defining_allergens": [],
+      "pairs_with": [
+        "medu-vada"
+      ],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Steamed rice cakes with lentil-vegetable sambar.",
+      "image": {
+        "path": "images/idli-sambar.jpg",
+        "credit": "Soumya dey at English Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Idli_Sambar.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "lemon-rice",
+      "aliases": [
+        "chitranna"
+      ],
+      "course": [
+        "main"
+      ],
+      "served": "hot",
+      "weight": "light",
+      "flavor": [
+        "tangy"
+      ],
+      "region": "Karnataka",
+      "local_favourite_in": [
+        "Bengaluru"
+      ],
+      "typical_ingredients": [
+        "rice",
+        "lemon",
+        "peanuts",
+        "turmeric",
+        "curry leaves"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Rice tossed with lemon, turmeric and peanuts.",
+      "image": {
+        "path": "images/lemon-rice.jpg",
+        "credit": "Radhikapavan",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chitranna_and_Payasa.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "masala-dosa",
+      "aliases": [
+        "masala dosai",
+        "masale dose"
+      ],
+      "course": [
+        "breakfast",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "savoury"
+      ],
+      "region": "Karnataka",
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "urad dal",
+        "potato"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 184,
+          "median": 184,
+          "max": 184
+        },
+        "protein_g": {
+          "min": 5.5,
+          "median": 5.5,
+          "max": 5.5
+        },
+        "carbs_g": {
+          "min": 30.8,
+          "median": 30.8,
+          "max": 30.8
+        },
+        "fat_g": {
+          "min": 4.3,
+          "median": 4.3,
+          "max": 4.3
+        },
+        "fibre_g": {
+          "min": 2.2,
+          "median": 2.2,
+          "max": 2.2
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2709129",
+            "name": "Dosa, with filling",
+            "match": "exact",
+            "note": "dosa with filling",
+            "kcal": 184,
+            "protein_g": 5.46,
+            "carbs_g": 30.8,
+            "fat_g": 4.27,
+            "fibre_g": 2.2
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Crisp rice-lentil crepe filled with spiced potato.",
+      "image": {
+        "path": "images/masala-dosa.jpg",
+        "credit": "Yakshitha",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "medu-vada",
+      "aliases": [
+        "vadai",
+        "medu vadai",
+        "uzhunnu vada",
+        "ulundu vadai"
+      ],
+      "course": [
+        "breakfast",
+        "snack"
+      ],
+      "served": "hot",
+      "weight": "light",
+      "flavor": [
+        "savoury",
+        "crispy"
+      ],
+      "region": "South India",
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "urad dal",
+        "black gram",
+        "curry leaves",
+        "pepper"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [
+        {
+          "ingredient": "onion",
+          "because": "onion is often added to the batter",
+          "confidence": "low",
+          "sources": []
+        }
+      ],
+      "defining_allergens": [],
+      "pairs_with": [
+        "idli-sambar"
+      ],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 266,
+          "median": 266,
+          "max": 266
+        },
+        "protein_g": {
+          "min": 12.8,
+          "median": 12.8,
+          "max": 12.8
+        },
+        "carbs_g": {
+          "min": 33.3,
+          "median": 33.3,
+          "max": 33.3
+        },
+        "fat_g": {
+          "min": 9.7,
+          "median": 9.7,
+          "max": 9.7
+        },
+        "fibre_g": {
+          "min": 5.8,
+          "median": 5.8,
+          "max": 5.8
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2709130",
+            "name": "Vada",
+            "match": "close",
+            "note": "vada, type unspecified",
+            "kcal": 266,
+            "protein_g": 12.75,
+            "carbs_g": 33.25,
+            "fat_g": 9.73,
+            "fibre_g": 5.8
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          60,
+          60
+        ],
+        "regular": [
+          60,
+          60
+        ],
+        "large": [
+          90,
+          90
+        ],
+        "combo": [
+          96,
+          110
+        ],
+        "special": [
+          72,
+          80
+        ]
+      },
+      "blurb": "Crisp, doughnut-shaped lentil fritters.",
+      "image": {
+        "path": "images/medu-vada.jpg",
+        "credit": "Lubnakarim06",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Medu_Vada.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "mysore-masala-dosa",
+      "aliases": [
+        "mysore dosa",
+        "mysore masala dosai"
+      ],
+      "course": [
+        "breakfast",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "savoury"
+      ],
+      "region": "Karnataka",
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "rice",
+        "urad dal",
+        "potato",
+        "chutney"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 184,
+          "median": 184,
+          "max": 184
+        },
+        "protein_g": {
+          "min": 5.5,
+          "median": 5.5,
+          "max": 5.5
+        },
+        "carbs_g": {
+          "min": 30.8,
+          "median": 30.8,
+          "max": 30.8
+        },
+        "fat_g": {
+          "min": 4.3,
+          "median": 4.3,
+          "max": 4.3
+        },
+        "fibre_g": {
+          "min": 2.2,
+          "median": 2.2,
+          "max": 2.2
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2709129",
+            "name": "Dosa, with filling",
+            "match": "close",
+            "note": "dosa with filling, no red chutney",
+            "kcal": 184,
+            "protein_g": 5.46,
+            "carbs_g": 30.8,
+            "fat_g": 4.27,
+            "fibre_g": 2.2
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          250,
+          300
+        ],
+        "regular": [
+          250,
+          300
+        ],
+        "large": [
+          375,
+          450
+        ],
+        "combo": [
+          400,
+          550
+        ],
+        "special": [
+          300,
+          400
+        ]
+      },
+      "blurb": "Masala dosa spread with a spicy red chutney.",
+      "image": null,
+      "reviewed": false
+    },
+    {
+      "id": "rava-upma",
+      "aliases": [
+        "suji upma",
+        "sooji upma",
+        "uppittu",
+        "upma"
+      ],
+      "course": [
+        "breakfast"
+      ],
+      "served": "hot",
+      "weight": "light",
+      "flavor": [
+        "savoury",
+        "mild"
+      ],
+      "region": "South India",
+      "local_favourite_in": [
+        "Bengaluru",
+        "Chennai"
+      ],
+      "typical_ingredients": [
+        "semolina",
+        "onion"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [
+        {
+          "ingredient": "onion",
+          "because": "upma is usually made with onion",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Upma"
+          ]
+        }
+      ],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": {
+        "kcal": {
+          "min": 87,
+          "median": 87,
+          "max": 87
+        },
+        "protein_g": {
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "carbs_g": {
+          "min": 13.8,
+          "median": 13.8,
+          "max": 13.8
+        },
+        "fat_g": {
+          "min": 2.6,
+          "median": 2.6,
+          "max": 2.6
+        },
+        "fibre_g": {
+          "min": 1.3,
+          "median": 1.3,
+          "max": 1.3
+        },
+        "source_ids": [
+          "usda-fndds-2024-10"
+        ],
+        "source_count": 1,
+        "confidence": "low",
+        "entries": [
+          {
+            "source": "usda-fndds-2024-10",
+            "id": "2709128",
+            "name": "Upma",
+            "match": "exact",
+            "kcal": 87,
+            "protein_g": 1.98,
+            "carbs_g": 13.81,
+            "fat_g": 2.64,
+            "fibre_g": 1.3
+          }
+        ]
+      },
+      "portion_g": {
+        "standard": [
+          170,
+          170
+        ],
+        "regular": [
+          170,
+          170
+        ],
+        "large": [
+          255,
+          255
+        ],
+        "combo": [
+          272,
+          312
+        ],
+        "special": [
+          204,
+          227
+        ]
+      },
+      "blurb": "Savoury semolina cooked with tempered spices.",
+      "image": {
+        "path": "images/rava-upma.jpg",
+        "credit": "Thamizhpparithi Maari",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "bhel-puri",
+      "aliases": [
+        "bhel",
+        "bhelpuri"
+      ],
+      "course": [
+        "snack"
+      ],
+      "served": "cold",
+      "weight": "light",
+      "flavor": [
+        "tangy",
+        "sweet",
+        "spicy"
+      ],
+      "region": "Maharashtra",
+      "local_favourite_in": [
+        "Mumbai"
+      ],
+      "typical_ingredients": [
+        "puffed rice",
+        "sev",
+        "tamarind",
+        "onion",
+        "potato"
+      ],
+      "may_contain": [
+        {
+          "allergen": "gluten",
+          "because": "the crushed puris are made from wheat",
+          "confidence": "high",
+          "sources": [
+            "wikipedia:Bhel puri",
+            "wikipedia:Puri (food)"
+          ]
+        }
+      ],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Puffed rice, sev and chutneys tossed together.",
+      "image": {
+        "path": "images/bhel-puri.jpg",
+        "credit": "Barry Pousman from New York, NY",
+        "license": "CC BY 2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Behael_Puri_(6105489342).jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "chicken-kathi-roll",
+      "aliases": [
+        "kathi roll",
+        "kati roll",
+        "chicken roll"
+      ],
+      "course": [
+        "snack",
+        "main"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy",
+        "savoury"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "paratha",
+        "chicken",
+        "egg",
+        "onion"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Spiced chicken rolled in a flaky paratha.",
+      "image": {
+        "path": "images/chicken-kathi-roll.jpg",
+        "credit": "Satyajit Dhawale (Satyajit888)",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "dabeli",
+      "aliases": [
+        "kutchi dabeli",
+        "kachchhi dabeli"
+      ],
+      "course": [
+        "snack"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "sweet",
+        "spicy"
+      ],
+      "region": "Gujarat",
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "pav",
+        "potato",
+        "peanuts",
+        "pomegranate",
+        "chutney"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Bun stuffed with sweet-spicy potato and peanuts.",
+      "image": {
+        "path": "images/dabeli.jpg",
+        "credit": "Kanikatwl",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Daabeli.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "pani-puri",
+      "aliases": [
+        "golgappa",
+        "gol gappe",
+        "golgappe",
+        "puchka",
+        "phuchka",
+        "gupchup",
+        "pani poori"
+      ],
+      "course": [
+        "snack"
+      ],
+      "served": "cold",
+      "weight": "light",
+      "flavor": [
+        "tangy",
+        "spicy"
+      ],
+      "region": null,
+      "local_favourite_in": [],
+      "typical_ingredients": [
+        "puri",
+        "potato",
+        "chickpeas",
+        "tamarind",
+        "mint"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Crisp hollow puris filled with spiced water.",
+      "image": {
+        "path": "images/pani-puri.jpg",
+        "credit": "Sruthi612",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Pani_Puri1.JPG"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "pav-bhaji",
+      "aliases": [
+        "pao bhaji"
+      ],
+      "course": [
+        "main",
+        "snack"
+      ],
+      "served": "hot",
+      "weight": "heavy",
+      "flavor": [
+        "spicy",
+        "buttery"
+      ],
+      "region": "Maharashtra",
+      "local_favourite_in": [
+        "Mumbai"
+      ],
+      "typical_ingredients": [
+        "potato",
+        "tomato",
+        "butter",
+        "pav",
+        "onion"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Buttery mashed vegetable curry with soft buns.",
+      "image": {
+        "path": "images/pav-bhaji.jpg",
+        "credit": "Rupali Banarase",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bambayya_Pav_bhaji.jpg"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "vada-pav",
+      "aliases": [
+        "wada pav",
+        "vada pao",
+        "wada pao"
+      ],
+      "course": [
+        "snack"
+      ],
+      "served": "hot",
+      "weight": "medium",
+      "flavor": [
+        "spicy"
+      ],
+      "region": "Maharashtra",
+      "local_favourite_in": [
+        "Mumbai",
+        "Pune"
+      ],
+      "typical_ingredients": [
+        "potato",
+        "gram flour",
+        "pav",
+        "chutney",
+        "garlic"
+      ],
+      "may_contain": [],
+      "jain_conflicts": [],
+      "defining_allergens": [],
+      "pairs_with": [],
+      "nutrition_per_100g": null,
+      "portion_g": null,
+      "blurb": "Spiced potato fritter in a bun with chutneys.",
+      "image": {
+        "path": "images/vada-pav.jpg",
+        "credit": "Rutvi Mistry",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG"
+      },
+      "reviewed": false
+    }
+  ]
+}

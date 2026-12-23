@@ -29,7 +29,41 @@ export type SnapshotRestaurant = {
   centreDistanceKm: number; // from the city centre (users without a pin, eval users)
 };
 
-export type SnapshotFamily = { id: string; name: string; cuisine: string };
+export type NutrientRange = { min: number; median: number; max: number };
+/** Per 100 g, from data/enrichment/dish_facts.v1.json (PLAN.md 6.4.3). */
+export type FamilyNutrition = {
+  kcal: NutrientRange | null;
+  protein_g: NutrientRange | null;
+  carbs_g: NutrientRange | null;
+  fat_g: NutrientRange | null;
+  fibre_g: NutrientRange | null;
+  sourceCount: number;
+  confidence: 'high' | 'low';
+};
+export type Confidence = 'high' | 'low';
+
+/** Dataset fields plus reviewed enrichment (empty values where enrichment has nothing). */
+export type SnapshotFamily = {
+  id: string;
+  name: string;
+  cuisine: string;
+  aliases: string[];
+  course: string[];
+  served: 'hot' | 'cold' | 'any' | null;
+  weight: 'light' | 'medium' | 'heavy' | null;
+  flavor: string[];
+  region: string | null;
+  localFavouriteIn: string[];
+  typicalIngredients: string[];
+  mayContain: Array<{ allergen: string; because?: string; confidence: Confidence }>;
+  jainConflicts: Array<{ ingredient: string; confidence: Confidence }>;
+  definingAllergens: string[];
+  pairsWith: string[];
+  nutrition: FamilyNutrition | null;
+  portionG: Partial<Record<DishSize, [number, number]>> | null;
+  blurb: string | null;
+  image: { url: string; credit: string; license: string; sourceUrl: string } | null;
+};
 
 export type SnapshotDish = {
   id: string;

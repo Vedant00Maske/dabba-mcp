@@ -1,4 +1,5 @@
 // Users and profiles. Identity always comes from the auth context (never from a body or tool argument).
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { and, eq, sql } from 'drizzle-orm';
 import { userAllergens, users, type Db } from '@twiggy/db';
 import type { AppDeps } from '../../deps.js';
@@ -71,8 +72,31 @@ export async function createUser(
   return { userId: row!.id, droppedAllergens: dropped };
 }
 
+/**
+ * Limits the user stated in a Genie chat (PLAN.md 12.10 layer 7) are extra hard rules for that
+ * conversation. The Genie executor runs tools inside `chatRules.run(...)`; every profile load in that
+ * call chain (search, cart, preview, place) then sees the stricter diet and the extra allergens.
+ */
+export const chatRules = new AsyncLocalStorage<{ diet?: Diet; allergens?: string[] }>();
+const DIET_RANK: Record<Diet, number> = { nonveg: 0, eggetarian: 1, veg: 2, jain: 3 };
+
+function withChatRules(p: UserProfile): UserProfile {
+  const rules = chatRules.getStore();
+  if (!rules) return p;
+  const diet = rules.diet && DIET_RANK[rules.diet] > DIET_RANK[p.diet] ? rules.diet : p.diet;
+  const have = new Set(p.allergens.map((a) => a.allergen));
+  const extra = normaliseAllergens(rules.allergens ?? [])
+    .allergens.filter((a) => !have.has(a.allergen))
+    .map((a) => ({ allergen: a.allergen, isCanonical: a.isCanonical }));
+  return { ...p, diet, allergens: [...p.allergens, ...extra] };
+}
+
 /** Fresh from Postgres. Cart and checkout always use this. */
 export async function loadProfile(db: Db | Tx, userId: string): Promise<UserProfile> {
+  return withChatRules(await loadStoredProfile(db, userId));
+}
+
+async function loadStoredProfile(db: Db | Tx, userId: string): Promise<UserProfile> {
   const [u] = await db.select().from(users).where(eq(users.id, userId));
   if (!u) throw new AppError('UNAUTHENTICATED', 'Please log in again.', 401);
   const allergens = await db
@@ -100,11 +124,11 @@ export async function loadProfile(db: Db | Tx, userId: string): Promise<UserProf
 export async function cachedProfile(deps: AppDeps, userId: string): Promise<UserProfile> {
   const hit = cache.get(userId);
   const now = Date.now();
-  if (hit && now - hit.at < PROFILE_TTL_MS) return hit.profile;
-  const profile = await loadProfile(deps.db, userId);
+  if (hit && now - hit.at < PROFILE_TTL_MS) return withChatRules(hit.profile);
+  const profile = await loadStoredProfile(deps.db, userId);
   cache.set(userId, { at: now, profile });
   if (cache.size > 5000) cache.delete(cache.keys().next().value!);
-  return profile;
+  return withChatRules(profile);
 }
 
 export function forgetProfile(userId: string) {

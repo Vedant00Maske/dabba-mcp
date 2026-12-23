@@ -8,6 +8,7 @@ import { AppError } from '../lib/errors.js';
 import { requireAuth } from '../plugins/auth.js';
 import { isRestaurantOpen, refreshOverlay } from '../modules/catalogue/catalogue.js';
 import { getDishInfo, getMenu } from '../modules/catalogue/menu.js';
+import { contextAt, suggestions } from '../modules/context/context.js';
 import { cachedProfile } from '../modules/profile/service.js';
 import { normaliseCity } from '../modules/profile/normalise.js';
 import { search, SearchInputSchema } from '../modules/search/search.js';
@@ -118,6 +119,15 @@ export function registerCatalogueRoutes(app: FastifyInstance, deps: AppDeps) {
       };
     },
   );
+
+  // Greeting chips (PLAN.md 9.11, 17): time of day and weather in the user's city.
+  app.get('/api/context', { preHandler: auth }, async (req, reply) => {
+    const { city } = await cachedProfile(deps, req.auth!.userId);
+    const now = deps.now();
+    const ctx = deps.context ? await deps.context.get(city, now) : contextAt(now);
+    reply.header('cache-control', 'private, no-store');
+    return { ok: true, city, ...ctx, suggestions: suggestions(ctx, city) };
+  });
 
   app.get('/api/healthz', async () => ({ ok: true }));
 

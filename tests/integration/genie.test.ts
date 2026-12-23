@@ -405,3 +405,47 @@ describe('providers, lease, history', () => {
     ).toBe(400);
   });
 });
+
+describe('preference memory (G2)', () => {
+  it('the context block carries the usual order; Genie may name it and reorder it', async () => {
+    const u = await signup(h, { city: 'Bengaluru', diet: 'veg', default_budget: 1000 });
+    let orderId = '';
+    for (let i = 0; i < 2; i++) {
+      await u.client.post('/api/cart/items', { dish_id: 'D0001', quantity: 1 });
+      const id = (await u.client.post('/api/checkout/preview', {})).json().confirmation_id;
+      orderId = (await u.client.post('/api/orders', { confirmation_id: id })).json().order.order_id;
+      h.clock.advance(60_000); // distinct placed_at, so the newest order is well defined
+    }
+    const primary = use([
+      { text: 'Want your usual from [[R001]]?' },
+      { calls: [{ name: 'reorder', input: { order_id: orderId } }] },
+      { text: 'Added your usual [[D0001]] to the cart.' },
+    ]);
+    const r = await say(u.client, 'hi');
+    const prompt = JSON.stringify(primary.model.doStreamCalls[0]!.prompt);
+    expect(prompt).toContain('Usual order: 1× ');
+    expect(prompt).toContain(
+      `ordered 2 times · if the user wants it, call reorder with order_id=${orderId}`,
+    );
+    expect(of(r, 'message.ref').map((d) => d.id)).toEqual(['R001']);
+    expect(of(r, 'message.correction')).toEqual([]);
+
+    const yes = await say(u.client, 'yes, my usual please', r.conv);
+    expect(toolEnds(yes)).toEqual(['reorder:ok']);
+    expect(of(yes, 'message.correction')).toEqual([]);
+    expect((await u.client.get('/api/cart')).json().cart.items).toMatchObject([
+      { dish_id: 'D0001', quantity: 1 },
+    ]);
+  });
+
+  it('memory off → no usual order in the context block', async () => {
+    const u = await signup(h, { city: 'Bengaluru', diet: 'veg', default_budget: 1000 });
+    await u.client.post('/api/cart/items', { dish_id: 'D0001', quantity: 1 });
+    const id = (await u.client.post('/api/checkout/preview', {})).json().confirmation_id;
+    await u.client.post('/api/orders', { confirmation_id: id });
+    await u.client.patch('/api/me', { memory_enabled: false });
+    const primary = use([{ text: 'Hi! What would you like?' }]);
+    await say(u.client, 'hi');
+    expect(JSON.stringify(primary.model.doStreamCalls[0]!.prompt)).toContain('Usual order: none');
+  });
+});

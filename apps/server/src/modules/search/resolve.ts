@@ -4,7 +4,7 @@ import type { Catalogue } from '../catalogue/catalogue.js';
 import { containsPhrase, normaliseQuery, similarity } from './text.js';
 
 export type MatchType =
-  'exact' | 'alias' | 'cuisine' | 'fuzzy' | 'redirect' | 'attributes' | 'none';
+  'exact' | 'alias' | 'word' | 'cuisine' | 'fuzzy' | 'redirect' | 'attributes' | 'none';
 export type Match = {
   type: MatchType;
   query: string;
@@ -63,6 +63,61 @@ const ATTRIBUTES: Record<string, Attributes> = {
   snack: { meal: 'snack' },
 };
 const NEEDS_ENRICHMENT = ['crispy', 'fried'];
+const DIET_WORDS = new Set(['veg', 'vegetarian', 'nonveg', 'non', 'jain', 'vegan', 'eggetarian']);
+const CUISINE_WORDS = new Set(Object.values(CUISINE_SYNONYMS).flat());
+
+const sameWord = (a: string, b: string) => a === b || a === `${b}s` || b === `${a}s`;
+
+type WordIndex = {
+  families: Array<{ id: string; phrases: string[][] }>; // tokens of the name and each alias
+  vocab: Set<string>; // every word in a dish family name or alias, diet words excluded
+  restaurantOnly: Set<string>; // words found only in restaurant names ("junction", "house")
+};
+const wordIndexes = new WeakMap<Catalogue, WordIndex>();
+
+function wordIndex(cat: Catalogue): WordIndex {
+  let idx = wordIndexes.get(cat);
+  if (idx) return idx;
+  const families = [...cat.families.values()].map((f) => ({
+    id: f.id,
+    phrases: [f.name, ...f.aliases].map((n) => normaliseQuery(n).split(' ')),
+  }));
+  const vocab = new Set(
+    families.flatMap((f) => f.phrases.flat()).filter((w) => w && !DIET_WORDS.has(w)),
+  );
+  const inVocab = (w: string) => [...vocab].some((v) => sameWord(v, w));
+  const restaurantOnly = new Set(
+    [...cat.restaurants.values()]
+      .flatMap((r) => normaliseQuery(r.name).split(' '))
+      .filter((w) => w && !/^\d+$/.test(w) && !inVocab(w)),
+  );
+  idx = { families, vocab, restaurantOnly };
+  wordIndexes.set(cat, idx);
+  return idx;
+}
+
+/** Dish words in the query ("paneer", "chicken", "rice"), or null when the query is a cuisine
+ *  ("biryani", "chaat") or names something only a restaurant is called ("dosa junction"). */
+function dishWords(idx: WordIndex, q: string): string[] | null {
+  const tokens = q.split(' ').filter(Boolean);
+  if (tokens.some((t) => idx.restaurantOnly.has(t))) return null;
+  const words = tokens.filter((t) => [...idx.vocab].some((v) => sameWord(v, t)));
+  if (!words.length || words.every((w) => CUISINE_WORDS.has(w))) return null;
+  return words;
+}
+
+function attributesIn(q: string) {
+  const attrs: Attributes = {};
+  const hits: string[] = [];
+  for (const [word, a] of Object.entries(ATTRIBUTES).sort((x, y) => y[0].length - x[0].length)) {
+    if (containsPhrase(q, word) && !hits.some((h) => h.includes(word))) {
+      const tags = [...(attrs.tags ?? []), ...(a.tags ?? [])];
+      Object.assign(attrs, a, tags.length ? { tags } : {});
+      hits.push(word);
+    }
+  }
+  return { attrs, hits, unknown: NEEDS_ENRICHMENT.filter((w) => containsPhrase(q, w)) };
+}
 
 const base = (query: string): Resolution => ({
   match: { type: 'none', query, available: false, interpreted_as: null, message: null },
@@ -259,6 +314,32 @@ export function resolveQuery(cat: Catalogue, city: string, rawQuery: string): Re
       scope: best.kind === 'restaurant' ? { restaurantIds: [best.id] } : { familyIds: [best.id] },
     };
   }
+  // 4b. Words inside dish names ("paneer", "something with chicken", "spicy prawns"): every family
+  // whose name or one alias has all of them. Attribute words still apply. After
+  // the fuzzy names, so a misspelt dish name ("pav bhajji") still wins.
+  const idx = wordIndex(cat);
+  const words = dishWords(idx, q);
+  if (words) {
+    const familyIds = idx.families
+      .filter((f) => f.phrases.some((p) => words.every((w) => p.some((t) => sameWord(t, w)))))
+      .map((f) => f.id);
+    if (familyIds.length) {
+      const { attrs, hits } = attributesIn(q);
+      return {
+        ...res,
+        match: {
+          type: 'word',
+          query: rawQuery,
+          available: true,
+          interpreted_as: `word:${words.join(' ')}`,
+          message: null,
+        },
+        scope: { familyIds },
+        attributes: hits.length ? attrs : null,
+      };
+    }
+  }
+
   const nearRestaurants = scored.filter((x) => x.kind === 'restaurant' && x.s >= FUZZY_SUGGEST);
   if (numbered || nearRestaurants.length) {
     const dym = [
@@ -305,16 +386,7 @@ export function resolveQuery(cat: Catalogue, city: string, rawQuery: string): Re
   }
 
   // 6. Attribute words → filters
-  const attrs: Attributes = {};
-  const hits: string[] = [];
-  for (const [word, a] of Object.entries(ATTRIBUTES).sort((x, y) => y[0].length - x[0].length)) {
-    if (containsPhrase(q, word) && !hits.some((h) => h.includes(word))) {
-      const tags = [...(attrs.tags ?? []), ...(a.tags ?? [])];
-      Object.assign(attrs, a, tags.length ? { tags } : {});
-      hits.push(word);
-    }
-  }
-  const unknown = NEEDS_ENRICHMENT.filter((w) => containsPhrase(q, w));
+  const { attrs, hits, unknown } = attributesIn(q);
   if (hits.length || unknown.length) {
     return {
       ...res,

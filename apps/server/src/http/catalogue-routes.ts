@@ -11,6 +11,7 @@ import { getDishInfo, getMenu } from '../modules/catalogue/menu.js';
 import { contextAt, suggestions } from '../modules/context/context.js';
 import { cachedProfile } from '../modules/profile/service.js';
 import { normaliseCity } from '../modules/profile/normalise.js';
+import { usualOrder } from '../modules/orders/usual.js';
 import { search, SearchInputSchema } from '../modules/search/search.js';
 
 const NUMBER_KEYS = [
@@ -122,11 +123,21 @@ export function registerCatalogueRoutes(app: FastifyInstance, deps: AppDeps) {
 
   // Greeting chips (PLAN.md 9.11, 17): time of day and weather in the user's city.
   app.get('/api/context', { preHandler: auth }, async (req, reply) => {
-    const { city } = await cachedProfile(deps, req.auth!.userId);
+    const { city, memoryEnabled } = await cachedProfile(deps, req.auth!.userId);
     const now = deps.now();
-    const ctx = deps.context ? await deps.context.get(city, now) : contextAt(now);
+    const [ctx, usual] = await Promise.all([
+      deps.context ? deps.context.get(city, now) : contextAt(now),
+      memoryEnabled ? usualOrder(deps.db, req.auth!.userId, now) : null,
+    ]);
+    const chips = suggestions(ctx, city);
+    // G2: a repeated order comes first ("your usual from Meghana's?").
+    if (usual && usual.times > 1)
+      chips.unshift({
+        label: `Your usual from ${usual.restaurant}?`,
+        message: `Order my usual from ${usual.restaurant}`,
+      });
     reply.header('cache-control', 'private, no-store');
-    return { ok: true, city, ...ctx, suggestions: suggestions(ctx, city) };
+    return { ok: true, city, ...ctx, suggestions: chips };
   });
 
   app.get('/api/healthz', async () => ({ ok: true }));

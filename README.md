@@ -8,6 +8,12 @@ A food-ordering backend with a remote MCP server (`/mcp`) and Genie, a web agent
 
 **Live URL:** https://twiggy-genie-black.vercel.app (MCP endpoint: `https://twiggy-genie-black.vercel.app/mcp`)
 
+**Docs:**
+
+- [FEATURES.md](FEATURES.md): every feature, with prompts to try and how it works.
+- [ARCHITECTURE.md](ARCHITECTURE.md): how the system is built.
+- [evals/FAILURES.md](evals/FAILURES.md): eval failures and what we changed.
+
 ## Run locally
 
 Needs Node 22+, pnpm 10 and Docker.
@@ -21,16 +27,16 @@ pnpm dev                      # API on http://localhost:3000
 pnpm dev:web                  # web app on http://localhost:5173
 ```
 
-| Variable                       | Needed for       | Notes                                                                                     |
-| ------------------------------ | ---------------- | ----------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                 | everything       | The example value matches `docker-compose.yml`                                            |
-| `AUTH_JWT_SECRETS`             | auth             | `kid:secret` pairs, each secret ≥ 32 random characters                                    |
-| `APP_ENCRYPTION_KEY`           | Genie            | 32 random bytes, base64 (command in `.env.example`)                                       |
-| `GOOGLE_GENERATIVE_AI_API_KEY` | Genie (primary)  | Free tier, Google AI Studio                                                               |
-| `GROQ_API_KEY`                 | Genie (fallback) | Free tier                                                                                 |
-| `LLM_PRIMARY`, `LLM_FALLBACK`  | Genie            | Default `google:gemini-3.5-flash-lite`, fallback `groq:openai/gpt-oss-120b`               |
-| `CONTEXT_PIN`                  | optional         | `none`, `clear`, `rain`, `hot` or `cold`: fixes the weather instead of calling Open-Meteo |
-| `ENFORCE_OPEN_HOURS`           | optional         | Default `false`: opening hours are shown but don't block orders                           |
+| Variable                       | Needed for | Notes                                                                                     |
+| ------------------------------ | ---------- | ----------------------------------------------------------------------------------------- |
+| `DATABASE_URL`                 | everything | The example value matches `docker-compose.yml`                                            |
+| `AUTH_JWT_SECRETS`             | auth       | `kid:secret` pairs, each secret ≥ 32 random characters                                    |
+| `APP_ENCRYPTION_KEY`           | Genie      | 32 random bytes, base64 (command in `.env.example`)                                       |
+| `LLM_PRIMARY`, `LLM_FALLBACK`  | Genie      | The models Genie uses, as `provider:model-id` (see "Bring your own model" below)          |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Genie      | Key for the `google` provider                                                             |
+| `GROQ_API_KEY`                 | Genie      | Key for the `groq` provider                                                               |
+| `CONTEXT_PIN`                  | optional   | `none`, `clear`, `rain`, `hot` or `cold`: fixes the weather instead of calling Open-Meteo |
+| `ENFORCE_OPEN_HOURS`           | optional   | Default `false`: opening hours are shown but don't block orders                           |
 
 Without the LLM keys everything except Genie works, including the MCP server.
 
@@ -105,10 +111,23 @@ All values are rounded up to whole minutes. Average speeds per city are in the `
 - **Asks before ordering.** Genie shows a preview card. It places the order only after a yes on a later turn: "yes", "haan", "order kar do", or the button. This check is in code, not in the prompt.
 - **Keeps your limits.** Budget, quantity, time, allergies, diet and spice you mention are parsed by code, shown as chips under the input, and applied to every search.
 - **Doesn't invent facts.** Dishes and restaurants are rendered from server data. A grounding check corrects any price, time, calorie figure, name or safety claim that no tool returned.
+- **Remembers your usual.** Once you've placed the same order twice, Genie and the greeting chips offer it again ("Your usual from Chaat Hub 1?"). Reordering re-checks every item against your profile and the menu. **Settings → Memory** turns this off.
 - **Hinglish.** "kuch teekha veg chahiye 300 ke andar" works. Dish aliases such as golgappe, puchka, chhole and jhinga are understood, and Genie replies in Hinglish when you write in it.
 - **Voice.** In Chrome and Edge, 🎤 turns speech into a message. The language button switches between English (India) and Hindi recognition, and 🔈 reads replies aloud. Speech recognition runs on the browser maker's service.
 - **Suggestions.** The greeting chips follow the time of day and the weather in your city ("Raining in Pune — something hot?").
-- **Dish facts.** Usual ingredients, "may contain" warnings and calorie estimates come from curated public sources (see Attributions below).
+- **Understands plain words.** "paneer", "something with chicken" and "spicy prawns" find every matching dish. Dishes Twiggy doesn't sell ("pizza") get a clear "not on Twiggy" and the nearest alternatives.
+- **Dish facts and calories.** Usual ingredients, "may contain" warnings and calorie estimates are derived from public food databases, so "something light", "high protein" or "how many calories?" get grounded answers ("about 760 kcal (690–830)"). [FEATURES.md](FEATURES.md#6-dish-facts-and-nutrition-estimates) shows how the estimates are derived.
+
+### Bring your own model
+
+Genie isn't tied to one model. Any model with tool calling from a supported provider (`google` or `groq`) works:
+
+```sh
+LLM_PRIMARY=google:<model-id>     # used for every turn
+LLM_FALLBACK=groq:<model-id>      # takes over for a turn if the primary fails or is rate-limited
+```
+
+Every safety rule is enforced in code, so a different model changes the wording, not what can be ordered. Run `pnpm eval --model <provider>:<model-id>` to score a model before switching.
 
 ## Checks
 
@@ -123,7 +142,7 @@ pnpm eval --suite all                      # agent evals against a separate twig
 
 - `--suite intents|hallucination|hinglish|all`
 - `--intents 1-40`
-- `--model google:<id>|groq:<id>`
+- `--model <provider>:<model-id>`
 - `--resume`
 
 ## Eval results
@@ -136,13 +155,15 @@ The agent is scored with deterministic graders and a scripted user on:
 
 Each run is written to `evals/results/`. Provider quota errors are reported as "not graded", not as failures.
 
+The runs cost ₹0 on the free tiers. The paid-equivalent cost uses the providers' standard per-token rates in `scripts/eval/prices.json` (checked 2026-12-24).
+
 <!-- prettier-ignore-start -->
 <!-- EVAL:START -->
-Latest run: 2026-12-22, model `google:gemini-3.5-flash-lite`, temperature 0, 40 intents.
+Latest run: 2026-12-22, temperature 0, 40 intents. The model and every setting are recorded in the run's report in `evals/results/`.
 
-| Task success | Constraint violations | Hallucination rate | Hallucination suite | Avg tool calls | p50 / p95 per intent |
-|---|---|---|---|---|---|
-| 37/40 | 0 | 13% | 10/10 | 4.8 | 42.9 s / 78.5 s |
+| Task success | Constraint violations | Hallucination rate | Hallucination suite | Avg tool calls | p50 / p95 per intent | Cost (paid-equivalent) |
+|---|---|---|---|---|---|---|
+| 37/40 | 0 | 13% | 10/10 | 4.8 | 42.9 s / 78.5 s | $0.2195 (₹0 on free tier) |
 <!-- EVAL:END -->
 <!-- prettier-ignore-end -->
 

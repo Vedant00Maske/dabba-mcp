@@ -8,6 +8,7 @@ import {
   toWeather,
 } from '../../apps/server/src/modules/context/context.js';
 import { buildContext } from '../../apps/server/src/genie/context.js';
+import { pickUsual, type UsualRow } from '../../apps/server/src/modules/orders/usual.js';
 import { search } from '../../apps/server/src/modules/search/search.js';
 import { testDeps, testProfile } from '../helpers/catalogue.js';
 
@@ -147,10 +148,89 @@ describe('ranking fit and greeting chips', () => {
       constraints: {} as never,
       pending: null,
       latestOrderStatus: null,
+      usual: null,
       language: 'English',
       now: ist('13:05'),
       weather: toWeather(RAIN),
     });
     expect(block).toMatch(/Now: Tue 13:05 India time \(lunch\) · 24°C rain/);
+    expect(block).toContain('Usual order: none');
+  });
+
+  it('Genie context block names the usual order and how to reorder it', () => {
+    const block = buildContext({
+      profile: testProfile('Pune', 'veg'),
+      highValue: 2000,
+      cart: { version: 0, restaurant: null, items: [], total: 0 },
+      constraints: {} as never,
+      pending: null,
+      latestOrderStatus: 'DELIVERED',
+      usual: {
+        order_id: '00000000-0000-4000-8000-000000000001',
+        restaurant_id: 'R001',
+        restaurant: 'Chaat Hub 1',
+        items: [{ dish_id: 'D0001', name: 'Masala Dosa', quantity: 2 }],
+        times: 3,
+      },
+      language: 'English',
+      now: ist('13:05'),
+    });
+    expect(block).toContain(
+      'Usual order: 2× Masala Dosa [D0001] from Chaat Hub 1 (R001) · ordered 3 times · if the user wants it, call reorder with order_id=00000000-0000-4000-8000-000000000001',
+    );
+  });
+});
+
+describe('usual order (G2)', () => {
+  const row = (order: string, dish: string, qty = 1, rest = 'R001'): UsualRow => ({
+    order_id: order,
+    restaurant_id: rest,
+    restaurant: `Restaurant ${rest}`,
+    placed_at: new Date(),
+    dish_id: dish,
+    name: dish,
+    quantity: qty,
+  });
+
+  it('no orders → null', () => {
+    expect(pickUsual([])).toBeNull();
+  });
+
+  it('no repeated set → the most recent order, times 1', () => {
+    const u = pickUsual([row('o3', 'D0003'), row('o2', 'D0002'), row('o1', 'D0001')]);
+    expect(u).toMatchObject({ order_id: 'o3', times: 1, items: [{ dish_id: 'D0003' }] });
+  });
+
+  it('the most frequent identical set wins, pointing at its newest order', () => {
+    const u = pickUsual([
+      row('o5', 'D0009'),
+      row('o4', 'D0001', 2),
+      row('o4', 'D0002'),
+      row('o3', 'D0002'), // same set as o4 in another row order
+      row('o3', 'D0001', 2),
+      row('o2', 'D0001', 2),
+      row('o2', 'D0002'),
+      row('o1', 'D0009'),
+    ]);
+    expect(u).toMatchObject({ order_id: 'o4', restaurant_id: 'R001', times: 3 });
+  });
+
+  it('quantity and restaurant are part of the set', () => {
+    const u = pickUsual([
+      row('o3', 'D0001', 1),
+      row('o2', 'D0001', 2),
+      row('o1', 'D0001', 1, 'R002'),
+    ]);
+    expect(u).toMatchObject({ order_id: 'o3', times: 1 });
+  });
+
+  it('a tie goes to the set ordered most recently', () => {
+    const u = pickUsual([
+      row('o4', 'D0002'),
+      row('o3', 'D0001'),
+      row('o2', 'D0002'),
+      row('o1', 'D0001'),
+    ]);
+    expect(u).toMatchObject({ order_id: 'o4', times: 2 });
   });
 });

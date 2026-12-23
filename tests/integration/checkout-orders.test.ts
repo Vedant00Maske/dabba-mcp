@@ -326,6 +326,28 @@ describe('lifecycle, track, cancel', () => {
       skipped: [{ dish_id: 'D0001', code: 'DIET_BLOCKED' }],
     });
   });
+
+  it('a repeated order becomes "your usual" greeting chip, unless memory is off (G2)', async () => {
+    const { client } = await placed();
+    const usualChip = async () =>
+      ((await client.get('/api/context')).json().suggestions as Array<{ label: string }>).find(
+        (s) => s.label.startsWith('Your usual'),
+      );
+    expect(await usualChip()).toBeUndefined(); // one order is not a habit yet
+    await client.post('/api/cart/items', { dish_id: 'D0001', quantity: 1 });
+    const id = (await preview(client)).json().confirmation_id;
+    expect((await place(client, { confirmation_id: id })).statusCode).toBe(201);
+    const [r] = (
+      await h.db.execute<{ name: string }>(sql`SELECT name FROM restaurants WHERE id = 'R001'`)
+    ).rows;
+    const chips = (await client.get('/api/context')).json().suggestions;
+    expect(chips[0]).toEqual({
+      label: `Your usual from ${r!.name}?`,
+      message: `Order my usual from ${r!.name}`,
+    });
+    await client.patch('/api/me', { memory_enabled: false });
+    expect(await usualChip()).toBeUndefined();
+  });
 });
 
 describe('live events, cron', () => {

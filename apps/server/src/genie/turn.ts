@@ -7,6 +7,7 @@ import { viewCart, resolveWarningAck } from '../modules/cart/cart.js';
 import { dishNutrition } from '../modules/catalogue/nutrition.js';
 import { writeAudit } from '../modules/audit/audit.js';
 import { loadProfile } from '../modules/profile/service.js';
+import { usualOrder } from '../modules/orders/usual.js';
 import { sql } from 'drizzle-orm';
 import { compactForLlm, genieTools } from './llm-view.js';
 import { parseConstraints, describeConstraints, type ConstraintKey } from './constraints.js';
@@ -178,6 +179,11 @@ async function llmTurn(
   const { rows: orderRows } = await deps.db.execute<{ status: string }>(
     sql`SELECT status FROM orders WHERE user_id = ${userId} ORDER BY placed_at DESC LIMIT 1`,
   );
+  const usual = profile.memoryEnabled ? await usualOrder(deps.db, userId, deps.now()) : null;
+  if (usual) {
+    exec.remember(usual); // its dish and restaurant ids may be named in the reply
+    exec.hasUsual = true;
+  }
   const context = buildContext({
     profile,
     highValue: deps.config.HIGH_VALUE_THRESHOLD_INR,
@@ -185,6 +191,7 @@ async function llmTurn(
     constraints: st.constraints,
     pending: st.pending_confirmation,
     latestOrderStatus: orderRows[0]?.status ?? null,
+    usual,
     language: replyLanguage(userText),
     now: deps.now(),
     weather: deps.context?.peek(profile.city, deps.now()).weather, // cached only; never waits
@@ -391,7 +398,7 @@ function groundingFacts(deps: AppDeps, exec: Executor, budget: number, userText:
     orderPlaced: exec.orderPlaced,
     orderCancelled: exec.orderCancelled,
     statuses: exec.statuses,
-    hasUsual: false,
+    hasUsual: exec.hasUsual,
     userText: userText.toLowerCase(),
   };
 }

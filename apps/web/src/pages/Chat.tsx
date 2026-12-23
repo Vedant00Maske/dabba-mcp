@@ -19,7 +19,8 @@ import {
 import { api, ApiError, inr, postStream } from '../lib/api';
 import { useLiveEvents } from '../lib/events';
 import { canListen, canSpeak, speak, stopSpeaking, useSpeechInput } from '../lib/voice';
-import type { Cart, Order, Preview, Ref, ToolRow, Warning } from '../lib/types';
+import type { Cart, Order, OrderStatus, Preview, Ref, ToolRow, Warning } from '../lib/types';
+import { label } from './Orders';
 import { CartPanel } from '../components/CartPanel';
 import { PreviewCard } from '../components/PreviewCard';
 import { RichText } from '../components/RichText';
@@ -133,6 +134,13 @@ export function Chat() {
   }, [msgs, speakOn, lang]);
   useLiveEvents((e) => {
     if (e.event === 'cart.updated' && e.data.version !== cart?.version) loadCart();
+    if (e.event === 'order.status') {
+      // Live tracking in the chat (G3): move the matching order card to its new status.
+      const move = (o: Order): Order =>
+        o.order_id === e.data.order_id ? { ...o, status: e.data.to as OrderStatus } : o;
+      setMsgs((ms) => ms.map((m) => (m.order ? { ...m, order: move(m.order) } : m)));
+      setPlaced((o) => o && move(o));
+    }
   });
 
   const patchLast = (fn: (m: Msg) => Msg) =>
@@ -565,7 +573,12 @@ function OrderPlaced({ o }: { o: Order }) {
       </div>
       <div className="mt-0.5 text-fg-2">
         {o.restaurant.name}
-        {o.eta_minutes ? ` · arriving in about ${o.eta_minutes} min` : ''}
+        {o.eta_minutes && o.status !== 'DELIVERED' && o.status !== 'CANCELLED'
+          ? ` · arriving in about ${o.eta_minutes} min`
+          : ''}
+      </div>
+      <div className="mt-1 text-fg" aria-live="polite">
+        Status: <span className="font-medium">{label(o.status)}</span>
       </div>
       <Link
         to={`/orders/${o.order_id}`}

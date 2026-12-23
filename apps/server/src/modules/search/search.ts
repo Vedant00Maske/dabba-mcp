@@ -363,7 +363,14 @@ export function search(deps: SearchDeps, profile: UserProfile, input: SearchInpu
 
   // The family exists on Twiggy but nobody sells it in this city → say so, offer the same cuisine,
   // or popular picks if the city has no restaurant of that cuisine either.
-  if (match && scopeFamilies && !isRedirect && inScope === 0 && !scopeRestaurants) {
+  if (match?.type === 'word' && inScope === 0 && !scopeRestaurants) {
+    match = {
+      ...match,
+      available: false,
+      message: `Nothing with "${match.interpreted_as!.slice('word:'.length)}" is sold in ${profile.city} right now. ${popular}`,
+    };
+    recollect(null);
+  } else if (match && scopeFamilies && !isRedirect && inScope === 0 && !scopeRestaurants) {
     const fam = cat.families.get([...scopeFamilies][0]!)!;
     match = {
       ...match,

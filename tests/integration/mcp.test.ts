@@ -61,6 +61,8 @@ async function connect(token: string) {
       requestInit: { headers: { authorization: `Bearer ${token}` } },
     }),
   );
+  // Like a real client: after tools/list the SDK validates every result against its outputSchema.
+  await client.listTools();
   const call = async (name: string, args: Record<string, unknown> = {}) => {
     const r = await client.callTool({ name, arguments: args });
     const text = (r.content as Array<{ text: string }>)[0]!.text;
@@ -203,6 +205,21 @@ describe('contract', () => {
       idempotentHint: true,
     });
     expect(by.add_to_cart!.inputSchema.required).toEqual(['dish_id']);
+    // The brief's 8 tools describe their data, not just the { ok, error } envelope.
+    const typed = {
+      search_restaurants: 'results',
+      get_menu: 'dishes',
+      add_to_cart: 'cart',
+      view_cart: 'cart',
+      preview_order: 'confirmation_id',
+      place_order: 'order',
+      track_order: 'order',
+      cancel_order: 'order',
+    };
+    for (const [name, field] of Object.entries(typed)) {
+      expect(by[name]!.outputSchema!.required, name).toEqual(['ok']);
+      expect(by[name]!.outputSchema!.properties, name).toHaveProperty(field);
+    }
   });
 
   it('get_profile reflects the eval token profile, normalised', async () => {

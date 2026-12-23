@@ -204,6 +204,68 @@ describe('search: query resolution (9.14)', () => {
   });
 });
 
+describe('search: dish words inside names', () => {
+  const nonveg = testProfile('Bengaluru', 'nonveg');
+  const names = (r: ReturnType<typeof run>) =>
+    r.results.flatMap((x) => x.dishes.map((d) => deps.catalogue.dishes.get(d.id)!));
+
+  it('"paneer", "something with paneer", "kuch paneer wala" → every paneer family', () => {
+    for (const query of ['paneer', 'something with paneer', 'kuch paneer wala']) {
+      const r = run(nonveg, { query, limit: 10, dishes_per_restaurant: 5 });
+      expect(r.match, query).toMatchObject({
+        type: 'word',
+        available: true,
+        interpreted_as: 'word:paneer',
+      });
+      const fams = new Set(names(r).map((d) => d.familyId));
+      expect(fams.size, query).toBeGreaterThan(1);
+      for (const f of fams) expect(f, query).toMatch(/paneer/);
+    }
+  });
+
+  it('"chicken" and "rice" match inside names; plurals too', () => {
+    for (const fam of names(run(nonveg, { query: 'chicken', limit: 10 })).map((d) => d.familyId))
+      expect(fam).toMatch(/chicken/);
+    for (const fam of names(run(nonveg, { query: 'rice', limit: 10 })).map((d) => d.familyId))
+      expect(fam).toMatch(/rice/);
+    expect(run(nonveg, { query: 'prawns' }).match?.interpreted_as).toBe('word:prawns');
+  });
+
+  it('attribute words still apply ("spicy paneer")', () => {
+    const r = run(nonveg, { query: 'spicy paneer', limit: 10 });
+    expect(r.match?.type).toBe('word');
+    for (const d of names(r)) {
+      expect(d.familyId).toMatch(/paneer/);
+      expect(d.spiceLevel).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('nothing with that word in the city → says so, then popular picks', () => {
+    const r = run(nonveg, { query: 'prawns' }); // no prawn dishes in Bengaluru
+    expect(r.match).toMatchObject({ type: 'word', available: false });
+    expect(r.match?.message).toMatch(/^Nothing with "prawns" is sold in Bengaluru/);
+    expect(r.results.length).toBeGreaterThan(0);
+  });
+
+  it('diet still applies: a veg user asking for chicken gets none, counted as hidden', () => {
+    const r = run(testProfile('Bengaluru', 'veg'), { query: 'chicken' });
+    expect(r.results).toEqual([]);
+    expect(r.hidden.diet).toBeGreaterThan(0);
+  });
+
+  it('cuisines, restaurant names and mixed words keep their old meaning', () => {
+    expect(run(nonveg, { query: 'biryani' }).match?.type).toBe('cuisine');
+    expect(run(nonveg, { query: 'chaat' }).match?.type).toBe('cuisine');
+    expect(run(nonveg, { query: 'chicken biryani' }).match?.type).toBe('alias');
+    expect(run(nonveg, { query: 'Dosa Junction' }).match).toMatchObject({
+      type: 'fuzzy',
+      interpreted_as: 'restaurant:R007',
+    });
+    expect(run(nonveg, { query: 'rava dosa' }).match?.type).toBe('redirect');
+    expect(run(nonveg, { query: 'chicken chaat' }).match?.type).toBe('cuisine'); // no family has both
+  });
+});
+
 describe('search: output', () => {
   it('no filter at all → clarify hint with top cuisines', () => {
     const r = run(testProfile('Delhi', 'veg'));

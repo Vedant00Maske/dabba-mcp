@@ -12,6 +12,7 @@ import { placeOrder, previewOrder } from '../modules/checkout/checkout.js';
 import { cancelOrder, reorder, trackOrder } from '../modules/orders/orders.js';
 import { cachedProfile, loadProfile } from '../modules/profile/service.js';
 import { search, SearchInputSchema } from '../modules/search/search.js';
+import { outputSchema } from './output-schemas.js';
 
 export type ToolContext = { userId: string; channel: Channel };
 export type ToolResult = { ok: boolean; [k: string]: unknown };
@@ -224,30 +225,10 @@ export function toolList() {
     name: t.name,
     description: t.description,
     inputSchema: z.toJSONSchema(t.input, { io: 'input' }) as { type: 'object' },
-    outputSchema: OUTPUT_SCHEMA,
+    outputSchema: outputSchema(t.name),
     annotations: t.annotations,
   }));
 }
-
-/** Loose on purpose: every tool shares the envelope; data fields vary by tool. */
-const OUTPUT_SCHEMA = {
-  type: 'object' as const,
-  properties: {
-    ok: { type: 'boolean' },
-    status: { type: 'string' },
-    error: {
-      type: 'object',
-      properties: {
-        code: { type: 'string' },
-        message: { type: 'string' },
-        details: { type: 'object' },
-        retryable: { type: 'boolean' },
-      },
-      required: ['code', 'message'],
-    },
-  },
-  required: ['ok'],
-};
 
 export function errorResult(e: AppError): ToolResult {
   return {

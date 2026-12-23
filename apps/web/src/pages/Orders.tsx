@@ -24,7 +24,7 @@ const STEPS: Array<[OrderStatus, string, LucideIcon]> = [
   ['OUT_FOR_DELIVERY', 'On the way', Bike],
   ['DELIVERED', 'Delivered', House],
 ];
-const label = (s: OrderStatus) =>
+export const label = (s: OrderStatus) =>
   s === 'CANCELLED' ? 'Cancelled' : STEPS.find(([k]) => k === s)![1];
 const when = (iso: string) =>
   new Date(iso).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });

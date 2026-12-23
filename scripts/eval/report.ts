@@ -200,11 +200,11 @@ function updateReadme(run: RunFile, m: ReturnType<typeof metrics>) {
   if (!readme.includes(start) || !readme.includes(end)) return;
   const table = [
     start,
-    `Latest run: ${run.meta.date.slice(0, 10)}, model \`${run.meta.model}\`, temperature 0, ${m.intents} intents.`,
+    `Latest run: ${run.meta.date.slice(0, 10)}, temperature 0, ${m.intents} intents. The model and every setting are recorded in the run's report in \`evals/results/\`.`,
     '',
-    '| Task success | Constraint violations | Hallucination rate | Hallucination suite | Avg tool calls | p50 / p95 per intent |',
-    '|---|---|---|---|---|---|',
-    `| ${m.success}/${m.intents} | ${m.violations} | ${m.hallucinationRate} | ${m.hSuite.pass}/${m.hSuite.total} | ${m.avgToolCalls.toFixed(1)} | ${ms(m.wall.p50)} / ${ms(m.wall.p95)} |`,
+    '| Task success | Constraint violations | Hallucination rate | Hallucination suite | Avg tool calls | p50 / p95 per intent | Cost (paid-equivalent) |',
+    '|---|---|---|---|---|---|---|',
+    `| ${m.success}/${m.intents} | ${m.violations} | ${m.hallucinationRate} | ${m.hSuite.pass}/${m.hSuite.total} | ${m.avgToolCalls.toFixed(1)} | ${ms(m.wall.p50)} / ${ms(m.wall.p95)} | ${m.paidEquivalentUsd === null ? 'n/a' : `$${m.paidEquivalentUsd.toFixed(4)} (₹0 on free tier)`} |`,
     end,
   ].join('\n');
   writeFileSync(

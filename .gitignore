@@ -12,9 +12,5 @@ evals/results/*.tmp
 data/enrichment/.cache/
 apps/web/public/dishes/
 
-# Local-only docs
-ARCHITECTURE.md
-evals/FAILURES.md
-evals/results/*.md
+# Review sheet quotes Wikipedia text; kept local (the README says no article text is published)
 data/enrichment/REVIEW.md
-data/enrichment/SOURCES.md

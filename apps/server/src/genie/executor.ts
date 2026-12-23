@@ -29,6 +29,7 @@ export class Executor {
   malformed = 0;
   lastSearchDishIds: string[] = [];
   lastPreview = false;
+  hasUsual = false; // the context block named a usual order this turn
   private seq = 0;
 
   constructor(

@@ -1,6 +1,8 @@
 // Onboarding / profile fields (PLAN.md 16.1): city, diet (required), allergen chips + free text, budget, location.
 import { useEffect, useState } from 'react';
+import { MapPin } from 'lucide-react';
 import { api } from '../lib/api';
+import { btnSecondary, input, label, linkAccent } from '../lib/ui';
 
 export type ProfileDraft = {
   city: string;
@@ -29,9 +31,14 @@ const DIETS: Array<[string, string]> = [
   ['jain', 'Jain'],
   ['nonveg', 'Non-veg'],
 ];
-export const input =
-  'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none';
-const label = 'mb-1 block text-sm font-medium text-stone-700';
+const chip = (on: boolean, tone: 'accent' | 'bad') =>
+  `h-8 rounded-lg border px-3 text-sm transition-colors ${
+    on
+      ? tone === 'accent'
+        ? 'border-accent/60 bg-accent/10 text-accent'
+        : 'border-bad/60 bg-bad/10 text-bad'
+      : 'border-line-strong text-fg-2 hover:text-fg'
+  }`;
 
 export function ProfileFields({
   value,
@@ -75,7 +82,7 @@ export function ProfileFields({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3">
         <div>
           <label className={label}>City</label>
@@ -111,7 +118,8 @@ export function ProfileFields({
               type="button"
               key={k}
               onClick={() => set({ diet: k })}
-              className={`rounded-full border px-3 py-1 text-sm ${value.diet === k ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-stone-300'}`}
+              className={chip(value.diet === k, 'accent')}
+              aria-pressed={value.diet === k}
             >
               {name}
             </button>
@@ -126,7 +134,8 @@ export function ProfileFields({
               type="button"
               key={a}
               onClick={() => toggle(a)}
-              className={`rounded-full border px-3 py-1 text-sm ${value.allergens.includes(a) ? 'border-red-400 bg-red-50 text-red-700' : 'border-stone-300'}`}
+              className={chip(value.allergens.includes(a), 'bad')}
+              aria-pressed={value.allergens.includes(a)}
             >
               {a.replace('_', ' ')}
             </button>
@@ -145,15 +154,11 @@ export function ProfileFields({
               }
             }}
           />
-          <button
-            type="button"
-            onClick={addCustom}
-            className="rounded-lg border border-stone-300 px-3 text-sm"
-          >
+          <button type="button" onClick={addCustom} className={btnSecondary}>
             Add
           </button>
         </div>
-        <p className="mt-1 text-xs text-stone-500">
+        <p className="mt-1.5 text-xs text-muted">
           We'll match anything else against dish and ingredient names.
         </p>
       </div>
@@ -167,12 +172,13 @@ export function ProfileFields({
         <button
           type="button"
           onClick={locate}
-          className="mt-2 text-sm text-brand-600 hover:underline"
+          className={`mt-2 inline-flex items-center gap-1.5 text-sm ${linkAccent}`}
         >
-          📍 Use my location
+          <MapPin size={16} strokeWidth={1.5} aria-hidden />
+          Use my location
         </button>
         {(geo || value.location) && (
-          <span className="ml-2 text-xs text-stone-500">
+          <span className="ml-2 text-xs text-muted">
             {geo || `${value.location!.lat}, ${value.location!.lng}`}
           </span>
         )}

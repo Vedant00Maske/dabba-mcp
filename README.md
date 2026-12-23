@@ -162,5 +162,6 @@ Latest run: 2026-12-22, model `google:gemini-3.5-flash-lite`, temperature 0, 40 
 - **USDA FNDDS** (Food and Nutrient Database for Dietary Studies), release 2024-10-31: U.S. Department of Agriculture, Agricultural Research Service. Public domain (CC0).
 - **UK CoFID 2021** (McCance and Widdowson's Composition of Foods Integrated Dataset): Public Health England. Contains public sector information licensed under the Open Government Licence v3.0.
 - **Wikipedia**, CC BY-SA 4.0: used only as evidence for curated facts; no article text is stored or shown. The articles used, with revision ids, are listed under `sources` in `dish_facts.v1.json`.
-- **Dish photos:** Wikimedia Commons, under the licence shown with each photo (CC0, public domain, CC BY or CC BY-SA). The author and licence are shown on hover in the app and stored with each family's `image` in `dish_facts.v1.json`.
+- **Dish photos:** Wikimedia Commons, under the licence shown with each photo (CC0, public domain, CC BY or CC BY-SA). The author and licence are shown on hover in the app (and in the landing page footer) and stored with each family's `image` in `dish_facts.v1.json`.
 - **Weather:** [Open-Meteo](https://open-meteo.com/), CC BY 4.0.
+- **Web design:** rules adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, CC BY 4.0; dark colour tokens from [hallmark](https://github.com/nutlope/hallmark), MIT; line figures from [hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques, MIT. Fonts: Geist and Newsreader, SIL Open Font License.

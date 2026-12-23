@@ -1,9 +1,14 @@
 // Live cart (PLAN.md 16.2): steppers send REST changes; the cart version keeps Genie in sync via its context block.
 // "Checkout" here is the plain REST flow (preview → confirm), with the extra tick for high totals.
 import { useState } from 'react';
+import { Minus, Plus, TriangleAlert } from 'lucide-react';
 import { api, ApiError, inr } from '../lib/api';
+import { btnPrimary } from '../lib/ui';
 import type { Cart, Order, Preview } from '../lib/types';
 import { PreviewCard } from './PreviewCard';
+
+const stepper =
+  'flex h-full w-7 items-center justify-center text-fg-2 transition-colors hover:text-fg disabled:opacity-40';
 
 export function CartPanel({
   cart,
@@ -63,7 +68,7 @@ export function CartPanel({
 
   if (!cart || !cart.restaurant || !cart.items.length)
     return (
-      <p className="text-sm text-stone-500">
+      <p className="text-sm leading-5 text-muted">
         Your cart is empty. Ask Genie for something, or tap “+ Add” on a dish.
       </p>
     );
@@ -71,17 +76,17 @@ export function CartPanel({
   return (
     <div className="space-y-3 text-sm">
       <div className="flex items-center justify-between">
-        <span className="font-semibold">{cart.restaurant.name}</span>
+        <span className="font-medium">{cart.restaurant.name}</span>
         <button
           onClick={clear}
           disabled={busy}
-          className="text-xs text-stone-500 hover:text-red-600"
+          className="text-xs text-muted transition-colors hover:text-bad"
         >
           Clear
         </button>
       </div>
       {!cart.restaurant.is_open && (
-        <p className="rounded bg-amber-50 px-2 py-1 text-xs text-amber-700">
+        <p className="rounded-md border border-warn/30 bg-warn/10 px-2 py-1 text-xs text-warn">
           This restaurant is closed right now.
         </p>
       )}
@@ -91,41 +96,52 @@ export function CartPanel({
             <span className="min-w-0 flex-1">
               {i.name}
               {i.acknowledged_warnings.length > 0 && (
-                <span title="Added with your acknowledgement"> ⚠️</span>
+                <span
+                  title="Added with your acknowledgement"
+                  className="ml-1 inline-block align-[-2px] text-warn"
+                >
+                  <TriangleAlert
+                    size={14}
+                    strokeWidth={1.5}
+                    aria-label="Added with your acknowledgement"
+                  />
+                </span>
               )}
-              <span className="block text-xs text-stone-500">{inr(i.unit_price)} each</span>
+              <span className="block text-xs tabular-nums text-muted">
+                {inr(i.unit_price)} each
+              </span>
             </span>
-            <span className="flex items-center rounded-lg border border-stone-300">
+            <span className="flex h-8 items-center rounded-lg border border-line-strong bg-deep">
               <button
                 onClick={() => void setQty(i.dish_id, i.quantity - 1)}
                 disabled={busy}
-                className="px-2"
+                className={stepper}
                 aria-label="Decrease"
               >
-                −
+                <Minus size={14} strokeWidth={1.5} aria-hidden />
               </button>
-              <span className="w-5 text-center">{i.quantity}</span>
+              <span className="w-5 text-center tabular-nums">{i.quantity}</span>
               <button
                 onClick={() => void setQty(i.dish_id, i.quantity + 1)}
                 disabled={busy || i.quantity >= 20}
-                className="px-2"
+                className={stepper}
                 aria-label="Increase"
               >
-                +
+                <Plus size={14} strokeWidth={1.5} aria-hidden />
               </button>
             </span>
-            <span className="w-14 text-right">{inr(i.line_total)}</span>
+            <span className="w-14 text-right tabular-nums">{inr(i.line_total)}</span>
           </li>
         ))}
       </ul>
-      <div className="flex justify-between border-t border-stone-200 pt-2 font-semibold">
+      <div className="flex justify-between border-t border-line pt-3 font-medium">
         <span>Total</span>
-        <span>{inr(cart.total)}</span>
+        <span className="tabular-nums">{inr(cart.total)}</span>
       </div>
       {cart.eta_minutes != null && (
-        <p className="text-xs text-stone-500">About {cart.eta_minutes} min to you</p>
+        <p className="text-xs text-muted">About {cart.eta_minutes} min to you</p>
       )}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-bad">{error}</p>}
       {preview ? (
         <PreviewCard
           p={preview}
@@ -134,18 +150,14 @@ export function CartPanel({
           onChange={() => setPreview(null)}
         >
           {preview.requires_extra_confirmation && (
-            <label className="mt-2 flex items-center gap-2 text-xs">
+            <label className="mt-3 flex items-center gap-2 text-xs text-fg-2">
               <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} />I
               confirm the total of {inr(preview.total)}
             </label>
           )}
         </PreviewCard>
       ) : (
-        <button
-          onClick={() => void checkout()}
-          disabled={busy}
-          className="w-full rounded-lg bg-brand-600 py-2 font-medium text-white hover:bg-brand-700 disabled:opacity-50"
-        >
+        <button onClick={() => void checkout()} disabled={busy} className={`${btnPrimary} w-full`}>
           Review order
         </button>
       )}

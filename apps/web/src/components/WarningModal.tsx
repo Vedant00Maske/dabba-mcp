@@ -2,7 +2,9 @@
 // "Add anyway" stays disabled until the checkbox is ticked; focus starts on "Choose something else".
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { TriangleAlert } from 'lucide-react';
 import type { Warning } from '../lib/types';
+import { btnDanger, btnPrimary } from '../lib/ui';
 
 export function WarningModal({
   w,
@@ -37,30 +39,32 @@ export function WarningModal({
   }, []);
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="warn-title"
     >
       <motion.div
-        initial={{ scale: 0.95, opacity: 0 }}
+        initial={{ scale: 0.97, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-xl"
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-md overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl shadow-black/60"
       >
         <div
           id="warn-title"
-          className={`px-5 py-3 font-semibold text-white ${jain ? 'bg-amber-500' : 'bg-red-600'}`}
+          className={`flex items-center gap-2 px-5 py-3 font-medium ${jain ? 'bg-warn text-canvas' : 'bg-bad-fill text-white'}`}
         >
-          ⚠ {jain ? 'Jain diet warning' : 'Allergy warning'}
+          <TriangleAlert size={18} strokeWidth={1.75} aria-hidden />
+          {jain ? 'Jain diet warning' : 'Allergy warning'}
         </div>
-        <div className="space-y-3 p-5 text-sm">
+        <div className="space-y-4 p-5 text-sm">
           <p className="text-base font-medium">{dishName}</p>
-          <ul className="space-y-1 text-stone-700">
+          <ul className="space-y-1 text-fg-2">
             {w.warnings.map((x) => (
               <li key={x.code}>{x.reason}</li>
             ))}
           </ul>
-          <label className="flex items-start gap-2">
+          <label className="flex items-start gap-2 rounded-lg border border-line bg-deep p-3">
             <input
               type="checkbox"
               checked={ticked}
@@ -68,22 +72,15 @@ export function WarningModal({
               className="mt-0.5"
             />
             <span>
-              I understand this dish may contain <strong>{what}</strong> and could harm me.
+              I understand this dish may contain{' '}
+              <strong className="font-medium text-fg">{what}</strong> and could harm me.
             </span>
           </label>
           <div className="flex justify-end gap-2 pt-1">
-            <button
-              ref={safeBtn}
-              onClick={() => onResolve('decline')}
-              className="rounded-lg bg-stone-800 px-4 py-2 font-medium text-white hover:bg-stone-900"
-            >
+            <button ref={safeBtn} onClick={() => onResolve('decline')} className={btnPrimary}>
               Choose something else
             </button>
-            <button
-              disabled={!ticked}
-              onClick={() => onResolve('add')}
-              className="rounded-lg border border-red-300 px-4 py-2 font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
-            >
+            <button disabled={!ticked} onClick={() => onResolve('add')} className={btnDanger}>
               Add anyway
             </button>
           </div>

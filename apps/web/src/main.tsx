@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './lib/auth';
 import { Layout, SettingsLayout } from './components/Layout';
 import { Login, Signup } from './pages/Auth';
 import { Chat } from './pages/Chat';
+import { Landing } from './pages/Landing';
 import { OrderDetail, Orders } from './pages/Orders';
 import { ProfileSettings } from './pages/settings/Profile';
 import { MemorySettings } from './pages/settings/Memory';
@@ -14,16 +15,17 @@ import { SecuritySettings } from './pages/settings/Security';
 
 function Protected({ children }: { children: ReactNode }) {
   const { profile, loading } = useAuth();
-  if (loading) return <div className="p-8 text-stone-500">Loading…</div>;
+  if (loading) return <div className="p-8 text-sm text-muted">Loading…</div>;
   return profile ? children : <Navigate to="/login" replace />;
 }
 function GuestOnly({ children }: { children: ReactNode }) {
   const { profile, loading } = useAuth();
   if (loading) return null;
-  return profile ? <Navigate to="/" replace /> : children;
+  return profile ? <Navigate to="/chat" replace /> : children;
 }
 
 const router = createBrowserRouter([
+  { path: '/', element: <Landing /> },
   {
     path: '/login',
     element: (
@@ -47,7 +49,7 @@ const router = createBrowserRouter([
       </Protected>
     ),
     children: [
-      { path: '/', element: <Chat /> },
+      { path: '/chat', element: <Chat /> },
       { path: '/orders', element: <Orders /> },
       { path: '/orders/:id', element: <OrderDetail /> },
       {

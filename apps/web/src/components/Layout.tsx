@@ -1,16 +1,35 @@
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { useAuth } from '../lib/auth';
+import { btnQuiet } from '../lib/ui';
+
+/** The product name in the interface family; no emoji or gradient mark. */
+export function Wordmark() {
+  return (
+    <span className="whitespace-nowrap text-base font-medium tracking-tight text-fg">
+      Twiggy Genie
+    </span>
+  );
+}
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-brand-100 text-brand-700' : 'text-stone-600 hover:bg-stone-100'}`;
+  `flex h-8 items-center rounded-lg px-2.5 text-sm whitespace-nowrap transition-colors ${isActive ? 'bg-raised text-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]' : 'text-fg-2 hover:text-fg'}`;
+
+const DIET: Record<string, string> = {
+  veg: 'Vegetarian',
+  eggetarian: 'Eggetarian',
+  jain: 'Jain',
+  nonveg: 'Non-veg',
+};
 
 export function Layout() {
   const { profile, logout } = useAuth();
   return (
     <div className="flex h-full flex-col">
-      <header className="flex items-center gap-2 border-b border-stone-200 bg-white px-4 py-2">
-        <span className="mr-4 text-lg font-bold text-brand-600">🧞 Twiggy Genie</span>
-        <NavLink to="/" end className={link}>
+      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-line bg-deep px-4">
+        <Link to="/" className="mr-2 sm:mr-5">
+          <Wordmark />
+        </Link>
+        <NavLink to="/chat" className={link}>
           Chat
         </NavLink>
         <NavLink to="/orders" className={link}>
@@ -19,13 +38,10 @@ export function Layout() {
         <NavLink to="/settings/profile" className={link}>
           Settings
         </NavLink>
-        <span className="ml-auto hidden text-xs text-stone-500 sm:inline">
-          {profile?.email} · {profile?.city} · {profile?.diet}
+        <span className="ml-auto hidden truncate pr-3 text-xs text-muted md:inline">
+          {profile?.email} · {profile?.city} · {DIET[profile?.diet ?? ''] ?? profile?.diet}
         </span>
-        <button
-          onClick={() => void logout()}
-          className="rounded-lg px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-100"
-        >
+        <button onClick={() => void logout()} className={`${btnQuiet} ml-auto md:ml-0`}>
           Log out
         </button>
       </header>
@@ -38,17 +54,19 @@ export function Layout() {
 
 export function SettingsLayout() {
   return (
-    <div className="mx-auto flex h-full max-w-4xl gap-6 overflow-y-auto p-6">
-      <nav className="flex w-40 shrink-0 flex-col gap-1">
-        {['profile', 'memory', 'connect', 'security'].map((p) => (
-          <NavLink key={p} to={`/settings/${p}`} className={link}>
-            {p[0]!.toUpperCase() + p.slice(1)}
-          </NavLink>
-        ))}
-      </nav>
-      <section className="min-w-0 flex-1">
-        <Outlet />
-      </section>
+    <div className="h-full overflow-y-auto">
+      <div className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-8 md:flex-row md:gap-10">
+        <nav className="flex shrink-0 gap-1 md:w-48 md:flex-col">
+          {['profile', 'memory', 'connect', 'security'].map((p) => (
+            <NavLink key={p} to={`/settings/${p}`} className={link}>
+              {p[0]!.toUpperCase() + p.slice(1)}
+            </NavLink>
+          ))}
+        </nav>
+        <section className="min-w-0 max-w-2xl flex-1">
+          <Outlet />
+        </section>
+      </div>
     </div>
   );
 }

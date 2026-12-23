@@ -1,23 +1,37 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { basket } from '@lucasmarkes/hairline';
+import { Figure } from '../components/Figure';
 import { api, ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import type { Profile } from '../lib/types';
-import { input, ProfileFields, type ProfileDraft } from '../components/ProfileFields';
+import { btnPrimary, input, linkAccent } from '../lib/ui';
+import { ProfileFields, type ProfileDraft } from '../components/ProfileFields';
+import { Wordmark } from '../components/Layout';
 
-function Shell({ title, children }: { title: string; children: ReactNode }) {
+function Shell({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
   return (
-    <div className="flex min-h-full items-center justify-center p-6">
-      <div className="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
-        <div className="mb-1 text-2xl font-bold text-brand-600">🧞 Twiggy Genie</div>
-        <h1 className="mb-6 text-stone-600">{title}</h1>
-        {children}
+    <div className="flex min-h-full">
+      <div className="flex flex-1 justify-center px-6 py-10 lg:items-center">
+        <div className="w-full max-w-md">
+          <Link to="/">
+            <Wordmark />
+          </Link>
+          <h1 className="mt-10 font-display text-3xl leading-tight">{title}</h1>
+          {sub && <p className="mt-2 text-sm text-fg-2">{sub}</p>}
+          <div className="mt-8">{children}</div>
+        </div>
       </div>
+      <aside className="hidden w-[44%] shrink-0 flex-col items-center justify-center gap-6 border-l border-line bg-surface lg:flex">
+        <Figure mount={basket} className="w-80" label="A wire basket" />
+        <p className="text-sm text-muted">3,000 dishes · 120 restaurants · 6 cities</p>
+      </aside>
     </div>
   );
 }
-const button =
-  'w-full rounded-lg bg-brand-600 py-2 font-medium text-white hover:bg-brand-700 disabled:opacity-50';
+const button = `${btnPrimary} w-full`;
+const errorText = 'text-sm text-bad';
+const foot = 'mt-6 text-sm text-fg-2';
 
 export function Login() {
   const { setProfile } = useAuth();
@@ -58,14 +72,14 @@ export function Login() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className={errorText}>{error}</p>}
         <button className={button} disabled={busy}>
           Log in
         </button>
       </form>
-      <p className="mt-4 text-sm text-stone-600">
+      <p className={foot}>
         New here?{' '}
-        <Link to="/signup" className="text-brand-600 hover:underline">
+        <Link to="/signup" className={linkAccent}>
           Create an account
         </Link>
       </p>
@@ -113,7 +127,7 @@ export function Signup() {
     }
   };
   return (
-    <Shell title="Create your account. Genie uses your diet and allergies on every order.">
+    <Shell title="Create your account" sub="Genie uses your diet and allergies on every order">
       <form onSubmit={submit} className="space-y-4">
         <input
           className={input}
@@ -133,14 +147,14 @@ export function Signup() {
           required
         />
         <ProfileFields value={draft} onChange={setDraft} />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className={errorText}>{error}</p>}
         <button className={button} disabled={busy}>
           Create account
         </button>
       </form>
-      <p className="mt-4 text-sm text-stone-600">
+      <p className={foot}>
         Have an account?{' '}
-        <Link to="/login" className="text-brand-600 hover:underline">
+        <Link to="/login" className={linkAccent}>
           Log in
         </Link>
       </p>

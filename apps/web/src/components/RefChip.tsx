@@ -1,3 +1,4 @@
+import { Plus, Star, Store } from 'lucide-react';
 import { inr } from '../lib/api';
 import type { Nutrition, Ref } from '../lib/types';
 
@@ -19,10 +20,12 @@ export function kcalLabel(n: Nutrition): { short: string; long: string } {
 export function RefChip({ r, onAdd }: { r: Ref; onAdd?: (dishId: string) => void }) {
   if (r.kind === 'restaurant')
     return (
-      <span className="mx-0.5 inline-flex items-center gap-1 rounded-md bg-stone-100 px-1.5 py-0.5 text-sm font-medium">
-        🏪 {r.name}
-        <span className="text-xs font-normal text-stone-500">
-          {r.cuisine} · ★{r.rating}
+      <span className="mx-0.5 inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-1.5 py-0.5 align-middle text-sm font-medium">
+        <Store size={14} strokeWidth={1.5} className="text-muted" aria-hidden />
+        {r.name}
+        <span className="inline-flex items-center gap-0.5 text-xs font-normal text-muted">
+          {r.cuisine} · <Star size={12} strokeWidth={1.5} aria-label="rating" />
+          {r.rating}
         </span>
       </span>
     );
@@ -30,7 +33,7 @@ export function RefChip({ r, onAdd }: { r: Ref; onAdd?: (dishId: string) => void
   const title = [r.about, kcal?.long].filter(Boolean).join('\n');
   return (
     <span
-      className="mx-0.5 inline-flex items-center gap-1.5 rounded-md border border-brand-100 bg-brand-50 px-1.5 py-0.5 text-sm"
+      className="mx-0.5 inline-flex flex-wrap items-center gap-x-1.5 rounded-md border border-line-strong bg-raised px-1.5 py-0.5 align-middle text-sm"
       title={title || undefined}
     >
       {r.image && (
@@ -45,16 +48,17 @@ export function RefChip({ r, onAdd }: { r: Ref; onAdd?: (dishId: string) => void
         </a>
       )}
       <span className="font-medium">{r.name}</span>
-      <span className="text-xs text-stone-500">{r.restaurant.name}</span>
-      <span className="font-semibold text-brand-700">{inr(r.price)}</span>
-      {kcal && <span className="text-xs text-stone-500">{kcal.short}</span>}
+      <span className="text-xs text-muted">{r.restaurant.name}</span>
+      <span className="font-medium tabular-nums text-accent">{inr(r.price)}</span>
+      {kcal && <span className="text-xs text-muted">{kcal.short}</span>}
       {onAdd && (
         <button
           onClick={() => onAdd(r.id)}
-          className="rounded bg-brand-600 px-1.5 text-xs font-medium text-white hover:bg-brand-700"
+          className="inline-flex h-5 items-center gap-0.5 rounded bg-accent pl-1 pr-1.5 text-xs font-medium text-canvas transition-colors hover:bg-accent-hover"
           title="Add to cart"
         >
-          + Add
+          <Plus size={12} strokeWidth={2} aria-hidden />
+          Add
         </button>
       )}
     </span>

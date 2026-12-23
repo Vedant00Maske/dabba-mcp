@@ -1,6 +1,8 @@
 // MCP tokens (PLAN.md 16.1): create / revoke, and copy-paste config for MCP clients.
 import { useCallback, useEffect, useState } from 'react';
+import { Copy } from 'lucide-react';
 import { api, ApiError } from '../../lib/api';
+import { btnPrimary, btnQuiet, card, input, pageTitle } from '../../lib/ui';
 
 type Token = {
   id: string;
@@ -74,50 +76,45 @@ export function ConnectSettings() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-semibold">Connect an AI agent</h1>
-      <p className="text-sm text-stone-500">
+      <h1 className={pageTitle}>Connect an AI agent</h1>
+      <p className="text-sm leading-6 text-fg-2">
         A token lets an MCP client order for you, with the same diet, allergy and confirmation
         checks as Genie.
       </p>
       <div className="flex gap-2">
         <input
-          className="flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm"
+          className={`${input} flex-1`}
           placeholder="Label (e.g. Cursor on laptop)"
           value={label}
           maxLength={60}
           onChange={(e) => setLabel(e.target.value)}
         />
-        <button
-          onClick={() => void create()}
-          className="rounded-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700"
-        >
+        <button onClick={() => void create()} className={`${btnPrimary} shrink-0`}>
           Create token
         </button>
       </div>
       {fresh && (
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm">
-          <p className="font-medium">Copy it now: it is shown only once.</p>
-          <div className="mt-1 flex gap-2">
-            <code className="flex-1 break-all rounded bg-white px-2 py-1 font-mono text-xs">
+        <div className="rounded-[14px] border border-warn/40 bg-warn/10 p-4 text-sm">
+          <p className="font-medium text-warn">Copy it now: it is shown only once.</p>
+          <div className="mt-2 flex items-center gap-2">
+            <code className="flex-1 break-all rounded-md border border-line bg-deep px-2 py-1.5 font-mono text-xs text-fg">
               {fresh}
             </code>
-            <button
-              onClick={() => void navigator.clipboard.writeText(fresh)}
-              className="rounded border border-stone-300 px-2 text-xs"
-            >
+            <button onClick={() => void navigator.clipboard.writeText(fresh)} className={btnQuiet}>
+              <Copy size={16} strokeWidth={1.5} aria-hidden />
               Copy
             </button>
           </div>
         </div>
       )}
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white text-sm">
-        {!tokens.length && <li className="p-3 text-stone-500">No active tokens.</li>}
+      {error && <p className="text-sm text-bad">{error}</p>}
+      <ul className={`${card} divide-y divide-line text-sm`}>
+        {!tokens.length && <li className="p-4 text-muted">No active tokens.</li>}
         {tokens.map((t) => (
-          <li key={t.id} className="flex items-center justify-between p-3">
+          <li key={t.id} className="flex items-center justify-between gap-4 p-4">
             <span>
               <span className="font-medium">{t.label ?? 'Untitled token'}</span>
-              <span className="block text-xs text-stone-500">
+              <span className="mt-0.5 block text-xs text-muted">
                 Created {day(t.created_at)} · expires {day(t.expires_at)} ·{' '}
                 {t.last_used_at ? `last used ${day(t.last_used_at)}` : 'never used'}
               </span>
@@ -128,7 +125,7 @@ export function ConnectSettings() {
                   api(`/api/me/tokens/${t.id}`, { method: 'DELETE' }).then(() => undefined),
                 )
               }
-              className="text-xs text-red-600 hover:underline"
+              className="text-xs text-bad transition-colors hover:text-fg"
             >
               Revoke
             </button>
@@ -140,24 +137,22 @@ export function ConnectSettings() {
           onClick={() =>
             void run(() => api('/api/me/tokens', { method: 'DELETE' }).then(() => undefined))
           }
-          className="text-sm text-red-600 hover:underline"
+          className="text-sm text-bad transition-colors hover:text-fg"
         >
           Revoke all tokens
         </button>
       )}
-      <div className="space-y-3">
+      <div className="space-y-4 pt-2">
         {configs.map(([name, body]) => (
           <div key={name}>
-            <div className="mb-1 flex items-center justify-between text-sm font-medium">
+            <div className="mb-1.5 flex items-center justify-between text-sm">
               {name}
-              <button
-                onClick={() => void navigator.clipboard.writeText(body)}
-                className="text-xs font-normal text-brand-600 hover:underline"
-              >
+              <button onClick={() => void navigator.clipboard.writeText(body)} className={btnQuiet}>
+                <Copy size={16} strokeWidth={1.5} aria-hidden />
                 Copy
               </button>
             </div>
-            <pre className="overflow-x-auto rounded-lg bg-stone-900 p-3 text-xs text-stone-100">
+            <pre className="overflow-x-auto rounded-lg border border-line bg-deep p-4 font-mono text-xs leading-5 text-fg-2">
               {body}
             </pre>
           </div>

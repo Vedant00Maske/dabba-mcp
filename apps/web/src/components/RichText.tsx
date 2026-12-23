@@ -12,7 +12,12 @@ function inline(
   return text.split(/(\[\[(?:D\d{4}|R\d{3})\]\]|\*\*[^*]+\*\*)/g).map((part, i) => {
     const tok = /^\[\[(D\d{4}|R\d{3})\]\]$/.exec(part);
     if (tok) return refs[tok[1]!] ? <RefChip key={i} r={refs[tok[1]!]!} onAdd={onAdd} /> : null;
-    if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
+    if (/^\*\*[^*]+\*\*$/.test(part))
+      return (
+        <strong key={i} className="font-medium text-fg">
+          {part.slice(2, -2)}
+        </strong>
+      );
     return <Fragment key={i}>{part}</Fragment>;
   });
 }
@@ -51,5 +56,5 @@ export function RichText({
     }
   }
   flush();
-  return <div className="leading-relaxed">{blocks}</div>;
+  return <div className="leading-relaxed text-fg-2">{blocks}</div>;
 }

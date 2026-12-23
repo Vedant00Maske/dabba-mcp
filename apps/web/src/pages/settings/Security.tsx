@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { api, ApiError } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { input } from '../../components/ProfileFields';
+import { btnDanger, btnPrimary, card, input, pageTitle } from '../../lib/ui';
 
 type Session = {
   id: string;
@@ -43,10 +43,10 @@ export function SecuritySettings() {
     load();
   };
   return (
-    <div className="space-y-6">
-      <h1 className="text-xl font-semibold">Security</h1>
-      <form onSubmit={change} className="space-y-2 rounded-xl border border-stone-200 bg-white p-4">
-        <h2 className="font-medium">Change password</h2>
+    <div className="space-y-4">
+      <h1 className={`${pageTitle} mb-6`}>Security</h1>
+      <form onSubmit={change} className={`${card} space-y-3 p-5`}>
+        <h2 className="text-sm font-medium">Change password</h2>
         <input
           className={input}
           type="password"
@@ -65,27 +65,25 @@ export function SecuritySettings() {
           required
         />
         <div className="flex items-center gap-3">
-          <button className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700">
-            Change password
-          </button>
-          {msg && <span className="text-sm text-stone-600">{msg}</span>}
+          <button className={btnPrimary}>Change password</button>
+          {msg && <span className="text-sm text-fg-2">{msg}</span>}
         </div>
       </form>
-      <div className="rounded-xl border border-stone-200 bg-white p-4">
-        <h2 className="mb-2 font-medium">Active sessions</h2>
-        <ul className="divide-y divide-stone-100 text-sm">
+      <div className={`${card} p-5`}>
+        <h2 className="mb-2 text-sm font-medium">Active sessions</h2>
+        <ul className="divide-y divide-line text-sm">
           {sessions.map((s) => (
-            <li key={s.id} className="flex items-center justify-between py-2">
+            <li key={s.id} className="flex items-center justify-between py-3">
               <span className="min-w-0">
                 <span className="block truncate">{s.device ?? 'Unknown device'}</span>
-                <span className="text-xs text-stone-500">
+                <span className="text-xs text-muted">
                   {s.current ? 'This device · ' : ''}last used {when(s.last_used_at)}
                 </span>
               </span>
               {!s.current && (
                 <button
                   onClick={() => void revoke(s.id)}
-                  className="ml-3 text-xs text-red-600 hover:underline"
+                  className="ml-3 text-xs text-bad transition-colors hover:text-fg"
                 >
                   Revoke
                 </button>
@@ -93,10 +91,7 @@ export function SecuritySettings() {
             </li>
           ))}
         </ul>
-        <button
-          onClick={() => void logout(true)}
-          className="mt-3 rounded-lg border border-red-300 px-4 py-2 text-sm text-red-700 hover:bg-red-50"
-        >
+        <button onClick={() => void logout(true)} className={`${btnDanger} mt-4`}>
           Log out everywhere
         </button>
       </div>

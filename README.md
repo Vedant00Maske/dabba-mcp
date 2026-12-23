@@ -6,7 +6,7 @@ A food-ordering backend with a remote MCP server (`/mcp`) and Genie, a web agent
 - **MCP server** with 13 tools, so any MCP client (Claude, Cursor, MCP Inspector) can search and order safely.
 - **Genie**, a chat agent with confirmation enforced in code, constraints that persist across turns, a grounding check on every reply, Hinglish, voice, and time-of-day and weather suggestions.
 
-**Live URL:** not deployed yet (production deploy on Vercel + Neon is pending).
+**Live URL:** https://twiggy-genie-black.vercel.app (MCP endpoint: `https://twiggy-genie-black.vercel.app/mcp`)
 
 ## Run locally
 

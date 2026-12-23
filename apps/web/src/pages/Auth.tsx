@@ -7,17 +7,15 @@ import { useAuth } from '../lib/auth';
 import type { Profile } from '../lib/types';
 import { btnPrimary, input, linkAccent } from '../lib/ui';
 import { ProfileFields, type ProfileDraft } from '../components/ProfileFields';
-import { Wordmark } from '../components/Layout';
+import { PublicNav } from '../components/Layout';
 
 function Shell({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
   return (
     <div className="flex min-h-full">
-      <div className="flex flex-1 justify-center px-6 py-10 lg:items-center">
+      <PublicNav />
+      <div className="flex flex-1 justify-center px-6 pt-28 pb-10 lg:items-center">
         <div className="w-full max-w-md">
-          <Link to="/">
-            <Wordmark />
-          </Link>
-          <h1 className="mt-10 font-display text-3xl leading-tight">{title}</h1>
+          <h1 className="font-display text-3xl leading-tight">{title}</h1>
           {sub && <p className="mt-2 text-sm text-fg-2">{sub}</p>}
           <div className="mt-8">{children}</div>
         </div>

@@ -1,8 +1,9 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/newsreader';
+@import '@fontsource/anton';
+@import '@fontsource-variable/public-sans';
 
-/* Dark palette from hallmark's own dark tokens (one peach accent); rules from unslop by
+/* Dark palette from hallmark's own dark tokens (one lime accent, from its Vantage theme;
+   Anton + Public Sans from its Manifesto theme); rules from unslop by
    Damir Sokolovsky (@heydamir), CC BY 4.0: one neutral ramp, three text roles, hairline borders. */
 @theme {
   --color-deep: #0d0d0c;
@@ -14,15 +15,15 @@
   --color-muted: #8e8e88;
   --color-line: rgb(245 245 243 / 0.1);
   --color-line-strong: rgb(245 245 243 / 0.2);
-  --color-accent: #ff9a6b;
-  --color-accent-hover: #ffb38a;
+  --color-accent: #bcf053;
+  --color-accent-hover: #ccfc76;
   --color-ok: #5bd38d;
   --color-warn: #f0b44c;
   --color-bad: #f2777a;
   --color-bad-fill: #b4232a;
 
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Newsreader Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anton', Impact, sans-serif;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -47,11 +48,17 @@ body {
   @apply bg-canvas font-sans text-fg antialiased;
 }
 ::selection {
-  background: rgb(255 154 107 / 0.3);
+  background: rgb(188 240 83 / 0.3);
 }
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+/* Anton is a capitals-only display face: one weight, set uppercase, never tracked tight */
+.font-display {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.004em;
 }
 input[type='checkbox'] {
   accent-color: var(--color-accent);

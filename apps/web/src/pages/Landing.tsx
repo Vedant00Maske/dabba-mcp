@@ -2,15 +2,15 @@
 // photos; right: card, text, CTA), then how an order goes, MCP clients and photo credits.
 // Every number here is from the dataset or the server config: 3,000 dishes, 120 restaurants,
 // 6 cities, 13 MCP tools, ₹2,000 second-confirmation threshold.
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'motion/react';
 import { basket, padlock, sieve, slow, terminal } from '@lucasmarkes/hairline';
 import { Figure } from '../components/Figure';
 import { ArrowRight, Check } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { btnPrimary, btnSecondary, card } from '../lib/ui';
-import { Wordmark } from '../components/Layout';
+import { PublicNav, Wordmark } from '../components/Layout';
 
 type Photo = { file: string; name: string; credit: string; license: string; source: string };
 // Wikimedia Commons; credits copied from data/enrichment/dish_facts.v1.json.
@@ -57,8 +57,119 @@ const PHOTOS: Photo[] = [
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg',
   },
+  {
+    file: 'butter-chicken',
+    name: 'Butter chicken',
+    credit: 'Yuvraj Singh 97',
+    license: 'CC BY-SA 4.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg',
+  },
+  {
+    file: 'hyderabadi-chicken-biryani',
+    name: 'Hyderabadi chicken biryani',
+    credit: 'Garrett Ziegler from New York, United States',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Hyderabadi_Chicken_Biryani.jpg',
+  },
+  {
+    file: 'vada-pav',
+    name: 'Vada pav',
+    credit: 'Rutvi Mistry',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG',
+  },
+  {
+    file: 'gulab-jamun',
+    name: 'Gulab jamun',
+    credit: 'Sapra5379',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg',
+  },
+  {
+    file: 'dal-makhani',
+    name: 'Dal makhani',
+    credit: 'Radhikamprabhu82',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Punjabi_style_Dal_Makhani.jpg',
+  },
+  {
+    file: 'medu-vada',
+    name: 'Medu vada',
+    credit: 'Lubnakarim06',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Medu_Vada.JPG',
+  },
+  {
+    file: 'chicken-kathi-roll',
+    name: 'Chicken kathi roll',
+    credit: 'Satyajit Dhawale (Satyajit888)',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Kolkata_Rolls.jpg',
+  },
+  {
+    file: 'rasmalai',
+    name: 'Rasmalai',
+    credit: 'Shaharbano',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Ras_Malai_2.JPG',
+  },
+  {
+    file: 'bhel-puri',
+    name: 'Bhel puri',
+    credit: 'Barry Pousman from New York, NY',
+    license: 'CC BY 2.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Behael_Puri_(6105489342).jpg',
+  },
+  {
+    file: 'kadai-paneer',
+    name: 'Kadai paneer',
+    credit: 'Koynadalmia',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Kadai_Paneer-Delhi-12.jpg',
+  },
 ];
 const CARD_PHOTO = PHOTOS[5]!;
+// The collage rotates through every photo except the card's.
+const POOL = PHOTOS.filter((p) => p !== CARD_PHOTO);
+const CELLS = 5;
+const CELL_ORDER = [0, 3, 1, 4, 2]; // scattered, so neighbours never change back to back
+const SWAP_MS = 2500;
+
+type Collage = { shown: number[]; next: number; step: number; version: number[] };
+
+// Every SWAP_MS one cell takes the next photo in the pool that is not already on screen.
+function useCollage(): Collage {
+  const reduce = useReducedMotion();
+  const [state, setState] = useState<Collage>({
+    shown: [0, 1, 2, 3, 4],
+    next: CELLS,
+    step: 0,
+    version: Array(CELLS).fill(0),
+  });
+  useEffect(() => {
+    for (const p of POOL) new Image().src = `/dishes/${p.file}.jpg`;
+  }, []);
+  useEffect(() => {
+    if (reduce) return;
+    const id = setInterval(() => {
+      if (document.hidden) return;
+      setState(({ shown, next, step, version }) => {
+        let n = next % POOL.length;
+        while (shown.includes(n)) n = (n + 1) % POOL.length;
+        const cell = CELL_ORDER[step % CELLS]!;
+        return {
+          shown: shown.map((v, i) => (i === cell ? n : v)),
+          next: n + 1,
+          step: step + 1,
+          version: version.map((v, i) => (i === cell ? v + 1 : v)),
+        };
+      });
+    }, SWAP_MS);
+    return () => clearInterval(id);
+  }, [reduce]);
+  return state;
+}
 
 const MCP_SNIPPET = `{
   "mcpServers": {
@@ -92,18 +203,40 @@ function Tile({
   );
 }
 
-function PhotoCell({ p, className }: { p: Photo; className: string }) {
+const swap = { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const };
+
+// The incoming photo fades in on top of the outgoing one (higher z-index), settling from a slight
+// zoom; the outgoing one leaves only once it is covered, so the cell never dims mid-swap.
+function PhotoCell({ p, z, className }: { p: Photo; z: number; className: string }) {
   return (
     <figure className={`relative min-h-0 overflow-hidden rounded-lg bg-raised ${className}`}>
-      <img
-        src={`/dishes/${p.file}.jpg`}
-        alt={p.name}
-        className="absolute inset-0 h-full w-full object-cover"
-        loading="eager"
-      />
-      <figcaption className="absolute bottom-2 left-2 rounded-md bg-canvas/80 px-2 py-0.5 text-xs text-fg-2">
-        {p.name}
-      </figcaption>
+      <div className="absolute inset-0 isolate">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={p.file}
+            src={`/dishes/${p.file}.jpg`}
+            alt={p.name}
+            style={{ zIndex: z }}
+            className="absolute inset-0 h-full w-full object-cover"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0, delay: swap.duration } }}
+            transition={swap}
+          />
+        </AnimatePresence>
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.figcaption
+          key={p.file}
+          className="absolute bottom-2 left-2 rounded-md bg-canvas/80 px-2 py-0.5 text-xs text-fg-2"
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.25, ease: swap.ease }}
+        >
+          {p.name}
+        </motion.figcaption>
+      </AnimatePresence>
     </figure>
   );
 }
@@ -119,6 +252,10 @@ function Tick({ children }: { children: ReactNode }) {
 
 export function Landing() {
   const { profile } = useAuth();
+  const collage = useCollage();
+  const cell = (i: number, className: string) => (
+    <PhotoCell p={POOL[collage.shown[i]!]!} z={collage.version[i]!} className={className} />
+  );
   const cta = profile ? (
     <Link to="/chat" className={`${btnPrimary} w-full`}>
       Open Genie <ArrowRight size={16} strokeWidth={1.5} aria-hidden />
@@ -132,49 +269,22 @@ export function Landing() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-full">
-        <header className="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur-sm">
-          <nav className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-6 lg:px-8">
-            <Link to="/">
-              <Wordmark />
-            </Link>
-            <div className="ml-auto hidden items-center gap-6 text-sm text-fg-2 sm:flex">
-              <a href="#how" className="transition-colors hover:text-fg">
-                How it works
-              </a>
-              <a href="#agents" className="transition-colors hover:text-fg">
-                For agents
-              </a>
-            </div>
-            <div className="ml-auto flex items-center gap-4 sm:ml-0">
-              {profile ? (
-                <Link to="/chat" className={`${btnPrimary} h-9`}>
-                  Open Genie
-                </Link>
-              ) : (
-                <>
-                  <Link to="/login" className="text-sm text-fg-2 transition-colors hover:text-fg">
-                    Log in
-                  </Link>
-                  <Link to="/signup" className={`${btnPrimary} h-9`}>
-                    Get started
-                  </Link>
-                </>
-              )}
-            </div>
-          </nav>
-        </header>
+        <PublicNav />
 
-        <main className="mx-auto max-w-[1440px] px-6 lg:px-8">
+        <main className="mx-auto max-w-[1440px] px-6 pt-[72px] lg:px-8">
           {/* Hero: columns become one reading-order stack on small screens */}
-          <section className="flex flex-col gap-4 py-6 lg:grid lg:min-h-[min(calc(100svh-64px),860px)] lg:grid-cols-[1.2fr_1.25fr_0.85fr]">
+          <section className="flex flex-col gap-4 py-6 lg:grid lg:min-h-[min(calc(100svh-72px),860px)] lg:grid-cols-[1.2fr_1.25fr_0.85fr]">
             <div className="contents lg:flex lg:flex-col lg:gap-4">
               <Tile i={0} className="order-1 flex flex-col justify-end lg:flex-[1.6]">
-                <h1 className="font-display text-[40px] leading-[1.05] tracking-[-0.02em] text-balance xl:text-[56px] xl:tracking-[-0.03em]">
-                  Food ordering that checks every dish against your allergies
+                <h1 className="font-display text-[64px] leading-[0.92] xl:text-[88px]">
+                  <span className="block">Crave it.</span>
+                  <span className="block">Say it.</span>
+                  <span className="block text-accent">Done.</span>
                 </h1>
-                <p className="mt-4 max-w-[36rem] text-lg leading-7 text-fg-2">
-                  Tell Genie what you feel like. It searches 3,000 dishes from 120 restaurants in
-                  six cities, builds your cart and waits for your yes before it orders.
+                <p className="mt-5 max-w-[36rem] text-lg leading-7 text-fg-2">
+                  Tell Genie what you feel like, in English, Hinglish or voice. It picks from 3,000
+                  dishes across 120 restaurants, skips what you can't eat and orders only when you
+                  say yes.
                 </p>
               </Tile>
               <Tile i={3} className="order-5 flex items-center gap-6 lg:flex-1">
@@ -182,9 +292,11 @@ export function Landing() {
                   <Figure mount={sieve} label="Sieves sorting dishes" />
                 </div>
                 <div>
-                  <h2 className="text-base font-medium">Unsafe dishes never reach your list</h2>
+                  <h2 className="text-base font-medium text-balance">
+                    Your allergens don't make the cut
+                  </h2>
                   <p className="mt-1 text-sm leading-5 text-fg-2">
-                    Ones that usually contain your allergen ask you before they go in the cart.
+                    Dishes with them are filtered out. Ones that often contain them ask you first.
                   </p>
                 </div>
               </Tile>
@@ -201,13 +313,13 @@ export function Landing() {
               className={`${card} order-3 flex h-[480px] lg:order-none gap-2 p-2 lg:h-auto lg:min-h-0`}
             >
               <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <PhotoCell p={PHOTOS[0]!} className="flex-[5]" />
-                <PhotoCell p={PHOTOS[1]!} className="flex-[4]" />
+                {cell(0, 'flex-[5]')}
+                {cell(1, 'flex-[4]')}
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-2">
-                <PhotoCell p={PHOTOS[2]!} className="flex-1" />
-                <PhotoCell p={PHOTOS[3]!} className="flex-1" />
-                <PhotoCell p={PHOTOS[4]!} className="flex-1" />
+                {cell(2, 'flex-1')}
+                {cell(3, 'flex-1')}
+                {cell(4, 'flex-1')}
               </div>
             </motion.div>
 
@@ -233,9 +345,9 @@ export function Landing() {
                 </ul>
               </Tile>
               <Tile i={4} className="order-7 flex flex-col justify-center lg:flex-[0.85]">
-                <h2 className="text-base font-medium">Nothing is ordered until you say yes</h2>
+                <h2 className="text-base font-medium">No yes, no order</h2>
                 <p className="mt-1 text-sm leading-5 text-fg-2">
-                  You see the total, arrival time and every check first. Orders above ₹2,000 ask
+                  You see the total, the arrival time and every check first. Over ₹2,000, Genie asks
                   twice.
                 </p>
               </Tile>
@@ -253,8 +365,8 @@ export function Landing() {
             </div>
           </section>
 
-          <section id="how" className="scroll-mt-16 py-24">
-            <h2 className="font-display text-4xl tracking-[-0.02em]">How an order goes</h2>
+          <section id="how" className="scroll-mt-24 py-24">
+            <h2 className="font-display text-5xl">How an order goes</h2>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {[
                 {
@@ -284,12 +396,10 @@ export function Landing() {
 
           <section
             id="agents"
-            className="grid scroll-mt-16 items-center gap-10 border-t border-line py-24 lg:grid-cols-2"
+            className="grid scroll-mt-24 items-center gap-10 border-t border-line py-24 lg:grid-cols-2"
           >
             <div className="min-w-0">
-              <h2 className="font-display text-4xl tracking-[-0.02em]">
-                Order from Claude, Cursor or any MCP client
-              </h2>
+              <h2 className="font-display text-5xl">Order from Claude, Cursor or any MCP client</h2>
               <p className="mt-4 max-w-[36rem] text-lg leading-7 text-fg-2">
                 Create a token in settings and paste one config block. The 13 MCP tools run the same
                 diet, allergy and confirmation checks as Genie.
@@ -313,24 +423,33 @@ export function Landing() {
         </main>
 
         <footer className="border-t border-line">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-10 text-xs text-muted lg:flex-row lg:justify-between lg:px-8">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-8 text-xs text-muted sm:flex-row sm:items-start sm:justify-between lg:px-8">
             <Wordmark />
-            <p className="max-w-3xl leading-5">
-              Photos from Wikimedia Commons:{' '}
-              {PHOTOS.map((p, i) => (
-                <span key={p.file}>
-                  <a
-                    href={p.source}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline decoration-line-strong underline-offset-2 transition-colors hover:text-fg-2"
-                  >
-                    {p.name}
-                  </a>{' '}
-                  by {p.credit} ({p.license}){i < PHOTOS.length - 1 ? ', ' : '.'}
+            {/* CC BY-SA requires naming each author, so the list stays, folded away */}
+            <details className="group sm:max-w-xl sm:text-right">
+              <summary className="cursor-pointer list-none transition-colors hover:text-fg-2 [&::-webkit-details-marker]:hidden">
+                Dish photos from Wikimedia Commons ·{' '}
+                <span className="underline decoration-line-strong underline-offset-2">
+                  <span className="group-open:hidden">Show credits</span>
+                  <span className="hidden group-open:inline">Hide credits</span>
                 </span>
-              ))}
-            </p>
+              </summary>
+              <ul className="mt-3 flex flex-col gap-1 leading-5 sm:items-end">
+                {PHOTOS.map((p) => (
+                  <li key={p.file}>
+                    <a
+                      href={p.source}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-line-strong underline-offset-2 transition-colors hover:text-fg-2"
+                    >
+                      {p.name}
+                    </a>{' '}
+                    by {p.credit}, {p.license}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </footer>
       </div>

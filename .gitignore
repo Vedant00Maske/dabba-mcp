@@ -11,3 +11,10 @@ apps/server/generated/
 evals/results/*.tmp
 data/enrichment/.cache/
 apps/web/public/dishes/
+
+# Local-only docs
+ARCHITECTURE.md
+evals/FAILURES.md
+evals/results/*.md
+data/enrichment/REVIEW.md
+data/enrichment/SOURCES.md
